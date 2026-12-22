@@ -1,0 +1,12 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Local tooling (not needed to deploy; the site is plain static files)
+node_modules/
+.vercel/
+.wrangler/
+*.log

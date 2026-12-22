@@ -1,0 +1,2127 @@
+{
+ "code": "BAMAT205",
+ "name": "Discrete Mathematics and Linear Algebra",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Mathematical Logic",
+   "items": [
+    "Propositions and connectives",
+    "Statement formulas and truth tables",
+    "Tautology, contradiction, contingency",
+    "Converse, inverse and contrapositive",
+    "Logical equivalence and the laws",
+    "Satisfiability",
+    "Normal forms: DNF, CNF, PDNF, PCNF",
+    "Arguments and rules of inference",
+    "Indirect method and consistency",
+    "Predicates and quantifiers",
+    "Quantifier equivalences and implications",
+    "Rules of predicate calculus (US, ES, EG, UG)"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Counting Techniques and Recurrence Relations",
+   "items": [
+    "Sum and product rules",
+    "The pigeonhole principle",
+    "Permutations and combinations",
+    "Permutations with repeated objects",
+    "Distributing objects into boxes",
+    "Inclusion–exclusion",
+    "Recurrence relations",
+    "Iteration (backtracking)",
+    "Linear homogeneous recurrences: characteristic roots",
+    "Non-homogeneous recurrences: particular solutions",
+    "Generating functions"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Algebraic Structures",
+   "items": [
+    "Binary operations and their properties",
+    "Semigroups, monoids and groups",
+    "Subgroups and the subgroup test",
+    "Cosets and Lagrange's theorem",
+    "Homomorphisms and isomorphisms"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Coding Theory and Group Codes",
+   "items": [
+    "The communication model and parity digits",
+    "Weight, Hamming distance and minimum distance",
+    "Group codes",
+    "Generator and parity-check matrices",
+    "Decoding: nearest neighbour and syndrome"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Vector Spaces",
+   "items": [
+    "Vector space axioms and standard examples",
+    "Subspaces, sums, intersections and direct sums",
+    "Linear combinations and span",
+    "Linear independence",
+    "Basis and dimension"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Inner Product Spaces",
+   "items": [
+    "Dot product, norm and angle in ℝⁿ",
+    "Inner product spaces and the axioms",
+    "Cauchy–Schwarz inequality and angles",
+    "Orthogonality and orthogonal complements",
+    "Matrix of an inner product",
+    "Gram–Schmidt orthonormalisation"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Quadratic Forms",
+   "items": [
+    "Quadratic forms and symmetric matrices",
+    "Definiteness",
+    "Tests for definiteness: minors and eigenvalues",
+    "Linear constraints and bordered matrices",
+    "Change of variables and inertia"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "ch": 1,
+   "title": "Propositions, connectives and truth tables",
+   "body": "# Propositions\nA **proposition** (statement) is a declarative sentence that is either true or false, but not both. Variables p, q, r, … stand for propositions; the truth value is T or F.\n\n- Propositions: \"There are seven days in a week\" (T), \"A week has more days than a month\" (F).\n- Not propositions: \"x + 2 = 8\" (depends on x), \"Close the door\" (command), \"What is your name?\" (question).\n\nA **simple (atomic)** statement cannot be split; a **compound** statement is built with connectives.\n\n# The five connectives\n- p ∧ q (conjunction, \"and\"): true when both are true.\n- p ∨ q (disjunction, inclusive \"or\"): true when at least one is true.\n- ¬p (negation): true when p is false.\n- p → q (conditional, \"if p then q\"): false only when p is T and q is F.\n- p ↔ q (biconditional, \"p iff q\"): true when p and q have the same value.\n\n```\np q | p∧q p∨q p→q p↔q\nT T |  T   T   T   T\nT F |  F   T   F   F\nF T |  F   T   T   F\nF F |  F   F   T   T\n```\n\nIn p → q, p is the hypothesis and q the conclusion. \"p is sufficient for q\" and \"q is necessary for p\" both mean p → q. Also p ↔ q ≡ (p → q) ∧ (q → p).\n\np and q need not be related: \"If the Earth is square then Sachin Tendulkar is Prime Minister\" is **true** because the hypothesis is false.\n\n**Order of evaluation:** ( ), then ¬, ∧, ∨, →, ↔.\n\n# Translating English\n- \"p unless q\" is ¬q → p\n- \"p only if q\" is p → q\n- \"p whenever q\" is q → p\n- \"p is necessary for q\" is q → p\n\n# Truth tables\nA formula in n variables has 2ⁿ rows. Example: p ∨ q → ¬r (\"if today is Friday or it is raining, Raman will not take the train\") is false only when p ∨ q is T and r is T, i.e. rows 1, 3, 5 of the 8-row table; true otherwise, so it is a contingency.",
+   "kp": [
+    "A proposition is true or false, not both; questions and commands are not propositions.",
+    "p → q is false only for T → F; a false hypothesis makes it true.",
+    "p ↔ q ≡ (p → q) ∧ (q → p).",
+    "Precedence: ( ), ¬, ∧, ∨, →, ↔.",
+    "\"p only if q\" is p → q; \"p unless q\" is ¬q → p.",
+    "n variables give 2ⁿ truth-table rows."
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Tautologies, conditionals and the laws of equivalence",
+   "body": "# Classification\nA formula is a **tautology** if true for every assignment, a **contradiction** if false for every assignment, and a **contingency** otherwise.\n\n- Tautologies: [¬p ∧ (p ∨ q)] → q; (¬p → q) ↔ (¬q → p); (¬p → ¬q) ↔ (q → p); p ∨ (q ∨ r) ↔ (p ∨ q) ∨ r.\n- Contradictions: (p → q) ∧ (p ∧ ¬q); (p ∨ q) ∧ ¬p ∧ ¬q; q ∧ ¬(p → q).\n- Contingencies: p ↔ [p → (¬p ∨ ¬(q ∧ r))].\n\n# Converse, inverse, contrapositive of p → q\n- Converse q → p: **not** equivalent.\n- Inverse ¬p → ¬q: **not** equivalent (it is the contrapositive of the converse).\n- Contrapositive ¬q → ¬p: **equivalent**.\n\n# Equivalence\nA ≡ B if A ↔ B is a tautology (same truth table). A ⇒ B (A tautologically implies B) if A → B is a tautology.\n\n# Standard laws\n- Idempotent: p ∧ p ≡ p, p ∨ p ≡ p\n- Commutative, associative\n- Distributive: p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r); p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)\n- Absorption: p ∨ (p ∧ q) ≡ p, p ∧ (p ∨ q) ≡ p\n- De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q, ¬(p ∨ q) ≡ ¬p ∧ ¬q\n- Double negation ¬¬p ≡ p; Identity p ∧ T ≡ p, p ∨ F ≡ p; Domination p ∨ T ≡ T, p ∧ F ≡ F\n- Complement: p ∨ ¬p ≡ T, p ∧ ¬p ≡ F\n- Conditional: p → q ≡ ¬p ∨ q; contrapositive p → q ≡ ¬q → ¬p; negation ¬(p → q) ≡ p ∧ ¬q\n- Biconditional: p ↔ q ≡ (p ∧ q) ∨ (¬p ∧ ¬q)\n- Exportation: p → (q → r) ≡ (p ∧ q) → r\n\n# Worked proof: p ↔ q ≡ (p ∧ q) ∨ (¬p ∧ ¬q)\n```\np ↔ q ≡ (p → q) ∧ (q → p)\n      ≡ (¬p ∨ q) ∧ (¬q ∨ p)\n      ≡ [(¬p ∨ q) ∧ ¬q] ∨ [(¬p ∨ q) ∧ p]\n      ≡ [(¬p ∧ ¬q) ∨ (q ∧ ¬q)] ∨ [(¬p ∧ p) ∨ (q ∧ p)]\n      ≡ [(¬p ∧ ¬q) ∨ F] ∨ [F ∨ (q ∧ p)]\n      ≡ (¬p ∧ ¬q) ∨ (p ∧ q)\n```\n\n**Exam tip:** to disprove an equivalence, one row where the sides differ is enough; to prove one, use laws step by step or show identical columns.\n\n# Satisfiability\nA formula is **satisfiable** if true for at least one assignment, otherwise unsatisfiable (a contradiction). Example: (p → (q → r)) ∧ (s ↔ ¬q) is true for p = F, q = T, r = F, s = F. Every tautology is satisfiable; no contradiction is. For propositional logic a truth table always decides the question.",
+   "kp": [
+    "Tautology: always T; contradiction: always F; contingency: neither.",
+    "Only the contrapositive ¬q → ¬p is equivalent to p → q.",
+    "p → q ≡ ¬p ∨ q and ¬(p → q) ≡ p ∧ ¬q.",
+    "De Morgan: ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q.",
+    "Exportation: p → (q → r) ≡ (p ∧ q) → r.",
+    "One differing row disproves an equivalence.",
+    "Every tautology is satisfiable; no contradiction is."
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Normal forms: DNF, CNF, PDNF and PCNF",
+   "body": "# Definitions\n- **Elementary product**: a conjunction of variables and negated variables. **Elementary sum**: a disjunction of them.\n- **DNF**: a disjunction (sum) of elementary products. **CNF**: a conjunction (product) of elementary sums. DNF and CNF are **not unique**.\n- A **minterm** (maxterm) over n variables contains every variable or its negation exactly once, joined by ∧ (∨). There are 2ⁿ of each.\n- **PDNF** = sum of minterms; **PCNF** = product of maxterms. Both are **unique**.\n\nExample: p ∧ (p → q) ≡ p ∧ (¬p ∨ q) (CNF) ≡ (p ∧ ¬p) ∨ (p ∧ q) (DNF).\n\n# Reading them off a truth table\n- Each **T row** gives a minterm of the PDNF: variable if T, negation if F.\n- Each **F row** gives a maxterm of the PCNF: variable if F, negation if T.\n- A tautology has no PCNF maxterms; a contradiction has no PDNF minterms.\n- If Sₘ is the PDNF of ¬A, then ¬Sₘ is the PCNF of A, and vice versa.\n\n# Procedure by laws\n- 1. Remove → and ↔.\n- 2. Use De Morgan and distributive laws to reach CNF/DNF.\n- 3. Supply missing variables using F = p ∧ ¬p (for CNF) or T = p ∨ ¬p (for DNF) and distribute.\n- 4. Delete repeated terms (A ∧ A ≡ A).\n\n# Worked example: (¬p → r) ∧ (q ↔ p)\nA ≡ (p ∨ r) ∧ (¬p ∨ q) ∧ (¬q ∨ p). Add the missing variable to each factor, e.g. p ∨ r ≡ (p ∨ r ∨ q) ∧ (p ∨ r ∨ ¬q), then drop repeats. Five maxterms remain:\n\n```\nPCNF = (p∨q∨r)(p∨¬q∨r)(¬p∨q∨r)(¬p∨q∨¬r)(p∨¬q∨¬r)\nPDNF = (¬p∧¬q∧r) ∨ (p∧q∧¬r) ∨ (p∧q∧r)\n```\n(3 rows true, 5 rows false.)\n\n# More results\n- ¬P ∨ Q: false only at P = T, Q = F, so PDNF = (P ∧ Q) ∨ (¬P ∧ Q) ∨ (¬P ∧ ¬Q); PCNF = (¬P ∨ Q).\n- p → (p ∧ (q → p)) is a tautology: PDNF has all 8 minterms, PCNF is empty.\n- (q → p) ∧ (¬p ∧ q) is a contradiction: PDNF empty, PCNF = all four maxterms.\n- Q ∧ (P ∨ ¬Q): PDNF = P ∧ Q; PCNF = (¬P ∨ Q)(P ∨ ¬Q)(P ∨ Q).\n- (r → p) ∧ (¬p → q) is false in three rows: PCNF = (p ∨ ¬q ∨ ¬r)(p ∨ q ∨ ¬r)(p ∨ q ∨ r).",
+   "kp": [
+    "DNF/CNF are not unique; PDNF/PCNF are unique.",
+    "n variables: 2ⁿ minterms and 2ⁿ maxterms (16 for n = 4).",
+    "T rows → minterms (PDNF); F rows → maxterms (PCNF).",
+    "Minterm: variable if T, negation if F. Maxterm: variable if F, negation if T.",
+    "Add missing variables with p ∧ ¬p (CNF) or p ∨ ¬p (DNF).",
+    "Tautology: no maxterms; contradiction: no minterms."
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Arguments, rules of inference, indirect method and consistency",
+   "body": "# Validity\nAn argument has premises H₁, …, Hₙ and conclusion c. It is **valid** if H₁ ∧ ⋯ ∧ Hₙ → c is a tautology, i.e. c is true whenever all premises are true. Valid does not mean the conclusion is true.\n\n# Rules of inference\n```\nModus ponens            p, p → q            ⊢ q\nModus tollens           p → q, ¬q           ⊢ ¬p\nHypothetical syllogism  p → q, q → r        ⊢ p → r\nDisjunctive syllogism   ¬p, p ∨ q           ⊢ q\nResolution              ¬p ∨ r, p ∨ q       ⊢ q ∨ r\nConstructive dilemma    p→q, r→s, p ∨ r     ⊢ q ∨ s\nDestructive dilemma     p→q, r→s, ¬q ∨ ¬s   ⊢ ¬p ∨ ¬r\nConjunction             p, q                ⊢ p ∧ q\nSimplification          p ∧ q               ⊢ p\nAddition                p                   ⊢ p ∨ q\n```\n\n**Derivation format:** Rule P introduces a premise at any step. Rule T introduces a formula tautologically implied by (or equivalent to) earlier lines. Each line records its rule and the lines used.\n\n# Worked example: the mosquito argument\nPremises (p ∨ q) → r, r → s, ¬s; conclusion ¬q.\n```\n1 (p ∨ q) → r          P\n2 (p → r) ∧ (q → r)    T, equivalence (1)\n3 q → r                T, simplification (2)\n4 r → s                P\n5 q → s                T, hypothetical syllogism (3,4)\n6 ¬s                   P\n7 ¬q                   T, modus tollens (5,6)\n```\nValid.\n\nBaby argument: h → c, ¬m → ¬c, m → r ⊢ h → r. Contrapositive gives c → m; then h → c, c → m, m → r give h → r. Valid.\n\n# Indirect method\nTo prove H₁, …, Hₙ ⇒ c, add ¬c as an extra premise and derive a contradiction: H₁ ∧ ⋯ ∧ Hₙ ∧ ¬c ⇒ F. The argument is valid exactly when premises ∧ ¬c is unsatisfiable.\n\nExample: R → ¬Q, R ∨ S, S → ¬Q, P → Q ⇒ ¬P. Assume P: then Q (modus ponens); from R → ¬Q, S → ¬Q and R ∨ S get ¬Q (constructive dilemma). Q ∧ ¬Q is F, so ¬P follows.\n\n# Consistency\nA set of premises is **consistent** if some assignment makes all of them true, **inconsistent** otherwise.\n\nJack: s → p, s → j, ¬(p ∧ j), e ∨ s. If s = T then p and j are both T, contradicting ¬(p ∧ j). So s = F, forcing e = T. Consistent, e.g. s = F, e = T, p = T, j = F.\n\n**Invalid pattern:** affirming the consequent (q, p → q ∴ p). Disprove an argument with one row making all premises T and the conclusion F.",
+   "kp": [
+    "Valid ⟺ H₁ ∧ ⋯ ∧ Hₙ → c is a tautology.",
+    "Modus ponens: p, p → q ⊢ q. Modus tollens: p → q, ¬q ⊢ ¬p.",
+    "Rule P brings in a premise; Rule T a tautological consequence.",
+    "Indirect method: add ¬c and derive F.",
+    "Consistent: some assignment makes all premises true.",
+    "Affirming the consequent is invalid.",
+    "Valid ≠ true conclusion."
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Predicates, quantifiers and predicate calculus",
+   "body": "# Predicates\nA **predicate** P(x₁, …, xₙ) is a statement whose truth depends on variables ranging over a **universe of discourse**. Substituting values (e.g. M(Rahul, Asha) for \"Rahul is married to Asha\") or binding variables with quantifiers turns it into a proposition.\n\n- ∀x P(x): for all x. Over U = {1, 2, 3}: P(1) ∧ P(2) ∧ P(3).\n- ∃x P(x): for some x. Over U = {1, 2, 3}: P(1) ∨ P(2) ∨ P(3).\n\nA predicate is valid in U if true for every assignment, satisfiable if true for at least one.\n\n# Order of quantifiers\nLike quantifiers commute: ∀x∀y P ≡ ∀y∀x P, ∃x∃y P ≡ ∃y∃x P. Unlike quantifiers do **not**: ∀x∃y P(x, y) is not equivalent to ∃y∀x P(x, y). \"Everyone is married to someone\" can be true while \"someone is married to everyone\" is false.\n\nWith L(x, y): x loves y: everyone loves someone ∀x∃y L(x, y); there is someone everyone loves ∃y∀x L(x, y); someone loves everyone ∃x∀y L(x, y); everyone is loved by someone ∀y∃x L(x, y).\n\n# Translation patterns\n- \"All A are B\": ∀x [A(x) → B(x)] (never ∧).\n- \"Some A is B\": ∃x [A(x) ∧ B(x)] (never →).\n- \"Not all primes are non-negative\": ¬∀x [P(x) → N(x)] ≡ ∃x [P(x) ∧ ¬N(x)].\n\n# Equivalences\n- ∀x [P(x) ∧ Q(x)] ≡ ∀x P(x) ∧ ∀x Q(x)\n- ∃x [P(x) ∨ Q(x)] ≡ ∃x P(x) ∨ ∃x Q(x)\n- ¬∀x P(x) ≡ ∃x ¬P(x); ¬∃x P(x) ≡ ∀x ¬P(x)\n- ∀x [P(x) ∨ q] ≡ ∀x P(x) ∨ q; ∃x [P(x) ∧ q] ≡ ∃x P(x) ∧ q (q free of x)\n\n**One-way implications:** ∀x P(x) ∨ ∀x Q(x) ⇒ ∀x [P(x) ∨ Q(x)]; ∃x [P(x) ∧ Q(x)] ⇒ ∃x P(x) ∧ ∃x Q(x); ∀x P(x) ⇒ ∃x P(x) (non-empty universe).\n\n# Rules of predicate calculus\n- **US**: ∀x P(x) ⇒ P(a), any a ∈ U.\n- **ES**: ∃x P(x) ⇒ P(a) for some particular a; apply it before US on that name.\n- **EG**: P(a) ⇒ ∃x P(x).\n- **UG**: P(a) ⇒ ∀x P(x) only if a is arbitrary (not from ES, not a special individual). \"Babur is mortal ⇒ ∀x mortal\" is not valid UG.\n\n# Worked example\n\"A student in this class has not read the book; everyone in this class passed the first exam; so someone who passed has not read the book.\"\n```\n1 ∃x[C(x) ∧ ¬B(x)]   P\n2 C(a) ∧ ¬B(a)       ES (1)\n3 C(a)               T (2)\n4 ∀x[C(x) → P(x)]    P\n5 C(a) → P(a)        US (4)\n6 P(a)               T, MP (3,5)\n7 ¬B(a)              T (2)\n8 P(a) ∧ ¬B(a)       T, conjunction\n9 ∃x[P(x) ∧ ¬B(x)]   EG (8)\n```\nInvalid predicate arguments are refuted with a small counter-model, e.g. \"No thieves are honest; some dishonest people are found out; so some thieves are found out\" fails for U = {a} with no thieves and a dishonest and found out.",
+   "kp": [
+    "¬∀x P ≡ ∃x ¬P; ¬∃x P ≡ ∀x ¬P.",
+    "∀x∃y ≠ ∃y∀x; like quantifiers commute.",
+    "All A are B: ∀x[A → B]; some A is B: ∃x[A ∧ B].",
+    "∀ distributes over ∧; ∃ distributes over ∨.",
+    "US, ES, EG, UG; ES before US on the same name.",
+    "UG only for an arbitrary element.",
+    "∀x P ⇒ ∃x P needs a non-empty universe."
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Sum rule, product rule and the pigeonhole principle",
+   "body": "# Sum and product rules\n- **Sum rule:** if task 1 can be done in n₁ ways and task 2 in n₂ ways and they cannot be done together, \"task 1 or task 2\" can be done in n₁ + n₂ ways (disjoint cases).\n- **Product rule:** if a procedure is a sequence of tasks with n₁, n₂, …, nₖ ways, it can be done in n₁n₂⋯nₖ ways. Equivalently |A₁ × ⋯ × Aₖ| = |A₁|⋯|Aₖ|.\n\nExamples:\n- One representative from 10 girls and 25 boys: 25 + 10 = 35. One boy and one girl: 25 × 10 = 250.\n- Password of two digits, two capital letters, one symbol from 6: 10·10·26·26·6 = 405 600.\n- 3-digit numbers from {4, 5, 9, 0, 1} with repetition: first digit not 0, so 4·5·5 = 100.\n- Strings of length n over an alphabet of size m: mⁿ (2ⁿ bit strings; 256⁴ = 4 294 967 296 IPv4 addresses).\n\n**Complement counting:** when \"at least one\" is hard, count all minus none. 4-digit strings with at least one 7: 10⁴ − 9⁴ = 3439. Passwords of length 6–8 over 36 symbols with at least one digit: (36⁶ − 26⁶) + (36⁷ − 26⁷) + (36⁸ − 26⁸) = 2 684 483 063 360.\n\n# Pigeonhole principle\n- If k + 1 or more objects go into k boxes, some box holds at least two.\n- **Generalised:** N objects in k boxes ⇒ some box holds at least ⌈N/k⌉.\n- The minimum number of objects that forces some box to hold at least m is **k(m − 1) + 1**.\n\nExamples: among 367 people two share a birthday. Three students sharing a birth month needs 12·2 + 1 = 25 students. Six sharing a grade from {A, B, C, D, F} needs 5·5 + 1 = 26. Among 100 people at least ⌈100/12⌉ = 9 share a month.\n\n**Proof of the generalised form:** if every box held at most ⌈N/k⌉ − 1 < N/k objects, the total would be less than N, a contradiction.\n\n# Classic application: 30-day baseball period\nA team plays at least one game a day for 30 days, at most 45 games. Let aⱼ = games played up to day j, so 1 ≤ a₁ < a₂ < ⋯ < a₃₀ ≤ 45. The 60 numbers a₁, …, a₃₀, a₁ + 14, …, a₃₀ + 14 all lie in {1, …, 59}. By pigeonhole two are equal, so aᵢ = aⱼ + 14 for some i > j: exactly 14 games are played on days j + 1 to i.\n\n**Erdős–Szekeres:** every sequence of n² + 1 distinct reals has a monotone subsequence of length n + 1. In 8, 11, 9, 1, 4, 6, 12, 10, 5, 7 (n = 3): increasing 1, 4, 6, 12; decreasing 11, 9, 6, 5.",
+   "kp": [
+    "Sum rule needs disjoint cases; product rule needs sequential stages.",
+    "\"At least one\": total minus none.",
+    "Pigeonhole: N objects in k boxes ⇒ some box has ⌈N/k⌉.",
+    "To force m in some box: k(m − 1) + 1 objects.",
+    "Strings of length r over n symbols: nʳ.",
+    "n² + 1 distinct reals contain a monotone subsequence of length n + 1."
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Permutations, combinations and distributions",
+   "body": "# Definitions and formulas\nAn **r-permutation** is an ordered arrangement of r of n objects; an **r-combination** is an unordered selection.\n\n```\nP(n, r) = n!/(n − r)! = n(n − 1)⋯(n − r + 1)\nC(n, r) = n!/(r!(n − r)!) = P(n, r)/r!\n```\nP(n, n) = n!. With repetition: permutations nʳ; combinations C(n + r − 1, r).\n\n**Properties:** C(n, 0) = C(n, n) = 1; C(n, 1) = n; C(n, r) = C(n, n − r); if C(n, r) = C(n, p) then r = p or r + p = n; Pascal: C(n, r) + C(n, r − 1) = C(n + 1, r).\n\n# Standard counts\n- Permutations of A…J containing ICE: glue the block, 8 objects: 8! = 40 320.\n- First, second, third prize among 100: P(100, 3) = 970 200.\n- Committee of 3 from 10: C(10, 3) = 120; 5 players from 10: C(10, 5) = 252.\n- 6 cookies from 4 types: C(4 + 6 − 1, 6) = C(9, 6) = 84.\n- 8 papers with two maths papers not adjacent: 8! − 2·7! = 30 240.\n- 7 of 12 questions from two groups of 6, at most 5 from each: 90 + 300 + 300 + 90 = 780.\n- n-bit strings with exactly k zeros: C(n, k). Unbalanced 10-bit strings: 2¹⁰ − C(10, 5) = 772.\n- Grid paths from (2, 1) to (7, 4) with unit right/up steps: C(8, 3) = 56.\n\n# Repeated objects (multinomial)\nWith n₁ alike of type 1, …, nₖ of type k:\n```\nn!/(n₁! n₂! ⋯ nₖ!) = C(n, n₁) C(n − n₁, n₂) ⋯\n```\n- MISSISSIPPI: 11!/(4!4!2!) = 34 650.\n- MATHEMATICS: 11!/(2!2!2!) = 4 989 600; beginning and ending with the same letter (M, A or T): 3 × 9!/(2!2!) = 272 160.\n- 8 students into teams of 3, 3, 2: 8!/(3!3!2!) = 560.\n\n# Distributing objects into boxes\n- Distinguishable objects, nᵢ into box i: n!/(n₁!⋯nₖ!).\n- r identical objects into n distinguishable boxes: **C(n + r − 1, r)** = number of non-negative solutions of x₁ + ⋯ + xₙ = r (stars and bars: 3 balls, 5 boxes → C(7, 3) = 35).\n- Indistinguishable boxes: no closed formula in the slides.\n\nExamples: 10 identical apples to 5 children: C(14, 10) = 1001. Each child at least one: give one each, r = 5: C(9, 5) = 126. One child at least 3: substitute y₁ = x₁ − 3, r = 7: C(11, 7) = 330. 10 balls into 8 bins: C(17, 10) = 19 448. Five-card hands to six players: 52!/((5!)⁶ 22!) ≈ 2.4 × 10³⁴.\n\n**Lower bounds:** subtract them first, then use stars and bars.",
+   "kp": [
+    "P(n, r) = n!/(n − r)!: order matters.",
+    "C(n, r) = n!/(r!(n − r)!): order irrelevant.",
+    "Selection with repetition: C(n + r − 1, r).",
+    "Repeated objects: n!/(n₁!⋯nₖ!) (MISSISSIPPI = 34 650).",
+    "x₁ + ⋯ + xₙ = r has C(n + r − 1, r) non-negative solutions.",
+    "Pascal: C(n, r) + C(n, r − 1) = C(n + 1, r).",
+    "Glue a required block and permute it as one object."
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Inclusion–exclusion",
+   "body": "# The principle\n```\n|A ∪ B| = |A| + |B| − |A ∩ B|\n|A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |B∩C| − |A∩C| + |A∩B∩C|\n```\nFor k sets: |A₁ ∪ ⋯ ∪ Aₖ| = Σ|Aᵢ| − Σ|Aᵢ ∩ Aⱼ| + Σ|Aᵢ ∩ Aⱼ ∩ Aₗ| − ⋯ + (−1)ᵏ⁺¹|A₁ ∩ ⋯ ∩ Aₖ| (15 terms for k = 4). Elements with **none** of the properties: |A| − |A₁ ∪ ⋯ ∪ Aₖ|.\n\n# Worked examples\n- 345 took calculus, 212 discrete maths, 188 both: either = 345 + 212 − 188 = 369; only discrete = 212 − 188 = 24.\n- 2504 CS students; Java 1876, Linux 999, C 345; J∩L 876, L∩C 231, J∩C 290; all three 189. |J ∪ L ∪ C| = 1876 + 999 + 345 − 876 − 231 − 290 + 189 = 2012. None: 2504 − 2012 = 492. Java and C but not Linux: 290 − 189 = 101.\n- Integers ≤ 100 divisible by neither 5 nor 7: |A₁| = 20, |A₂| = 14, |A₁ ∩ A₂| = 2 (multiples of 35); union 32; answer 100 − 32 = 68.\n- Integers ≤ 1000 divisible by 7 or 11: 142 + 90 − 12 = 220.\n- Integers ≤ 1000 divisible by none of 2, 3, 13: 308.\n- 270 students, 64/94/58 like sprouts/broccoli/cauliflower, pairs 26, 28, 22, all three 14: union 154, none 116.\n- Unknown triple overlap: 2092 = 1232 + 879 + 114 − 103 − 23 − 14 + x gives x = 7.\n\n# Bounded integer solutions\nCount solutions of x₁ + x₂ + x₃ = 11 with 0 ≤ x₁ ≤ 3, 0 ≤ x₂ ≤ 4, 0 ≤ x₃ ≤ 6.\n- 1. All non-negative solutions: C(13, 2) = 78.\n- 2. Bad sets: A₁: x₁ ≥ 4 → C(9, 2) = 36; A₂: x₂ ≥ 5 → C(8, 2) = 28; A₃: x₃ ≥ 7 → C(6, 2) = 15.\n- 3. Pairs: A₁∩A₂ → C(4, 2) = 6; A₁∩A₃ → C(2, 2) = 1; A₂∩A₃ = 0; triple = 0.\n- 4. Union = 36 + 28 + 15 − 6 − 1 = 72. Answer 78 − 72 = **6**.\n\n**Method:** to force xᵢ ≥ b, substitute yᵢ = xᵢ − b and reduce the total by b; then apply stars and bars.",
+   "kp": [
+    "|A ∪ B| = |A| + |B| − |A ∩ B|.",
+    "Three sets: add singles, subtract pairs, add the triple.",
+    "None of the properties = total − union.",
+    "Multiples of both a and b (coprime): multiples of ab.",
+    "Upper bounds: subtract solutions that break a bound, with inclusion–exclusion.",
+    "k = 4 sets give 15 terms."
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Recurrence relations: iteration and characteristic roots",
+   "body": "# Definitions\nA **recurrence relation** expresses aₙ in terms of earlier terms; **initial conditions** give the first terms; solving means finding a closed form. aₙ = c₁aₙ₋₁ + ⋯ + cₖaₙ₋ₖ + f(n) with cₖ ≠ 0 is **linear of order k with constant coefficients**; it is **homogeneous** if f(n) = 0.\n\nClassification: xₙ = xₙ₋₁ − xₙ₋₂ is linear, 2nd order, homogeneous; xₙ₊₁ = 2xₙ + 3n² is linear, 1st order, non-homogeneous; aₙ = aₙ₋₁ + a²ₙ₋₂ is not linear; hₙ = 2hₙ₋₁ + 1 is not homogeneous; bₙ = nbₙ₋₁ has non-constant coefficients.\n\n**Building one:** bit strings with no two consecutive 1s. Starting with 0, the rest is any good (n−1)-string; starting with 1, the next bit is 0, leaving a good (n−2)-string. So aₙ = aₙ₋₁ + aₙ₋₂ with a₁ = 2, a₂ = 3 (2, 3, 5, 8, 13, …).\n\n# Iteration (backtracking)\nSubstitute repeatedly until a pattern appears.\n- xₙ = xₙ₋₁ + 3, x₀ = 8 ⇒ xₙ = 3n + 8.\n- xₙ = 2xₙ₋₁ + 1, x₁ = 1 ⇒ xₙ = 2ⁿ − 1 (1, 3, 7, 15, …).\n- cₙ = 2cₙ₋₁ + 1, c₁ = 7 ⇒ cₙ = 2ⁿ⁺² − 1.\n- 0, 2, 6, 12, 20, … is aₙ = n(n + 1).\n\n# Characteristic roots (homogeneous)\nTry aₙ = rⁿ: it works iff r solves rᵏ − c₁rᵏ⁻¹ − ⋯ − cₖ = 0.\n- Second order, distinct roots r₁, r₂: aₙ = k₁r₁ⁿ + k₂r₂ⁿ.\n- Repeated root r: aₙ = (k₁ + k₂n)rⁿ.\n- Root of multiplicity m: (α₀ + α₁n + ⋯ + αₘ₋₁nᵐ⁻¹)rⁿ.\n- Constants come from the initial conditions.\n\n# Worked examples\n- aₙ = 4aₙ₋₁ + 5aₙ₋₂, a₁ = 2, a₂ = 6: r² − 4r − 5 = 0, r = 5, −1. Solving gives aₙ = (4·5ⁿ − 10(−1)ⁿ)/15 (2, 6, 34, 166, …).\n- bₙ = −6bₙ₋₁ − 9bₙ₋₂: r = −3 double, so bₙ = (k₁ + k₂n)(−3)ⁿ; with b₁ = 2.5, b₂ = 4.7: bₙ = (−197/90 + (61/45)n)(−3)ⁿ.\n- Fibonacci fₙ = fₙ₋₁ + fₙ₋₂, f₀ = 0, f₁ = 1: r² − r − 1 = 0, r = (1 ± √5)/2, k₁ = 1/√5, k₂ = −1/√5:\n```\nfₙ = (1/√5) [ ((1+√5)/2)ⁿ − ((1−√5)/2)ⁿ ]\n```\n- aₙ = 5aₙ₋₁ − 6aₙ₋₂, a₀ = 1, a₁ = 0: roots 2, 3, aₙ = 3·2ⁿ − 2·3ⁿ.\n- aₙ = 2aₙ₋₁ + 4aₙ₋₂, a₀ = 1, a₁ = 3: r = 1 ± √5, aₙ = (1/2 + 1/√5)(1 + √5)ⁿ + (1/2 − 1/√5)(1 − √5)ⁿ.",
+   "kp": [
+    "Linear, constant coefficients, homogeneous if f(n) = 0.",
+    "Characteristic equation: rᵏ − c₁rᵏ⁻¹ − ⋯ − cₖ = 0.",
+    "Distinct roots: aₙ = k₁r₁ⁿ + k₂r₂ⁿ.",
+    "Double root: aₙ = (k₁ + k₂n)rⁿ.",
+    "Fibonacci: fₙ = (φⁿ − ψⁿ)/√5, φ, ψ = (1 ± √5)/2.",
+    "No two consecutive 1s: aₙ = aₙ₋₁ + aₙ₋₂, a₁ = 2, a₂ = 3."
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Non-homogeneous recurrences and generating functions",
+   "body": "# General solution\nFor aₙ = c₁aₙ₋₁ + ⋯ + cₖaₙ₋ₖ + f(n): aₙ = aₙ⁽ʰ⁾ + aₙ⁽ᵖ⁾ (homogeneous + particular).\n\n**Trial solution.** If f(n) = (b₀ + b₁n + ⋯ + bₜnᵗ)sⁿ:\n- s **not** a characteristic root: try (p₀ + p₁n + ⋯ + pₜnᵗ)sⁿ.\n- s a root of multiplicity m: try nᵐ(p₀ + p₁n + ⋯ + pₜnᵗ)sⁿ.\nSubstitute to find the pᵢ, **then** fit the initial conditions to the whole solution.\n\n# Worked example: xₙ = 6xₙ₋₁ − 9xₙ₋₂ + n·2ⁿ, x₀ = 0, x₁ = 5\n- Homogeneous: r² − 6r + 9 = (r − 3)², so xₙ⁽ʰ⁾ = (k₁ + k₂n)3ⁿ.\n- 2 is not a root: trial (p₀ + p₁n)2ⁿ. Substituting and dividing by 2ⁿ⁻² gives p₁n + (p₀ − 6p₁) = 4n, so p₁ = 4, p₀ = 24.\n- x₀ = 0: k₁ + 24 = 0, k₁ = −24. x₁ = 5: 3(k₁ + k₂) + 2·28 = 5, k₂ = 7.\n- **xₙ = (7n − 24)3ⁿ + (4n + 24)2ⁿ** (0, 5, 38, 207, …). With x₁ = 1 instead, k₂ = 17/3.\n\nMore: aₙ = 9aₙ₋₁ + 10ⁿ⁻¹, a₀ = 9 ⇒ aₙ = 8·9ⁿ + 10ⁿ. aₙ₊₂ − 5aₙ₊₁ + 6aₙ = 2, a₀ = 3, a₁ = 7 ⇒ aₙ = 2·3ⁿ + 1. aₙ = 2aₙ₋₁ + 3ⁿ, a₀ = 2 ⇒ aₙ = 3ⁿ⁺¹ − 2ⁿ.\n\n# Generating functions\nThe ordinary generating function of a₀, a₁, … is G(x) = Σ aₙxⁿ.\n```\n1 (all ones)        1/(1 − x)\naⁿ                  1/(1 − ax)\nn + 1               1/(1 − x)²\nC(n+r−1, r) in r    1/(1 − x)ⁿ\n1/n!                eˣ\n(−1)ⁿ⁺¹/n (n ≥ 1)   ln(1 + x)\n1 if r | n else 0   1/(1 − xʳ)\nC(m, r)             (1 + x)ᵐ\n```\n\n**Method:** (1) multiply the recurrence by xⁿ and sum over valid n; (2) write each sum with G(x), using Σₙ≥₁ aₙ₋₁xⁿ = xG(x); (3) insert initial conditions and solve for G; (4) partial fractions, read off the coefficient of xⁿ.\n\n# Worked example: aₙ − 2aₙ₋₁ = 3ⁿ⁻¹, a₀ = 5\nG − 5 − 2xG = x/(1 − 3x), so G = (5 − 14x)/((1 − 3x)(1 − 2x)). Partial fractions: 5 − 14x = A(1 − 2x) + B(1 − 3x); x = 1/2 gives B = 4, x = 1/3 gives A = 1. G = 1/(1 − 3x) + 4/(1 − 2x), so **aₙ = 3ⁿ + 2ⁿ⁺²** (5, 11, 25, 59, …).\n\nOther results: aₙ = 3aₙ₋₁ + 1, a₀ = 1 ⇒ aₙ = (3ⁿ⁺¹ − 1)/2. aₙ − 7aₙ₋₁ + 10aₙ₋₂ = 0, a₀ = 10, a₁ = 41 ⇒ G = 3/(1 − 2x) + 7/(1 − 5x), aₙ = 3·2ⁿ + 7·5ⁿ. S(n + 1) − 2S(n) = 4ⁿ, S(0) = 1 ⇒ S(n) = (2ⁿ + 4ⁿ)/2. Fibonacci with a₀ = a₁ = 1 has G = 1/(1 − x − x²).",
+   "kp": [
+    "General solution = homogeneous + particular.",
+    "Trial for f(n) = (poly in n)·sⁿ; multiply by nᵐ if s is a root of multiplicity m.",
+    "Fit initial conditions to the full solution, not the homogeneous part.",
+    "G(x) = Σ aₙxⁿ; 1/(1 − ax) ↔ aⁿ.",
+    "n + 1 ↔ 1/(1 − x)² (not 1/(1 − x²)).",
+    "GF method: multiply by xⁿ, sum, solve for G, partial fractions."
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Binary operations, semigroups, monoids and groups",
+   "body": "# Binary operations\nA **binary operation** ∗ on a set S assigns to every ordered pair (a, b) ∈ S × S an element a ∗ b. It is **closed** on S when a ∗ b ∈ S for all a, b ∈ S.\n\nProperties to test for a closed operation:\n- **Associative:** (a ∗ b) ∗ c = a ∗ (b ∗ c).\n- **Identity:** some e ∈ S with a ∗ e = e ∗ a = a for all a.\n- **Inverse:** given e, each a has a⁻¹ with a ∗ a⁻¹ = a⁻¹ ∗ a = e.\n- **Commutative:** a ∗ b = b ∗ a.\n- **Cancellation:** a ∗ b = a ∗ c ⇒ b = c (left), b ∗ a = c ∗ a ⇒ b = c (right).\n\n# The hierarchy\n- **Semigroup:** closed and associative.\n- **Monoid:** semigroup with an identity.\n- **Group:** monoid in which every element has an inverse.\n- **Abelian group:** group whose operation is commutative.\n\n**Test order:** closure, associativity, identity, inverses, and commutativity if \"abelian\" is claimed. Inverses only make sense after an identity exists.\n\nIn a group the identity is unique (if e, e′ are identities, e = e ∗ e′ = e′), each inverse is unique, (a ∗ b)⁻¹ = b⁻¹ ∗ a⁻¹, and both cancellation laws hold.\n\n# Standard examples\n- (ℤ, +): abelian group, e = 0, inverse −a.\n- (ℝ ∖ {0}, ·): abelian group, e = 1, inverse 1/a.\n- (ℤ, max): semigroup, not a monoid (an identity e would need max(a, e) = a for every a, impossible for a < e).\n- Invertible n × n real matrices under multiplication: group (e = I, inverse A⁻¹), not abelian for n ≥ 2 since AB ≠ BA in general.\n- (ℤ, −) is not a semigroup: (5 − 3) − 1 = 1 but 5 − (3 − 1) = 3.\n- (ℕ, +) is a semigroup; (ℤ₆, ·) is a monoid; (ℤ, +) is a group.",
+   "kp": [
+    "Semigroup = closed + associative.",
+    "Monoid = semigroup + identity.",
+    "Group = monoid + inverses; abelian if commutative.",
+    "Identity and inverses in a group are unique.",
+    "(ab)⁻¹ = b⁻¹a⁻¹; cancellation holds in a group.",
+    "(ℤ, max) has no identity, so it is only a semigroup."
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Finding identities and inverses for non-standard operations",
+   "body": "# Method\n- Identity: solve a ∗ e = a for e (it must work for every a).\n- Inverse: solve a ∗ a′ = e for a′.\n- Fail a group test with one explicit counter-example.\n\n# Example 1: a ∗ b = ab/2 on ℚ⁺\n- Closure: ab/2 is a positive rational.\n- Associative: (a ∗ b) ∗ c = abc/4 = a ∗ (b ∗ c).\n- Identity: ae/2 = a ⇒ e = 2.\n- Inverse: aa′/2 = 2 ⇒ a′ = 4/a.\n- Commutative: ab/2 = ba/2.\n**Abelian group** with identity 2 and a⁻¹ = 4/a.\n\n# Example 2: a ∗ b = a + b + 2ab on ℝ\n- Identity: a + e + 2ae = a ⇒ e(1 + 2a) = 0 for all a ⇒ e = 0.\n- Inverse: a + a′ + 2aa′ = 0 ⇒ a′ = −a/(1 + 2a), which exists only for a ≠ −1/2.\nSo (ℝ, ∗) is a **monoid but not a group** (−1/2 has no inverse).\n\n# Example 3: (a, b) ∗ (c, d) = (ac, bc + d) on pairs with a ≠ 0\n- Identity: (a e₁, b e₁ + e₂) = (a, b) ⇒ e = (1, 0).\n- Inverse: (ac, bc + d) = (1, 0) ⇒ c = 1/a, d = −b/a, so (a, b)⁻¹ = (1/a, −b/a).\n- Associative but **not commutative**: (1, 2) ∗ (3, 4) = (3, 10) while (3, 4) ∗ (1, 2) = (3, 6).\n\n# Example 4: a ∗ b = a + b − 1 on ℤ\nClosure clear; both bracketings give a + b + c − 2; identity e = 1; inverse a′ = 2 − a; commutative. **Abelian group.**\n\n# Example 5: multiplication modulo n\n- (ℤ₆, ·): identity 1; only 1 and 5 are invertible (5·5 = 25 ≡ 1); 0, 2, 3, 4 have no inverse. **Monoid, not a group.**\n- (ℤ₈, ·): monoid; units 1, 3, 5, 7, each its own inverse (3·3 = 9 ≡ 1).\n- (ℤ₅ ∖ {0}, ·) is a group with 2⁻¹ = 3, 4⁻¹ = 4.",
+   "kp": [
+    "Identity from a ∗ e = a; inverse from a ∗ a′ = e.",
+    "ab/2 on ℚ⁺: e = 2, a⁻¹ = 4/a.",
+    "a + b + 2ab on ℝ: e = 0, a⁻¹ = −a/(1 + 2a), a ≠ −1/2.",
+    "a + b − 1 on ℤ: e = 1, a⁻¹ = 2 − a.",
+    "(ℤ₆, ·) is a monoid, not a group; units 1, 5.",
+    "Units of ℤ₈ under multiplication: 1, 3, 5, 7."
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Subgroups, cosets and Lagrange's theorem",
+   "body": "# Subgroups\nA non-empty subset H of a group (G, ∗) is a **subgroup** if (H, ∗) is itself a group. Every group has the trivial subgroups {e} and G.\n\n**One-step subgroup test:** a non-empty H ⊆ G is a subgroup iff a, b ∈ H ⇒ a ∗ b⁻¹ ∈ H (for an additive group: a − b ∈ H).\n\n- The **intersection** of two subgroups is a subgroup: if a, b ∈ H₁ ∩ H₂ then ab⁻¹ lies in both, and the identity lies in both.\n- The **union** of two subgroups need not be a subgroup.\n\n# Examples\n- 2ℤ ⊂ (ℤ, +): yes (difference of evens is even).\n- Non-negative integers in (ℤ, +): no; 1, 2 ∈ H but 1 − 2 = −1 ∉ H.\n- {1, −1} ⊂ {1, −1, i, −i} under multiplication: yes.\n- {0, 2, 4} ⊂ ℤ₆: yes.\n- 2ℤ ∪ 3ℤ: no; 2 + 3 = 5 is in neither.\n- Subgroups of (ℤ₆, +): {0}, {0, 3}, {0, 2, 4}, ℤ₆ (orders 1, 2, 3, 6).\n\n# Cosets\nFor a subgroup H and a ∈ G, the **left coset** is aH = {a ∗ h : h ∈ H} (a + H additively). Two cosets are identical or disjoint, together they cover G, and each has |H| elements: the cosets **partition** G.\n\n# Lagrange's theorem\nIf G is finite and H is a subgroup, then **|H| divides |G|**, and the number of distinct left cosets is |G|/|H|.\n\n# Worked examples\n- H = {0, 2} in (ℤ₄, +): cosets {0, 2}, {1, 3}; 4/2 = 2.\n- H = {0, 4, 8} in (ℤ₁₂, +): {0, 4, 8}, {1, 5, 9}, {2, 6, 10}, {3, 7, 11}; 12/3 = 4.\n- A₃ = {e, (123), (132)} in S₃: A₃ and the other three elements; 6/3 = 2.\n- G = {1, a, a², a³} with a⁴ = 1, H = {1, a²}: cosets {1, a²} = a²H and {a, a³} = a³H.\n- {0, 3} in (ℤ₆, +): {0, 3}, {1, 4}, {2, 5}.\n\n**Consequence:** a group of order 7 has only the trivial subgroups, since |H| divides 7 means |H| ∈ {1, 7}.",
+   "kp": [
+    "Subgroup test: a, b ∈ H ⇒ ab⁻¹ ∈ H (a − b additively); H non-empty.",
+    "Intersection of subgroups is a subgroup; union need not be.",
+    "Cosets aH have |H| elements and partition G.",
+    "Lagrange: |H| divides |G|; number of cosets = |G|/|H|.",
+    "Lagrange needs a finite group.",
+    "A group of prime order has only trivial subgroups."
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Homomorphisms and isomorphisms",
+   "body": "# Definitions\nA map f : (G, ∗) → (G′, ∘) is a **homomorphism** if\n```\nf(a ∗ b) = f(a) ∘ f(b)   for all a, b ∈ G\n```\nAn **isomorphism** is a bijective homomorphism; then G and G′ are **isomorphic** (G ≅ G′).\n\n# Properties (for groups)\n- f(e) = e′ (identity goes to identity).\n- f(a⁻¹) = f(a)⁻¹.\n- The image f(G) is a subgroup of G′.\n\n# Worked examples\n- f : (ℤ, +) → (ℤ, +), f(x) = 2x: f(x + y) = 2x + 2y = f(x) + f(y). Homomorphism.\n- ln : (ℝ⁺, ·) → (ℝ, +): ln(xy) = ln x + ln y. Homomorphism.\n- x ↦ 2x from ℤ to 2ℤ: same computation, and it is one-one and onto 2ℤ. Isomorphism.\n- x ↦ 2ˣ from (ℝ, +) to (ℝ⁺, ·): 2ˣ⁺ʸ = 2ˣ · 2ʸ; one-one, and every positive real is 2ˣ for some x. Isomorphism.\n- f : ℤ₁₂ → ℤ₃, f(x) = x mod 3: f(x + y) = (f(x) + f(y)) mod 3, so a homomorphism; {x : f(x) = 0} = {0, 3, 6, 9}.\n\n# How to answer\n- 1. Write f(a ∗ b) using the definition of f.\n- 2. Write f(a) ∘ f(b) and show the two agree for all a, b.\n- 3. For an isomorphism, also prove one-one and onto.\n\n**Scope note:** the course summary also lists posets, lattices, Hasse diagrams and Boolean algebra, but the supplied slides contain no material on them, so they are not covered here.",
+   "kp": [
+    "Homomorphism: f(ab) = f(a)f(b).",
+    "Isomorphism = bijective homomorphism.",
+    "f(e) = e′ and f(a⁻¹) = f(a)⁻¹.",
+    "The image of a homomorphism is a subgroup.",
+    "ln : (ℝ⁺, ·) → (ℝ, +) is a homomorphism.",
+    "x mod 3 from ℤ₁₂ to ℤ₃ sends {0, 3, 6, 9} to 0."
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Communication model, parity, weight and Hamming distance",
+   "body": "# The communication model\nA message is a string from B = {0, 1}. The encoder turns each message w ∈ Bᵐ into a longer **code word** e(w) ∈ Bⁿ (n > m); it travels through a noisy channel that may flip bits; the decoder tries to recover w. The map e : Bᵐ → Bⁿ is an **(m, n) encoding function** and must be **one-to-one**.\n\n# Parity digits\nA parity digit is an extra last digit.\n- **Even parity:** makes the total number of 1s even (digit = number of 1s mod 2).\n- **Odd parity:** makes it odd (the complement).\nOne parity digit lets the receiver **detect** a single-bit error (the parity fails) but not **locate** it; it detects odd numbers of errors and cannot correct.\n\n```\nmessage  even   odd\n000      0000   0001\n001      0011   0010\n011      0110   0111\n111      1111   1110\n```\n\n# Weight and distance\n- **Weight** |x|: the number of 1s in x.\n- **Hamming distance** H(x, y): the number of positions where x and y differ; H(x, y) = |x ⊕ y| (⊕ = bitwise XOR).\n- **Minimum distance** d_min: the smallest H(x, y) over distinct code words.\n\nExample: |10010| = 2, |1111| = 4, |10110| = 3. For {10110, 11110, 10011}: distances 1, 3, 2, so d_min = 1.\n\n# Detection and correction theorems\n- **Theorem 1:** a code detects up to k errors iff d_min ≥ k + 1.\n- **Theorem 2:** a code corrects up to k errors iff d_min ≥ 2k + 1. Correction means decoding each received word to the nearest code word.\n\nExample: e(00) = 000000, e(01) = 011110, e(10) = 101010, e(11) = 111000. Distances 4, 3, 3, 3, 3, 2, so d_min = 2. It detects at most 1 error (2 ≥ k + 1) and cannot correct even one (2 ≥ 3 fails).\n\nA code with d_min = 5 detects up to 4 errors and corrects up to 2.",
+   "kp": [
+    "(m, n) encoding e : Bᵐ → Bⁿ must be one-to-one.",
+    "One parity digit detects a single error but cannot locate it.",
+    "Weight = number of 1s; H(x, y) = |x ⊕ y|.",
+    "Detect k errors ⟺ d_min ≥ k + 1.",
+    "Correct k errors ⟺ d_min ≥ 2k + 1.",
+    "d_min = 3: detects 2, corrects 1."
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Group codes",
+   "body": "# Definition\nAn (m, n) encoding function e is a **group code** if its range e(Bᵐ) is a subgroup of (Bⁿ, ⊕): the XOR of any two code words is again a code word. The zero word is then in the code, and every word is its own inverse (1 + 1 = 0 in B).\n\n# Why they are convenient\nFor a group code, **d_min equals the smallest weight of a non-zero code word**, because H(x, y) = |x ⊕ y| and x ⊕ y is itself a non-zero code word when x ≠ y. Only 2ᵐ − 1 weights need checking instead of all pairwise distances. (Minimum weight equals minimum distance only for group codes.)\n\n# Worked example: a (2, 5) group code\ne(00) = 00000, e(01) = 01110, e(10) = 10101, e(11) = 11011.\n- Closure: 01110 ⊕ 10101 = 11011 ✓; 01110 ⊕ 11011 = 10101 ✓; 10101 ⊕ 11011 = 01110 ✓.\n- Zero word present; each word is its own inverse.\n- Non-zero weights 3, 3, 4, so **d_min = 3**: detects 2 errors, corrects 1.\n\n# Worked example: the (3, 6) table\n000 → 000000, 001 → 001100, 010 → 010011, 011 → 011111, 100 → 100101, 101 → 101001, 111 → 111010. The row for 110 is missing in the source; closure gives e(110) = e(100) ⊕ e(010) = 110110. With it, all pairwise XORs stay in the set, so it is a group code. Minimum non-zero weight is 2 (|001100| = 2): d_min = 2, detects 1 error, corrects none.\n\n# Showing a code is NOT a group code\ne(00) = 000000, e(01) = 011110, e(10) = 101010, e(11) = 111000: 011110 ⊕ 101010 = 110100 is not a code word, so the code is not closed under ⊕.",
+   "kp": [
+    "Group code: the code words form a subgroup of (Bⁿ, ⊕).",
+    "Closed under XOR; contains the zero word.",
+    "For a group code, d_min = minimum non-zero weight.",
+    "Only 2ᵐ − 1 weights need checking.",
+    "One XOR outside the code disproves \"group code\".",
+    "A group code has 2ᵐ words."
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Generator and parity-check matrices",
+   "body": "# Definitions\nFor a group code e : Bᵐ → Bⁿ in systematic form:\n- **Generator matrix** G = [ Iₘ | A ] (m × n), A an m × (n − m) binary matrix.\n- **Encoding:** e(w) = wG (mod 2), i.e. the XOR of the rows of G selected by w. The first m digits of the code word are the message itself.\n- **Parity-check matrix** H = [ Aᵀ | Iₙ₋ₘ ] of size (n − m) × n. Then H[e(w)]ᵀ = 0 for every message, and GHᵀ = 0.\n\n# Worked example: m = 3, n = 6\nA has rows 111, 101, 011.\n```\nG = [1 0 0 1 1 1]      H = [1 1 0 1 0 0]\n    [0 1 0 1 0 1]          [1 0 1 0 1 0]\n    [0 0 1 0 1 1]          [1 1 1 0 0 1]\n```\nCode words: e(001) = 001011, e(010) = 010101, e(100) = 100111, e(011) = 010101 ⊕ 001011 = 011110, e(101) = 101100, e(110) = 110010, e(111) = 111001, plus 000000. All non-zero weights are at least 3, so d_min = 3.\n\n# Worked example: a (2, 5) code from H\n```\nH = [1 0 1 0 0]\n    [1 1 0 1 0]\n    [0 1 0 0 1]\n```\nH = [Aᵀ | I₃] gives Aᵀ = [1 0; 1 1; 0 1], so A = [1 1 0; 0 1 1] and\n```\nG = [1 0 1 1 0]\n    [0 1 0 1 1]\n```\ne(00) = 00000, e(10) = 10110, e(01) = 01011, e(11) = 11101. d_min = 3 (weights 3, 3, 4). (The slide swaps the labels of e(01) and e(10); the code set is the same.)\n\n# Steps for exam questions\n- 1. Identify A from G = [Iₘ | A] (or Aᵀ from H = [Aᵀ | Iₙ₋ₘ]).\n- 2. Build the other matrix.\n- 3. Encode every message as wG (XOR of rows).\n- 4. Read d_min as the smallest non-zero weight.\n- 5. Check GHᵀ = 0 if asked.",
+   "kp": [
+    "G = [Iₘ | A] is m × n; e(w) = wG (mod 2).",
+    "H = [Aᵀ | Iₙ₋ₘ] is (n − m) × n.",
+    "GHᵀ = 0 and H·e(w)ᵀ = 0 for every code word.",
+    "In a systematic code the message is the first m digits.",
+    "wG = XOR of the rows of G picked out by the 1s of w."
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Decoding: nearest neighbour and syndromes",
+   "body": "# Nearest-neighbour decoding\nReceive r. If r is a code word, accept it. Otherwise find the code word at the smallest Hamming distance. If d_min ≥ 3 and at most one error occurred, this nearest word is unique and is the sent word; the message is its first m digits.\n\nExample (code of G with A rows 111, 101, 011; d_min = 3):\n- 011110 = e(011): no error, message 011.\n- 110111 differs from 100111 in position 2: message 100.\n- 110000 differs from 110010 in position 5: message 110.\n- 111000 differs from 111001 in position 6: message 111.\n- 011111 differs from 011110 in position 6: message 011.\n\n# Syndrome decoding\nFor received r compute the **syndrome** s = H rᵀ (mod 2).\n- s = 0: r is a code word; the message is its first m digits.\n- s equals the j-th column of H: assume a single error in position j; flip bit j.\n- s ≠ 0 and equal to no column: more than one error occurred; r cannot be decoded uniquely.\n\n# Worked example\nA has rows 110, 011, 101:\n```\nG = [1 0 0 1 1 0]      H = [1 0 1 1 0 0]\n    [0 1 0 0 1 1]          [1 1 0 0 1 0]\n    [0 0 1 1 0 1]          [0 1 1 0 0 1]\n```\n- 110101: s = (0, 0, 0)ᵀ, a code word, message 110.\n- 001111: s = (0, 1, 0)ᵀ = column 5; flip bit 5 → 001101, message 001.\n- 110001: s = (1, 0, 0)ᵀ = column 4; flip bit 4 → 110101, message 110.\n- 111111: s = (1, 1, 1)ᵀ matches no column: not uniquely decodable.\nAll six columns of H are distinct, so every single error can be located.\n\n# Hamming-code remark\nA plain single-error-correcting Hamming code (d_min = 3) can either detect up to two errors **or** correct one, not both at once. \"Detects two and corrects one\" is true only of the extended Hamming code with an extra overall parity bit.",
+   "kp": [
+    "Decode to the nearest code word; message = first m digits.",
+    "Syndrome s = H rᵀ (mod 2).",
+    "s = 0: r is a code word.",
+    "s = column j of H: flip bit j.",
+    "s matches no column: more than one error, cannot decode uniquely.",
+    "Distinct columns of H let every single error be located."
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Vector spaces and subspaces",
+   "body": "# Vector space\nA **vector space** over a field K (here ℝ) is a set V with addition u + v and scalar multiplication ku such that, for all u, v, w ∈ V and a, b ∈ K:\n- 1. V is closed under + and scalar multiplication;\n- 2. (u + v) + w = u + (v + w) and u + v = v + u;\n- 3. there is a zero vector 0 with u + 0 = u;\n- 4. each u has an additive inverse −u with u + (−u) = 0;\n- 5. k(u + v) = ku + kv and (a + b)u = au + bu;\n- 6. (ab)u = a(bu) and 1·u = u.\n\n**Standard examples:** ℝⁿ (componentwise); Mₘₓₙ(ℝ) (entrywise); Pₙ, polynomials of degree ≤ n; all functions ℝ → ℝ and C[a, b] (continuous functions); the product V × W with (v, w) + (v′, w′) = (v + v′, w + w′), k(v, w) = (kv, kw).\n\n# Subspace\nW ⊆ V is a **subspace** if it is a vector space under V's operations. Equivalent test: W is non-empty, contains 0, and is closed under addition and scalar multiplication. **One-step test:**\n```\nx, y ∈ W, k ∈ K  ⇒  x + ky ∈ W\n```\nTrivial subspaces: {0} and V.\n\n# Examples\n- {(x₁, x₂, 0)} ⊂ ℝ³: (x₁ + ky₁, x₂ + ky₂, 0) ∈ W. Subspace.\n- Closed unit disc {x² + y² ≤ 1}: u = (1/2, 1/2) is in it but 4u = (2, 2) is not. **Not** a subspace.\n- Plane lx + my + nz = 0: closed under x + ky. Subspace (a plane through the origin).\n- {x + y + z = 1}: not a subspace (0 ∉ W). {x = 2y}: subspace. {y = 3x}: y + ky′ = 3(x + kx′), subspace.\n- 2 × 2 symmetric matrices: subspace of M₂(ℝ), dimension 3.\n\n# Even and odd functions\nVₑ = {f : f(−x) = f(x)}, Vₒ = {f : f(−x) = −f(x)} are subspaces of the space of all functions, and V = Vₑ ⊕ Vₒ:\n```\nf(x) = ½(f(x) + f(−x)) + ½(f(x) − f(−x))\n```\nThe first bracket is even, the second odd. If f is both, f(x) = f(−x) = −f(x), so f = 0. Example: eˣ = cosh x + sinh x.",
+   "kp": [
+    "Subspace test: x, y ∈ W, k ∈ K ⇒ x + ky ∈ W.",
+    "A subspace must contain 0.",
+    "The closed unit disc is not a subspace (not closed under scaling).",
+    "Planes and lines through the origin are subspaces.",
+    "Every function = even part + odd part, uniquely: V = Vₑ ⊕ Vₒ.",
+    "{x + y + z = 1} is not a subspace (0 ∉ W)."
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Sums, intersections, unions and direct sums",
+   "body": "# Combining subspaces\n- **Intersection** U ∩ W is always a subspace.\n- **Union** U ∪ W is a subspace **iff** U ⊆ W or W ⊆ U.\n- **Sum** U + W = {u + w : u ∈ U, w ∈ W} is the smallest subspace containing both.\n- **Direct sum** V = U ⊕ W means U + W = V and U ∩ W = {0}; equivalently every v has a **unique** decomposition v = u + w.\n\n# Why the union usually fails\nIf neither subspace contains the other, pick u ∈ U ∖ W and w ∈ W ∖ U. Then u + w lies in neither: if u + w ∈ U then w = (u + w) − u ∈ U, a contradiction; similarly for W.\n\n# Worked example\nW₁ = {(0, 0, z)} and W₂ = {(0, y, 0)} in ℝ³ (two coordinate axes).\n- (0, 0, 1) ∈ W₁, (0, 1, 0) ∈ W₂, but (0, 1, 1) lies in neither.\n- So W₁ ∪ W₂ is **not** a subspace.\n- By contrast W₁ + W₂ = {(0, y, z)}, a plane, and since W₁ ∩ W₂ = {0} it equals W₁ ⊕ W₂.\n\n# Direct-sum example\nAll functions ℝ → ℝ: V = Vₑ ⊕ Vₒ, since every f splits into even and odd parts and Vₑ ∩ Vₒ = {0}.\n\n# Exam checklist\n- 1. To show a set is a subspace: show 0 is in it and x + ky stays in it.\n- 2. To show it is not: give one explicit pair or scalar that leaves the set, or show 0 is missing.\n- 3. For a direct sum, check both U + W = V and U ∩ W = {0}.",
+   "kp": [
+    "Intersection of subspaces is always a subspace.",
+    "U ∪ W is a subspace iff one contains the other.",
+    "U + W is the smallest subspace containing U and W.",
+    "Direct sum: U + W = V and U ∩ W = {0}.",
+    "Direct sum ⟺ unique decomposition v = u + w.",
+    "Two axes in ℝ³: union not a subspace, sum is a plane."
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Linear combinations, span and linear independence",
+   "body": "# Span\nA **linear combination** of v₁, …, vₖ is a₁v₁ + ⋯ + aₖvₖ. The **span** L(S) is the set of all linear combinations of elements of S; it is the smallest subspace containing S. S **spans** V if L(S) = V.\n\n# Writing a vector as a combination\nSet up the linear system and solve.\n- (3, 7, −4) from v₁ = (1, 2, 3), v₂ = (2, 3, 7), v₃ = (3, 5, 6): α₁ + 2α₂ + 3α₃ = 3, 2α₁ + 3α₂ + 5α₃ = 7, 3α₁ + 7α₂ + 6α₃ = −4. Determinant 4 ≠ 0, unique solution α₁ = 2, α₂ = −4, α₃ = 3: (3, 7, −4) = 2v₁ − 4v₂ + 3v₃.\n- 3t² + 5t − 5 from p₁ = t² + 2t + 1, p₂ = 2t² + 5t + 4, p₃ = t² + 3t + 6: compare coefficients, x + 2y + z = 3, 2x + 5y + 3z = 5, x + 4y + 6z = −5; x = 3, y = 1, z = −2: 3p₁ + p₂ − 2p₃.\n- Is γ = (3, 2, 2) in L{α, β}, α = (1, 2, 3), β = (−1, 2, 4)? c − d = 3 and c + d = 1 give c = 2, d = −1; third equation 3(2) + 4(−1) = 2 ✓. Yes, γ = 2α − β.\n- (1, 1, 1) = ½(1, 0, 1) + ½(0, 1, 1) + ½(1, 1, 0).\n\n**Always check by substituting back.**\n\n# Linear independence\nv₁, …, vₖ are **linearly independent** if a₁v₁ + ⋯ + aₖvₖ = 0 forces all aᵢ = 0; otherwise **dependent**. For n vectors in ℝⁿ: independent ⟺ the determinant of the matrix with them as rows (or columns) is non-zero.\n\n# Worked examples\n- (1, 2, 3), (2, 5, 7), (1, 3, 5):\n```\ndet [1 2 3; 2 5 7; 1 3 5] = 1(25−21) − 2(10−7) + 3(6−5) = 4 − 6 + 3 = 1 ≠ 0\n```\nIndependent.\n- sin t, eᵗ, t²: suppose a sin t + beᵗ + ct² = 0 for all t. t = 0 gives b = 0; t = π gives cπ² = 0, c = 0; then a sin t = 0 for all t, a = 0. Independent.\n- α = (1, −2, −1), β = (3, 0, 1), γ = (1, 4, 3): determinant 0 and 2α − β + γ = 0. Dependent, so L{α, β, γ} = L{α, γ}.\n- (1, 0, 1), (0, 1, 1), (1, 1, 0): determinant −2 ≠ 0, independent.",
+   "kp": [
+    "Span L(S) = all linear combinations; the smallest subspace containing S.",
+    "To express a vector, solve the linear system for the coefficients.",
+    "Independent: Σ aᵢvᵢ = 0 ⇒ all aᵢ = 0.",
+    "n vectors in ℝⁿ: independent ⟺ det ≠ 0.",
+    "Functions: test independence by evaluating at chosen points.",
+    "A dependence relation lets you drop a vector without changing the span."
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Basis and dimension",
+   "body": "# Definitions\nA **basis** of V is a linearly independent set that spans V. The number of vectors in any basis is the **dimension** dim V. The dimension does not depend on the basis, although the basis itself is not unique.\n\n# Key theorems\n- If V is spanned by m vectors, any set of more than m vectors in V is dependent.\n- The non-zero rows of a matrix in echelon form are linearly independent.\n- dim ℝⁿ = n; dim Pₙ = n + 1 (basis 1, t, …, tⁿ); dim Mₘₓₙ = mn; C(ℝ) is infinite-dimensional.\n- In an n-dimensional space, any n independent vectors form a basis, and any n spanning vectors form a basis.\n- Any independent set can be extended to a basis.\n- Planes through the origin in ℝ³ have dimension 2; lines through the origin, 1.\n\n# Worked examples\n- {(1, 2, 1), (2, 1, 1), (1, 1, 2)}: det = −4 ≠ 0, so a basis of ℝ³.\n- (2, 0, 0), (0, −1, 0): independent, but 2 vectors cannot span ℝ³ (every combination has third coordinate 0). Not a basis.\n- S = {3x − 4y + z = 0}: z = −3x + 4y with x, y free, so (x, y, z) = x(1, 0, −3) + y(0, 1, 4). Basis {(1, 0, −3), (0, 1, 4)}, dim S = 2.\n- {x + 2y − z = 0}: z = x + 2y, basis (1, 0, 1), (0, 1, 2), dimension 2.\n- 2 × 2 symmetric matrices: basis [1 0; 0 0], [0 1; 1 0], [0 0; 0 1], dimension 3.\n\n# Basis by row reduction and extension\nW = L{(1, −2, 5, −3), (0, 1, 1, 4), (1, 0, 1, 0)} ⊂ ℝ⁴.\n```\nR3 → R3 − R1:   (0, 2, −4, 3)\nR3 → R3 − 2R2:  (0, 0, −6, −5)\n```\nEchelon rows (1, −2, 5, −3), (0, 1, 1, 4), (0, 0, −6, −5) are non-zero, so dim W = 3 with these as a basis. Adding (0, 0, 0, 1) gives four pivots: a basis of ℝ⁴.\n\n**Method for a solution set:** solve for the dependent variables and read off one vector per free variable.",
+   "kp": [
+    "Basis = independent + spanning.",
+    "Every basis has the same size: the dimension.",
+    "dim ℝⁿ = n, dim Pₙ = n + 1, dim Mₘₓₙ = mn.",
+    "More than dim V vectors are always dependent.",
+    "Non-zero echelon rows are independent.",
+    "n independent (or n spanning) vectors in an n-dimensional space form a basis.",
+    "Solution set: one basis vector per free variable."
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "Dot product, inner products and the axioms",
+   "body": "# Dot product in ℝⁿ\nFor x = (x₁, …, xₙ), y = (y₁, …, yₙ):\n- Dot product x · y = Σ xᵢyᵢ.\n- Norm ‖x‖ = √(x · x); distance d(x, y) = ‖x − y‖.\n- Angle cos θ = (x · y)/(‖x‖ ‖y‖), 0 ≤ θ ≤ π.\n- Orthogonal if x · y = 0; Pythagoras: x ⊥ y ⇒ ‖x + y‖² = ‖x‖² + ‖y‖².\n\n# Inner product axioms\nAn **inner product** on a real vector space V is a function ⟨u, v⟩ ∈ ℝ such that for all u, v, w and k ∈ ℝ:\n- 1. **Symmetry:** ⟨u, v⟩ = ⟨v, u⟩.\n- 2. **Additivity:** ⟨u + v, w⟩ = ⟨u, w⟩ + ⟨v, w⟩.\n- 3. **Homogeneity:** ⟨ku, v⟩ = k⟨u, v⟩.\n- 4. **Positive definiteness:** ⟨u, u⟩ ≥ 0, with equality iff u = 0.\nV with an inner product is an **inner product space (IPS)**; ‖u‖ = √⟨u, u⟩, d(u, v) = ‖u − v‖.\n\n# Testing candidates\n- ⟨u, v⟩ = x₁y₁ − x₁y₂ − x₂y₁ + 3x₂y₂ on ℝ²: symmetric and bilinear; ⟨u, u⟩ = (x₁ − x₂)² + 2x₂² ≥ 0, zero only if x₂ = 0 and then x₁ = 0. **Inner product.**\n- ⟨u, v⟩ = x₁x₂y₁y₂: u = (2, 4), v = (3, 5), k = 3 gives ⟨ku, v⟩ = 1080 but k⟨u, v⟩ = 360. **Fails homogeneity.**\n- ⟨u, v⟩ = x₁y₁ + x₂y₂ − x₃y₃ on ℝ³: u = (1, 2, 5) gives ⟨u, u⟩ = −20 < 0. **Fails positivity.**\n- 4x₁y₁ + 4x₂y₂ − x₁y₂ − x₂y₁: matrix [4 −1; −1 4] is symmetric with eigenvalues 3 and 5, so positive. **Inner product.**\n- x₁y₂ − x₂y₁: ⟨v, u⟩ = −⟨u, v⟩, not symmetric (and ⟨u, u⟩ = 0 for all u). **Not.**\n- ⟨f, g⟩ = ∫₀¹ f(x)g(x) dx on C[0, 1]: bilinear, symmetric, and ∫₀¹ f² dx = 0 with f continuous forces f = 0. **Inner product.**\n- 2x₁y₁ + x₂y₂ on ℝ²: yes (positive diagonal weights); ‖(1, 2)‖ = √6. x₁y₁ − x₂y₂: no, ⟨(0, 1), (0, 1)⟩ = −1.\n\n**Tip:** test positivity by completing the square or by the eigenvalues of the matrix.\n\n# Expanding inner products\nUse bilinearity and symmetry:\n- ⟨5u₁ + 8u₂, 6v₁ − 3v₂⟩ = 30⟨u₁, v₁⟩ − 15⟨u₁, v₂⟩ + 48⟨u₂, v₁⟩ − 24⟨u₂, v₂⟩.\n- ‖2u − 3v‖² = 4‖u‖² − 12⟨u, v⟩ + 9‖v‖².\n- If ‖x‖ = ‖y‖ = 1 and ⟨x, y⟩ = −1/2: ‖x − y‖² = 1 + 1 − 2(−1/2) = 3, so ‖x − y‖ = √3.",
+   "kp": [
+    "Four axioms: symmetry, additivity, homogeneity, positive definiteness.",
+    "‖u‖ = √⟨u, u⟩; d(u, v) = ‖u − v‖.",
+    "One counter-example kills an axiom.",
+    "x₁y₁ + x₂y₂ − x₃y₃ fails positivity; x₁x₂y₁y₂ fails homogeneity.",
+    "∫₀¹ fg dx is an inner product on C[0, 1].",
+    "‖2u − 3v‖² = 4‖u‖² − 12⟨u, v⟩ + 9‖v‖²."
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "Cauchy–Schwarz inequality, angles and distances",
+   "body": "# Cauchy–Schwarz inequality\n```\n⟨x, y⟩² ≤ ⟨x, x⟩⟨y, y⟩,  i.e.  |⟨x, y⟩| ≤ ‖x‖ ‖y‖\n```\nwith equality iff x and y are dependent.\n\n**Proof.** For every real t,\n```\n0 ≤ ⟨x + ty, x + ty⟩ = ⟨y, y⟩t² + 2⟨x, y⟩t + ⟨x, x⟩\n```\nA quadratic at² + 2bt + c that is never negative has b² ≤ ac (discriminant ≤ 0). With a = ⟨y, y⟩, b = ⟨x, y⟩, c = ⟨x, x⟩ this is the claim.\n\n**Triangle inequality.** ‖x + y‖ ≤ ‖x‖ + ‖y‖, because\n‖x + y‖² = ‖x‖² + 2⟨x, y⟩ + ‖y‖² ≤ ‖x‖² + 2‖x‖‖y‖ + ‖y‖² = (‖x‖ + ‖y‖)².\n\n**Angle.** Cauchy–Schwarz gives −1 ≤ ⟨x, y⟩/(‖x‖‖y‖) ≤ 1, so θ = cos⁻¹(⟨x, y⟩/(‖x‖‖y‖)) is defined in any IPS. Angles depend on the inner product used, not just the dot product.\n\n# Worked examples\n- ⟨x, y⟩ = 2x₁y₁ + 3x₂y₂, x = (1, 2), y = (1, 0): ⟨x, y⟩ = 2, ⟨x, x⟩ = 2 + 12 = 14, ⟨y, y⟩ = 2; cos θ = 2/√28 = 1/√7; θ ≈ 67.8°.\n- Distances in ℝ⁴ for u = (5, 5, 8, 8), v = (1, 2, 3, 4), w = (4, −3, 2, −1): u − v = (4, 3, 5, 4) gives d = √66; v − w = (−3, 5, 1, 5) gives √60; w − u = (−1, −8, −6, −9) gives √182.\n- C[0, 1], f = 1, g = x: ⟨f, g⟩ = ∫₀¹ x dx = 1/2, ‖f‖² = 1, ‖g‖² = 1/3; cos θ = (1/2)/(1/√3) = √3/2, θ = 30°.\n- C[0, 1], x and x²: ⟨x, x²⟩ = ∫₀¹ x³ dx = 1/4, ‖x‖ = 1/√3, ‖x²‖ = 1/√5; cos θ = √15/4 ≈ 0.968, θ ≈ 14.5°.\n\n# Direction cosines\nIf x makes angles θᵢ with the basis vectors eᵢ, then cos θᵢ = xᵢ/‖x‖, so cos²θ₁ + ⋯ + cos²θₙ = Σ xᵢ²/‖x‖² = 1.\n\nUseful integrals: ∫₀¹ xⁿ dx = 1/(n + 1); ∫₋₁¹ x² dx = 2/3.",
+   "kp": [
+    "Cauchy–Schwarz: ⟨x, y⟩² ≤ ⟨x, x⟩⟨y, y⟩; equality iff dependent.",
+    "Proof: the quadratic ⟨x + ty, x + ty⟩ ≥ 0 has non-positive discriminant.",
+    "Triangle inequality ‖x + y‖ ≤ ‖x‖ + ‖y‖ follows from Cauchy–Schwarz.",
+    "cos θ = ⟨x, y⟩/(‖x‖‖y‖), relative to the given inner product.",
+    "Angle between 1 and x in C[0, 1] is 30°.",
+    "∫₀¹ xⁿ dx = 1/(n + 1)."
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "Orthogonality, orthogonal complements and the matrix of an inner product",
+   "body": "# Definitions\n- u, v are **orthogonal** if ⟨u, v⟩ = 0.\n- A vector is **normalised** (unit) if ‖u‖ = 1; u/‖u‖ normalises any non-zero u.\n- A set is **orthonormal** if its vectors are pairwise orthogonal unit vectors.\n- The **orthogonal complement** of a subspace U is U⊥ = {v : ⟨v, u⟩ = 0 for all u ∈ U}; it is itself a subspace.\n- Orthogonal non-zero vectors are linearly independent.\n\n# Unit vector orthogonal to two vectors in ℝ³\nUse the cross product, which is orthogonal to both factors.\n- (1, 1, 2) × (0, 1, 3) = (1·3 − 2·1, 2·0 − 1·3, 1·1 − 1·0) = (1, −3, 1); ‖(1, −3, 1)‖ = √11. Check: 1 − 3 + 2 = 0 and 0 − 3 + 3 = 0. Answer n = (1, −3, 1)/√11 (or its negative).\n- (1, 2, 2) × (2, 1, −2) = (−6, 6, −3), norm 9: n = (1/3)(−2, 2, −1).\n\n# An already-orthogonal set\nS = {(1, 1, 0, −1), (1, 2, 1, 3), (1, 1, −9, 2), (16, −13, 1, 3)} ⊂ ℝ⁴: all six pairwise dot products are 0 (Gram matrix diagonal with 3, 15, 87, 435). So just normalise:\n```\n(1,1,0,−1)/√3, (1,2,1,3)/√15, (1,1,−9,2)/√87, (16,−13,1,3)/√435\n```\nan orthonormal basis of ℝ⁴.\n\n# Matrix of an inner product\nFor a basis v₁, …, vₙ, the matrix A = [aᵢⱼ] with aᵢⱼ = ⟨vᵢ, vⱼ⟩ is **symmetric and invertible (positive definite)**, and ⟨u, v⟩ = [u]ᵀ A [v] in coordinates.\n\nExample: ⟨f, g⟩ = ∫₀¹ fg dx on P₂ with basis {1, x, x²}: ⟨xⁱ, xʲ⟩ = ∫₀¹ xⁱ⁺ʲ dx = 1/(i + j + 1), so\n```\nA = [ 1    1/2  1/3 ]\n    [ 1/2  1/3  1/4 ]\n    [ 1/3  1/4  1/5 ]\n```\nthe 3 × 3 Hilbert matrix.",
+   "kp": [
+    "Orthogonal: ⟨u, v⟩ = 0; orthonormal: also unit length.",
+    "U⊥ = {v : ⟨v, u⟩ = 0 for all u ∈ U} is a subspace.",
+    "Orthogonal non-zero vectors are independent.",
+    "Cross product gives a vector orthogonal to two vectors in ℝ³.",
+    "Inner-product matrix aᵢⱼ = ⟨vᵢ, vⱼ⟩ is symmetric positive definite.",
+    "∫₀¹ on P₂ with basis 1, x, x² gives the Hilbert matrix."
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "Gram–Schmidt orthonormalisation",
+   "body": "# The process\nGiven a basis x₁, …, xₙ of an IPS:\n```\nV₁ = x₁\nVₖ = xₖ − Σ (i = 1 to k−1) [⟨xₖ, Vᵢ⟩/⟨Vᵢ, Vᵢ⟩] Vᵢ\nuₖ = Vₖ/‖Vₖ‖\n```\nThen {Vₖ} is orthogonal, {uₖ} is orthonormal, and L{x₁, …, xₖ} = L{u₁, …, uₖ} for each k. If the earlier uᵢ are already unit vectors, the coefficients simplify: Vₖ = xₖ − Σ⟨xₖ, uᵢ⟩uᵢ. The result depends on the order of the starting vectors.\n\n**Consequences:** every finite-dimensional IPS has an orthonormal basis; with an orthonormal basis {uᵢ}, x = Σ⟨x, uᵢ⟩uᵢ (coordinates are inner products); every n-dimensional real IPS is isomorphic to ℝⁿ with the dot product.\n\n# Worked example in ℝ³\nx₁ = (1, 2, 0), x₂ = (8, 1, −6), x₃ = (0, 0, 1).\n- V₁ = (1, 2, 0), ⟨V₁, V₁⟩ = 5.\n- ⟨x₂, V₁⟩ = 10, so V₂ = (8, 1, −6) − 2(1, 2, 0) = (6, −3, −6), ‖V₂‖ = 9.\n- ⟨x₃, V₁⟩ = 0, ⟨x₃, V₂⟩ = −6, so V₃ = (0, 0, 1) + (6/81)(6, −3, −6) = (4/9, −2/9, 5/9), ‖V₃‖ = √5/3.\n```\nu₁ = (1, 2, 0)/√5,  u₂ = (2, −1, −2)/3,  u₃ = (4, −2, 5)/(3√5)\n```\n\nSecond basis: x₁ = (1, 0, 1), x₂ = (1, 0, −1), x₃ = (0, 3, 4). u₁ = (1, 0, 1)/√2; ⟨u₁, x₂⟩ = 0 so u₂ = (1, 0, −1)/√2; V₃ = (0, 3, 4) − (2, 0, 2) + (2, 0, −2) = (0, 3, 0), u₃ = (0, 1, 0).\n\n(1, 1, 0), (1, 0, 1): u₁ = (1, 1, 0)/√2; V₂ = (1/2, −1/2, 1); u₂ = (1, −1, 2)/√6.\n\n# With integrals\n- **Legendre** (⟨f, g⟩ = ∫₋₁¹ fg dx, basis 1, x, x²): V₁ = 1, ‖V₁‖² = 2; ⟨1, x⟩ = 0 so V₂ = x, ‖V₂‖² = 2/3; ⟨1, x²⟩ = 2/3, ⟨x, x²⟩ = 0 so V₃ = x² − 1/3, ‖V₃‖² = 8/45. Orthonormal set: 1/√2, √(3/2) x, √(45/8)(x² − 1/3).\n- **C[0, 1]** (∫₀¹ fg dx): u₁ = 1; V₂ = x − 1/2, ‖V₂‖² = 1/12, u₂ = √3(2x − 1); V₃ = x² − x + 1/6, ‖V₃‖² = 1/180, u₃ = √5(6x² − 6x + 1).\n\n# Orthonormal basis of a plane\nS = {2x − y + z = 0}: basis x₁ = (1, 2, 0), x₂ = (−1, 0, 2). u₁ = (1, 2, 0)/√5; ⟨u₁, x₂⟩ = −1/√5; V₂ = x₂ + (1/5)(1, 2, 0) = (1/5)(−4, 2, 10); u₂ = (−2, 1, 5)/√30. Check: 2(−2) − 1 + 5 = 0.",
+   "kp": [
+    "Vₖ = xₖ − Σ ⟨xₖ, Vᵢ⟩/⟨Vᵢ, Vᵢ⟩ · Vᵢ; then uₖ = Vₖ/‖Vₖ‖.",
+    "Needs an ordered independent set; the result depends on the order.",
+    "With unit uᵢ: Vₖ = xₖ − Σ⟨xₖ, uᵢ⟩uᵢ.",
+    "Orthonormal expansion: x = Σ⟨x, uᵢ⟩uᵢ.",
+    "Legendre (orthogonal): 1, x, x² − 1/3.",
+    "Check the result: pairwise inner products 0, norms 1."
+   ]
+  },
+  {
+   "ch": 7,
+   "title": "Quadratic forms, matrices and definiteness",
+   "body": "# Quadratic forms\nA **quadratic form** in x₁, …, xₙ is Q(x) = Σᵢ,ⱼ aᵢⱼxᵢxⱼ, every term of degree 2. In matrix form **Q(x) = xᵀAx**. For n = 2:\n```\nax² + 2bxy + cy² = [x y] [a b] [x]\n                         [b c] [y]\n```\n\n**Symmetrisation.** Any form can be written with a symmetric matrix: replace A by A′ = (A + Aᵀ)/2; the form does not change. Rule: diagonal entries are the coefficients of xᵢ²; each cross-term coefficient is split equally between aᵢⱼ and aⱼᵢ.\n\n# Examples\n```\nx₁² − 2x₁x₂ + x₂²        → [ 1 −1 ; −1 1 ]\n5x₁² − 10x₁x₂ + x₂²      → [ 5 −5 ; −5 1 ]\nx₁² + 2x₂² + 3x₃² + 4x₁x₂ − 6x₁x₃ + 8x₂x₃\n                         → [ 1 2 −3 ; 2 2 4 ; −3 4 3 ]\nsymmetrise [ 1 3 ; 1 2 ] → [ 1 2 ; 2 2 ]\n2x² − 6xy + 5y²          → [ 2 −3 ; −3 5 ]\n```\n\n# Definiteness\nQ(x) = xᵀAx (or the symmetric A) is\n- **positive definite** if Q(x) > 0 for all x ≠ 0;\n- **positive semidefinite** if Q(x) ≥ 0 for all x;\n- **negative definite** if Q(x) < 0 for all x ≠ 0;\n- **negative semidefinite** if Q(x) ≤ 0 for all x;\n- **indefinite** if Q takes both positive and negative values.\n\nStandard cases: x² + y² positive definite (level curves are circles); −x² − y² negative definite; (x − y)² positive semidefinite (flat valley along x = y); x² − y² indefinite (saddle).\n\n# Why it matters\nDefiniteness decides whether x = 0 is a minimum, maximum or neither. **Positive definite ⇒ x = 0 is the strict global minimum; negative definite ⇒ strict global maximum.** (The source notes swap these; for x² + y² the origin is clearly the minimum.)\n\n**Taylor motivation:** near a critical point of F(x₁, x₂) the first-order terms vanish and the second-order term is a quadratic form in the displacement h. Positive definite ⇒ local minimum; negative definite ⇒ local maximum; indefinite ⇒ saddle.",
+   "kp": [
+    "Q(x) = xᵀAx with A symmetric.",
+    "Symmetrise: A′ = (A + Aᵀ)/2; split cross-term coefficients equally.",
+    "Strict inequalities for definite, non-strict for semidefinite.",
+    "Indefinite: takes both signs.",
+    "Positive definite ⇒ origin is a minimum; negative definite ⇒ maximum.",
+    "x² − y² is indefinite; (x − y)² is positive semidefinite."
+   ]
+  },
+  {
+   "ch": 7,
+   "title": "Tests for definiteness: minors, Sylvester's criterion and eigenvalues",
+   "body": "# Two variables\nFor A = [a b; b c]: D₁ = a, D₂ = ac − b² (leading principal minors), D₁′ = c.\n- 1. D₁ > 0, D₂ > 0: positive definite.\n- 2. D₁ < 0, D₂ > 0: negative definite.\n- 3. D₂ < 0: indefinite.\n- 4. D₁ ≥ 0, D₁′ ≥ 0, D₂ ≥ 0: positive semidefinite.\n- 5. D₁ ≤ 0, D₁′ ≤ 0, D₂ ≥ 0: negative semidefinite.\nThe condition on D₁′ is essential: Q = −x₂² has D₁ = 0, D₂ = 0, yet Q is not positive semidefinite.\n\nExamples: 5x₁² − 10x₁x₂ + x₂²: D₂ = 5 − 25 = −20, indefinite. 2x² + 2xy + 3y²: D₁ = 2, D₂ = 5, positive definite. x² + 4xy + 4y²: D₂ = 0, D₁ = 1, D₁′ = 4, positive semidefinite (= (x + 2y)²). −x² + 2xy − y²: D₁ = D₁′ = −1, D₂ = 0, negative semidefinite (= −(x − y)²). x² + 2kxy + 4y² is positive definite iff 4 − k² > 0, i.e. −2 < k < 2.\n\n# Sylvester's criterion (n variables)\nWith leading principal minors Dₖ of symmetric A:\n- 1. Positive definite ⟺ D₁ > 0, D₂ > 0, …, Dₙ > 0.\n- 2. Negative definite ⟺ D₁ < 0, D₂ > 0, D₃ < 0, … (alternating, starting negative).\n- 3. If some non-zero Dₖ fits neither pattern, the form is indefinite.\n**Semidefinite needs all principal minors, not just leading ones:** positive semidefinite ⟺ all principal minors ≥ 0; negative semidefinite ⟺ odd-order principal minors ≤ 0 and even-order ≥ 0.\n\n# Eigenvalue test\nFor symmetric A (real eigenvalues λᵢ): positive definite ⟺ all λᵢ > 0; negative definite ⟺ all λᵢ < 0; positive (negative) semidefinite ⟺ all λᵢ ≥ 0 (≤ 0); mixed signs ⟺ indefinite. Check: det A = ∏λᵢ, tr A = Σλᵢ.\n\n# Worked examples\n- Q = x₁² + 2x₂² − 7x₃² − 4x₁x₂ + 8x₁x₃, A = [1 −2 4; −2 2 0; 4 0 −7]: D₁ = 1, D₂ = 2 − 4 = −2, D₃ = −14 + 28 − 32 = −18. D₁ > 0 but D₂ < 0: **indefinite** (eigenvalues ≈ −8.71, 0.49, 4.22).\n- Q = 3x₁² + 2x₂² + 3x₃² − 2x₁x₂ − 2x₂x₃, A = [3 −1 0; −1 2 −1; 0 −1 3]: D₁ = 3, D₂ = 5, D₃ = 15 − 3 = 12: **positive definite** (eigenvalues 1, 3, 4; product 12).\n- x₁² + x₂² + x₃² + 2x₁x₂ + 2x₂x₃ + 2x₁x₃: A all ones, eigenvalues 3, 0, 0: positive semidefinite, = (x₁ + x₂ + x₃)².\n- −2x₁² − 3x₂² − x₃²: D₁ = −2, D₂ = 6, D₃ = −6: negative definite.\n\n# Completing squares (Lagrange reduction)\nQ = x₁² + 2x₂² − 7x₃² − 4x₁x₂ + 8x₁x₃ = (x₁ − 2x₂ + 4x₃)² − 2(x₂ − 4x₃)² + 9x₃²: two positive, one negative square, so indefinite. The product 1·(−2)·9 = −18 = D₃.",
+   "kp": [
+    "2 × 2: D₂ < 0 means indefinite at once.",
+    "Positive definite ⟺ all leading minors > 0.",
+    "Negative definite ⟺ minors alternate −, +, −, …",
+    "Semidefinite needs all principal minors, not just leading ones.",
+    "Eigenvalues: all > 0 PD, all < 0 ND, mixed ⇒ indefinite.",
+    "det A = ∏λᵢ; tr A = Σλᵢ.",
+    "Q = −x₂² shows D₁, D₂ ≥ 0 is not enough."
+   ]
+  },
+  {
+   "ch": 7,
+   "title": "Linear constraints and bordered matrices",
+   "body": "# Set-up\nOften the form is studied only on {x : Bx = 0}, where B is m × n of rank m (the null space of B). The **bordered matrix** is the (m + n) × (m + n) matrix\n```\nH = [ 0   B ]\n    [ Bᵀ  A ]\n```\nwith leading principal minors M₁, …, Mₘ₊ₙ.\n\n# Which minors matter\nThe first m minors come from zero matrices, the next m − 1 have zero determinant, M₂ₘ carries no information about A, and **only the last n − m minors M₂ₘ₊₁, …, Mₘ₊ₙ matter**.\n\n# Theorem (constrained definiteness)\n- Q is **positive definite** on Bx = 0 iff M₂ₘ₊₁, …, Mₘ₊ₙ **all have the sign (−1)ᵐ**.\n- Q is **negative definite** on Bx = 0 iff they **alternate** in sign, with M₂ₘ₊₁ of sign (−1)ᵐ⁺¹ and Mₘ₊ₙ of sign (−1)ⁿ.\n- If both patterns fail through non-zero minors, Q is indefinite on the constraint set.\n(The notes say \"last m + n\"; the correct count is the last n − m.)\n\n**Two variables, one constraint Ax₁ + Bx₂ = 0:** Q is positive on the constraint iff\n```\ndet [ 0  A    B   ]\n    [ A  a₁₁  a₁₂ ]  < 0\n    [ B  a₁₂  a₂₂ ]\n```\n\n# Worked examples\n- Q = x₁² − x₂² (indefinite) on x₁ − 2x₂ = 0: substitute x₁ = 2t, x₂ = t: q = 4t² − t² = 3t². Bordered determinant det [0 1 −2; 1 1 0; −2 0 −1] = 1 − 4 = −3 < 0. **Positive definite on the line.**\n- Q = x₁² + x₂² on x₁ + x₂ = 0: det [0 1 1; 1 1 0; 1 0 1] = −2 < 0, positive definite on the line (q = 2t²).\n- Q = x₁² + x₂² − x₃² + 4x₁x₃ − 2x₁x₂ on x₁ + x₂ + x₃ = 0 (n = 3, m = 1):\n```\nA = [ 1 −1  2 ]     H = [ 0  1  1  1 ]\n    [−1  1  0 ]         [ 1  1 −1  2 ]\n    [ 2  0 −1 ]         [ 1 −1  1  0 ]\n                        [ 1  2  0 −1 ]\n```\nM₃ = −4, M₄ = 16. Positive definite needs both of sign (−1)¹ = −; negative definite needs M₃ of sign + and M₄ of sign (−1)³ = −. Observed (−, +): neither, so **indefinite on the constraint** (restricted eigenvalues ≈ −6.47 and 2.47).",
+   "kp": [
+    "Bordered matrix H = [0 B; Bᵀ A], size (m + n) × (m + n).",
+    "Only the last n − m leading minors M₂ₘ₊₁, …, Mₘ₊ₙ matter.",
+    "Constrained PD: all those minors have sign (−1)ᵐ.",
+    "Constrained ND: alternate, M₂ₘ₊₁ sign (−1)ᵐ⁺¹, Mₘ₊ₙ sign (−1)ⁿ.",
+    "n = 2, m = 1: positive on the line iff the 3 × 3 bordered det < 0.",
+    "B must have full rank m."
+   ]
+  },
+  {
+   "ch": 7,
+   "title": "Change of variables and Sylvester's law of inertia",
+   "body": "# Change of variables\nPut x = Py with P non-singular. Then Q = yᵀ(PᵀAP)y, so the new matrix is **B = PᵀAP** (symmetric if A is).\n\n- **Jacobi's theorem:** a symmetric A can be diagonalised, Λ = PᵀAP, with an orthogonal P; the diagonal entries are the eigenvalues. With a general non-singular P the diagonal entries can be made 1, −1 or 0.\n- **Sylvester's law of inertia:** the numbers n₊, n₋, n₀ of +1, −1 and 0 entries do not depend on the diagonalisation chosen. The **signature** is n₊ − n₋.\n\n# Reading definiteness from the inertia\n- Positive definite: n₊ = n.\n- Negative definite: n₋ = n.\n- Positive semidefinite: n₋ = 0.\n- Negative semidefinite: n₊ = 0.\n- Indefinite: n₊ > 0 and n₋ > 0.\n\nFor Q = (x₁ − 2x₂ + 4x₃)² − 2(x₂ − 4x₃)² + 9x₃²: n₊ = 2, n₋ = 1, signature 1.\n\n# Worked example: diagonalising a 2 × 2 form\nQ = 5x₁² − 10x₁x₂ + x₂², A = [5 −5; −5 1].\n- Characteristic equation λ² − (tr A)λ + det A = 0 with tr A = 6, det A = −20: λ² − 6λ − 20 = 0.\n- λ = 3 ± √29 ≈ 8.385, −2.385.\n- One positive, one negative: n₊ = 1, n₋ = 1, signature 0, **indefinite** (agrees with D₂ = −20 < 0).\n\n# Three tools, one answer\nFor any symmetric A you can classify by (1) leading/principal minors, (2) eigenvalue signs, or (3) completing squares and counting signs (inertia). They must agree; use one to check another.",
+   "kp": [
+    "x = Py gives new matrix B = PᵀAP.",
+    "Jacobi: symmetric A = orthogonally diagonalisable; diagonal = eigenvalues.",
+    "Sylvester's law of inertia: n₊, n₋, n₀ are invariant.",
+    "Signature = n₊ − n₋.",
+    "PD ⟺ n₊ = n; ND ⟺ n₋ = n; indefinite ⟺ n₊, n₋ > 0.",
+    "2 × 2 eigenvalues: λ² − (tr A)λ + det A = 0."
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "ch": 1,
+   "f": "What is a proposition?",
+   "b": "A declarative sentence that is either true or false, but not both."
+  },
+  {
+   "ch": 1,
+   "f": "When is p → q false?",
+   "b": "Only when p is T and q is F."
+  },
+  {
+   "ch": 1,
+   "f": "Order of precedence of connectives",
+   "b": "( ), ¬, ∧, ∨, →, ↔"
+  },
+  {
+   "ch": 1,
+   "f": "\"p only if q\" in symbols",
+   "b": "p → q"
+  },
+  {
+   "ch": 1,
+   "f": "Which of converse, inverse, contrapositive is equivalent to p → q?",
+   "b": "Only the contrapositive ¬q → ¬p."
+  },
+  {
+   "ch": 1,
+   "f": "¬(p → q) ≡ ?",
+   "b": "p ∧ ¬q"
+  },
+  {
+   "ch": 1,
+   "f": "Exportation law",
+   "b": "p → (q → r) ≡ (p ∧ q) → r"
+  },
+  {
+   "ch": 1,
+   "f": "PDNF vs PCNF from a truth table",
+   "b": "PDNF: one minterm per T row. PCNF: one maxterm per F row."
+  },
+  {
+   "ch": 1,
+   "f": "When is an argument valid?",
+   "b": "When H₁ ∧ ⋯ ∧ Hₙ → c is a tautology."
+  },
+  {
+   "ch": 1,
+   "f": "Modus tollens",
+   "b": "p → q, ¬q ⊢ ¬p"
+  },
+  {
+   "ch": 1,
+   "f": "Indirect method",
+   "b": "Add ¬c as a premise and derive a contradiction F."
+  },
+  {
+   "ch": 1,
+   "f": "Consistent set of premises",
+   "b": "Some assignment makes all premises true."
+  },
+  {
+   "ch": 1,
+   "f": "¬∀x P(x) ≡ ?",
+   "b": "∃x ¬P(x)"
+  },
+  {
+   "ch": 1,
+   "f": "Condition for UG (universal generalisation)",
+   "b": "P(a) ⇒ ∀x P(x) only when a is an arbitrary element (not from ES or a special case)."
+  },
+  {
+   "ch": 2,
+   "f": "Sum rule",
+   "b": "Disjoint tasks with n₁ and n₂ ways: n₁ + n₂ ways for one or the other."
+  },
+  {
+   "ch": 2,
+   "f": "Product rule",
+   "b": "Sequential tasks with n₁, …, nₖ ways: n₁n₂⋯nₖ ways in total."
+  },
+  {
+   "ch": 2,
+   "f": "Generalised pigeonhole principle",
+   "b": "N objects in k boxes ⇒ some box has at least ⌈N/k⌉ objects."
+  },
+  {
+   "ch": 2,
+   "f": "Minimum objects to force m in some of k boxes",
+   "b": "k(m − 1) + 1"
+  },
+  {
+   "ch": 2,
+   "f": "P(n, r)",
+   "b": "n!/(n − r)!"
+  },
+  {
+   "ch": 2,
+   "f": "C(n, r)",
+   "b": "n!/(r!(n − r)!)"
+  },
+  {
+   "ch": 2,
+   "f": "r-combinations of n types with repetition",
+   "b": "C(n + r − 1, r)"
+  },
+  {
+   "ch": 2,
+   "f": "Arrangements of n objects with nᵢ alike of type i",
+   "b": "n!/(n₁! n₂! ⋯ nₖ!)"
+  },
+  {
+   "ch": 2,
+   "f": "Number of non-negative solutions of x₁ + ⋯ + xₙ = r",
+   "b": "C(n + r − 1, r) (stars and bars)"
+  },
+  {
+   "ch": 2,
+   "f": "Inclusion–exclusion for three sets",
+   "b": "|A∪B∪C| = |A|+|B|+|C| − |A∩B| − |B∩C| − |A∩C| + |A∩B∩C|"
+  },
+  {
+   "ch": 2,
+   "f": "General solution with distinct characteristic roots r₁, r₂",
+   "b": "aₙ = k₁r₁ⁿ + k₂r₂ⁿ"
+  },
+  {
+   "ch": 2,
+   "f": "General solution with a double root r",
+   "b": "aₙ = (k₁ + k₂n)rⁿ"
+  },
+  {
+   "ch": 2,
+   "f": "Trial solution when s in f(n) = n·sⁿ is a root of multiplicity 1",
+   "b": "n(p₀ + p₁n)sⁿ"
+  },
+  {
+   "ch": 2,
+   "f": "Generating function of aₙ = aⁿ",
+   "b": "1/(1 − ax)"
+  },
+  {
+   "ch": 3,
+   "f": "Semigroup",
+   "b": "A set with a closed, associative binary operation."
+  },
+  {
+   "ch": 3,
+   "f": "Monoid",
+   "b": "A semigroup with an identity element."
+  },
+  {
+   "ch": 3,
+   "f": "Group",
+   "b": "A monoid in which every element has an inverse."
+  },
+  {
+   "ch": 3,
+   "f": "Abelian group",
+   "b": "A group whose operation is commutative."
+  },
+  {
+   "ch": 3,
+   "f": "Inverse of a product in a group",
+   "b": "(a ∗ b)⁻¹ = b⁻¹ ∗ a⁻¹"
+  },
+  {
+   "ch": 3,
+   "f": "One-step subgroup test",
+   "b": "Non-empty H is a subgroup iff a, b ∈ H ⇒ a ∗ b⁻¹ ∈ H."
+  },
+  {
+   "ch": 3,
+   "f": "Is the union of two subgroups a subgroup?",
+   "b": "Not necessarily (e.g. 2ℤ ∪ 3ℤ: 2 + 3 = 5 is in neither)."
+  },
+  {
+   "ch": 3,
+   "f": "Left coset of H by a",
+   "b": "aH = {a ∗ h : h ∈ H}; it has |H| elements."
+  },
+  {
+   "ch": 3,
+   "f": "Lagrange's theorem",
+   "b": "For finite G and subgroup H, |H| divides |G|; the number of cosets is |G|/|H|."
+  },
+  {
+   "ch": 3,
+   "f": "Homomorphism",
+   "b": "f(a ∗ b) = f(a) ∘ f(b) for all a, b."
+  },
+  {
+   "ch": 3,
+   "f": "Isomorphism",
+   "b": "A bijective homomorphism."
+  },
+  {
+   "ch": 3,
+   "f": "Identity and inverse for a ∗ b = ab/2 on ℚ⁺",
+   "b": "e = 2, a⁻¹ = 4/a"
+  },
+  {
+   "ch": 3,
+   "f": "Invertible elements of (ℤ₆, ·)",
+   "b": "1 and 5"
+  },
+  {
+   "ch": 4,
+   "f": "(m, n) encoding function",
+   "b": "A one-to-one map e : Bᵐ → Bⁿ (n > m) from messages to code words."
+  },
+  {
+   "ch": 4,
+   "f": "What can a single parity digit do?",
+   "b": "Detect a single-bit (odd number of) error(s), but not locate or correct it."
+  },
+  {
+   "ch": 4,
+   "f": "Weight of x",
+   "b": "The number of 1s in x."
+  },
+  {
+   "ch": 4,
+   "f": "Hamming distance H(x, y)",
+   "b": "Number of positions where x and y differ; H(x, y) = |x ⊕ y|."
+  },
+  {
+   "ch": 4,
+   "f": "Condition to detect k errors",
+   "b": "d_min ≥ k + 1"
+  },
+  {
+   "ch": 4,
+   "f": "Condition to correct k errors",
+   "b": "d_min ≥ 2k + 1"
+  },
+  {
+   "ch": 4,
+   "f": "Group code",
+   "b": "An encoding whose code words form a subgroup of (Bⁿ, ⊕), i.e. closed under XOR."
+  },
+  {
+   "ch": 4,
+   "f": "d_min of a group code",
+   "b": "The minimum weight of a non-zero code word."
+  },
+  {
+   "ch": 4,
+   "f": "Generator matrix form",
+   "b": "G = [Iₘ | A], size m × n; e(w) = wG (mod 2)."
+  },
+  {
+   "ch": 4,
+   "f": "Parity-check matrix form",
+   "b": "H = [Aᵀ | Iₙ₋ₘ], size (n − m) × n; GHᵀ = 0."
+  },
+  {
+   "ch": 4,
+   "f": "Syndrome of r",
+   "b": "s = H rᵀ (mod 2)."
+  },
+  {
+   "ch": 4,
+   "f": "Syndrome equals column j of H",
+   "b": "Assume a single error in position j and flip bit j."
+  },
+  {
+   "ch": 4,
+   "f": "Errors detected and corrected when d_min = 5",
+   "b": "Detects 4, corrects 2."
+  },
+  {
+   "ch": 5,
+   "f": "One-step subspace test",
+   "b": "x, y ∈ W, k ∈ K ⇒ x + ky ∈ W (W non-empty)."
+  },
+  {
+   "ch": 5,
+   "f": "Is the closed unit disc a subspace of ℝ²?",
+   "b": "No: (1/2, 1/2) is in it but 4·(1/2, 1/2) = (2, 2) is not."
+  },
+  {
+   "ch": 5,
+   "f": "When is U ∪ W a subspace?",
+   "b": "Exactly when U ⊆ W or W ⊆ U."
+  },
+  {
+   "ch": 5,
+   "f": "Direct sum V = U ⊕ W",
+   "b": "U + W = V and U ∩ W = {0}; every v = u + w uniquely."
+  },
+  {
+   "ch": 5,
+   "f": "Even/odd decomposition of f",
+   "b": "f = ½(f(x) + f(−x)) + ½(f(x) − f(−x))."
+  },
+  {
+   "ch": 5,
+   "f": "Span L(S)",
+   "b": "The set of all linear combinations of S; the smallest subspace containing S."
+  },
+  {
+   "ch": 5,
+   "f": "Linear independence",
+   "b": "a₁v₁ + ⋯ + aₖvₖ = 0 forces every aᵢ = 0."
+  },
+  {
+   "ch": 5,
+   "f": "Determinant test for n vectors in ℝⁿ",
+   "b": "Independent ⟺ the determinant of the matrix they form is non-zero."
+  },
+  {
+   "ch": 5,
+   "f": "Basis",
+   "b": "A linearly independent set that spans V."
+  },
+  {
+   "ch": 5,
+   "f": "dim Pₙ",
+   "b": "n + 1 (basis 1, t, …, tⁿ)."
+  },
+  {
+   "ch": 5,
+   "f": "dim Mₘₓₙ",
+   "b": "mn"
+  },
+  {
+   "ch": 5,
+   "f": "Basis of {(x, y, z) : 3x − 4y + z = 0}",
+   "b": "{(1, 0, −3), (0, 1, 4)}, dimension 2."
+  },
+  {
+   "ch": 5,
+   "f": "More vectors than the size of a spanning set",
+   "b": "Any set of more than m vectors in a space spanned by m vectors is dependent."
+  },
+  {
+   "ch": 6,
+   "f": "Four inner-product axioms",
+   "b": "Symmetry, additivity, homogeneity, positive definiteness (⟨u, u⟩ ≥ 0, = 0 iff u = 0)."
+  },
+  {
+   "ch": 6,
+   "f": "Norm in an IPS",
+   "b": "‖u‖ = √⟨u, u⟩"
+  },
+  {
+   "ch": 6,
+   "f": "Cauchy–Schwarz inequality",
+   "b": "⟨x, y⟩² ≤ ⟨x, x⟩⟨y, y⟩, equality iff x, y dependent."
+  },
+  {
+   "ch": 6,
+   "f": "Triangle inequality",
+   "b": "‖x + y‖ ≤ ‖x‖ + ‖y‖"
+  },
+  {
+   "ch": 6,
+   "f": "Angle in an IPS",
+   "b": "cos θ = ⟨x, y⟩/(‖x‖‖y‖)"
+  },
+  {
+   "ch": 6,
+   "f": "Orthonormal set",
+   "b": "Pairwise orthogonal vectors of norm 1."
+  },
+  {
+   "ch": 6,
+   "f": "Orthogonal complement U⊥",
+   "b": "{v : ⟨v, u⟩ = 0 for all u ∈ U}, a subspace."
+  },
+  {
+   "ch": 6,
+   "f": "Gram–Schmidt step",
+   "b": "Vₖ = xₖ − Σ (⟨xₖ, Vᵢ⟩/⟨Vᵢ, Vᵢ⟩) Vᵢ, uₖ = Vₖ/‖Vₖ‖"
+  },
+  {
+   "ch": 6,
+   "f": "Coordinates in an orthonormal basis",
+   "b": "x = Σ ⟨x, uᵢ⟩uᵢ"
+  },
+  {
+   "ch": 6,
+   "f": "Matrix of an inner product",
+   "b": "aᵢⱼ = ⟨vᵢ, vⱼ⟩; symmetric and positive definite."
+  },
+  {
+   "ch": 6,
+   "f": "Angle between 1 and x in C[0, 1] with ∫₀¹ fg",
+   "b": "30°"
+  },
+  {
+   "ch": 6,
+   "f": "Orthonormal Legendre polynomials on [−1, 1]",
+   "b": "1/√2, √(3/2) x, √(45/8)(x² − 1/3)"
+  },
+  {
+   "ch": 6,
+   "f": "Why is x₁y₁ + x₂y₂ − x₃y₃ not an inner product on ℝ³?",
+   "b": "It fails positivity: u = (1, 2, 5) gives ⟨u, u⟩ = −20."
+  },
+  {
+   "ch": 7,
+   "f": "Matrix form of a quadratic form",
+   "b": "Q(x) = xᵀAx with A symmetric."
+  },
+  {
+   "ch": 7,
+   "f": "Symmetrising A",
+   "b": "A′ = (A + Aᵀ)/2; the form is unchanged."
+  },
+  {
+   "ch": 7,
+   "f": "Positive definite",
+   "b": "Q(x) > 0 for all x ≠ 0."
+  },
+  {
+   "ch": 7,
+   "f": "Indefinite",
+   "b": "Q takes both positive and negative values."
+  },
+  {
+   "ch": 7,
+   "f": "2 × 2 test for positive definite",
+   "b": "D₁ = a > 0 and D₂ = ac − b² > 0."
+  },
+  {
+   "ch": 7,
+   "f": "2 × 2: what does D₂ < 0 mean?",
+   "b": "The form is indefinite."
+  },
+  {
+   "ch": 7,
+   "f": "Sylvester's criterion for negative definite",
+   "b": "Leading minors alternate in sign starting negative: D₁ < 0, D₂ > 0, D₃ < 0, …"
+  },
+  {
+   "ch": 7,
+   "f": "Semidefinite test needs which minors?",
+   "b": "All principal minors, not just the leading ones."
+  },
+  {
+   "ch": 7,
+   "f": "Eigenvalue test for definiteness",
+   "b": "All λᵢ > 0: PD; all < 0: ND; all ≥ 0: PSD; all ≤ 0: NSD; mixed: indefinite."
+  },
+  {
+   "ch": 7,
+   "f": "Bordered matrix for constraint Bx = 0",
+   "b": "H = [0 B; Bᵀ A]; check the last n − m leading minors."
+  },
+  {
+   "ch": 7,
+   "f": "Constrained positive definite condition",
+   "b": "M₂ₘ₊₁, …, Mₘ₊ₙ all have sign (−1)ᵐ."
+  },
+  {
+   "ch": 7,
+   "f": "Sylvester's law of inertia",
+   "b": "The numbers n₊, n₋, n₀ in any diagonalisation are invariant; signature = n₊ − n₋."
+  },
+  {
+   "ch": 7,
+   "f": "Nature of the origin for a positive definite form",
+   "b": "Strict global minimum."
+  },
+  {
+   "ch": 7,
+   "f": "For which k is x² + 2kxy + 4y² positive definite?",
+   "b": "−2 < k < 2"
+  }
+ ],
+ "quiz": [
+  {
+   "ch": 1,
+   "q": "Which is NOT a proposition?",
+   "o": [
+    "There are seven days in a week",
+    "A week has more days than a month",
+    "x + 2 = 8",
+    "2 is a prime number"
+   ],
+   "c": 2,
+   "e": "The truth of x + 2 = 8 depends on x, so it is not a proposition."
+  },
+  {
+   "ch": 1,
+   "q": "With p = T, q = T, r = F, what is p ∧ ¬q → r?",
+   "o": [
+    "F",
+    "T",
+    "Undefined",
+    "Depends on the order of evaluation"
+   ],
+   "c": 1,
+   "e": "p ∧ ¬q = F, and F → F is T."
+  },
+  {
+   "ch": 1,
+   "q": "The contrapositive of p → q is:",
+   "o": [
+    "q → p",
+    "¬p → ¬q",
+    "¬q → ¬p",
+    "p ∧ ¬q"
+   ],
+   "c": 2,
+   "e": "The contrapositive ¬q → ¬p is the only form equivalent to p → q."
+  },
+  {
+   "ch": 1,
+   "q": "¬(p → q) is equivalent to:",
+   "o": [
+    "¬p → ¬q",
+    "p ∧ ¬q",
+    "¬p ∨ q",
+    "¬p ∧ q"
+   ],
+   "c": 1,
+   "e": "p → q ≡ ¬p ∨ q, and De Morgan gives p ∧ ¬q."
+  },
+  {
+   "ch": 1,
+   "q": "How many minterms exist for 4 variables?",
+   "o": [
+    "8",
+    "4",
+    "32",
+    "16"
+   ],
+   "c": 3,
+   "e": "There are 2ⁿ minterms, so 2⁴ = 16."
+  },
+  {
+   "ch": 1,
+   "q": "(p → q) ∧ (p ∧ ¬q) is a:",
+   "o": [
+    "Contradiction",
+    "Tautology",
+    "Contingency",
+    "Satisfiable formula"
+   ],
+   "c": 0,
+   "e": "p ∧ ¬q makes p → q false, so the conjunction is always false."
+  },
+  {
+   "ch": 1,
+   "q": "Which rule gives ¬p from p → q and ¬q?",
+   "o": [
+    "Modus ponens",
+    "Disjunctive syllogism",
+    "Hypothetical syllogism",
+    "Modus tollens"
+   ],
+   "c": 3,
+   "e": "Modus tollens: p → q, ¬q ⊢ ¬p."
+  },
+  {
+   "ch": 1,
+   "q": "\"All primes are non-negative\" is written as:",
+   "o": [
+    "∀x [P(x) ∧ N(x)]",
+    "∀x [P(x) → N(x)]",
+    "∃x [P(x) → N(x)]",
+    "∃x [P(x) ∧ N(x)]"
+   ],
+   "c": 1,
+   "e": "\"All A are B\" uses ∀ with →."
+  },
+  {
+   "ch": 1,
+   "q": "Which statement about quantifiers is true?",
+   "o": [
+    "∀x∃y P(x,y) ≡ ∃y∀x P(x,y)",
+    "∃x[P ∧ Q] ≡ ∃xP ∧ ∃xQ",
+    "¬∃x P(x) ≡ ∀x ¬P(x)",
+    "∀x[P ∨ Q] ≡ ∀xP ∨ ∀xQ"
+   ],
+   "c": 2,
+   "e": "Negating ∃ gives ∀¬; the others hold only in one direction or not at all."
+  },
+  {
+   "ch": 2,
+   "q": "How many 3-digit numbers can be formed from {4, 5, 9, 0, 1} with repetition allowed?",
+   "o": [
+    "125",
+    "100",
+    "60",
+    "48"
+   ],
+   "c": 1,
+   "e": "The first digit cannot be 0, so 4 × 5 × 5 = 100."
+  },
+  {
+   "ch": 2,
+   "q": "What is the minimum class size that guarantees three students share a birth month?",
+   "o": [
+    "25",
+    "24",
+    "36",
+    "37"
+   ],
+   "c": 0,
+   "e": "k(m − 1) + 1 = 12 × 2 + 1 = 25."
+  },
+  {
+   "ch": 2,
+   "q": "How many ways can 10 identical apples be given to 5 children with no restriction?",
+   "o": [
+    "252",
+    "2002",
+    "1001",
+    "126"
+   ],
+   "c": 2,
+   "e": "C(n + r − 1, r) = C(14, 10) = 1001."
+  },
+  {
+   "ch": 2,
+   "q": "How many distinct arrangements of MISSISSIPPI are there?",
+   "o": [
+    "39 916 800",
+    "69 300",
+    "11 550",
+    "34 650"
+   ],
+   "c": 3,
+   "e": "11!/(4!4!2!) = 34 650."
+  },
+  {
+   "ch": 2,
+   "q": "How many positive integers up to 100 are divisible by neither 5 nor 7?",
+   "o": [
+    "68",
+    "66",
+    "70",
+    "62"
+   ],
+   "c": 0,
+   "e": "20 + 14 − 2 = 32 are divisible by 5 or 7, so 100 − 32 = 68."
+  },
+  {
+   "ch": 2,
+   "q": "The characteristic roots of aₙ = 4aₙ₋₁ + 5aₙ₋₂ are:",
+   "o": [
+    "−5 and 1",
+    "5 and −1",
+    "4 and 5",
+    "−4 and −5"
+   ],
+   "c": 1,
+   "e": "r² − 4r − 5 = (r − 5)(r + 1) = 0."
+  },
+  {
+   "ch": 2,
+   "q": "For aₙ = 6aₙ₋₁ − 9aₙ₋₂, the general solution is:",
+   "o": [
+    "k₁3ⁿ + k₂(−3)ⁿ",
+    "k₁6ⁿ + k₂9ⁿ",
+    "(k₁ + k₂n)3ⁿ",
+    "(k₁ + k₂n)(−3)ⁿ"
+   ],
+   "c": 2,
+   "e": "r² − 6r + 9 = (r − 3)² has the double root 3."
+  },
+  {
+   "ch": 2,
+   "q": "Which generating function belongs to the sequence aₙ = n + 1?",
+   "o": [
+    "1/(1 − x²)",
+    "1/(1 − x)",
+    "eˣ",
+    "1/(1 − x)²"
+   ],
+   "c": 3,
+   "e": "Σ(n + 1)xⁿ = 1/(1 − x)²; the slide's 1/(1 − x²) is a misprint."
+  },
+  {
+   "ch": 2,
+   "q": "In how many ways can a committee of 3 be chosen from 10 people?",
+   "o": [
+    "720",
+    "120",
+    "30",
+    "1000"
+   ],
+   "c": 1,
+   "e": "Order does not matter: C(10, 3) = 120."
+  },
+  {
+   "ch": 3,
+   "q": "(ℤ, max) is a:",
+   "o": [
+    "Group",
+    "Monoid",
+    "Semigroup but not a monoid",
+    "Not a semigroup"
+   ],
+   "c": 2,
+   "e": "max is closed and associative, but no integer works as an identity for every a."
+  },
+  {
+   "ch": 3,
+   "q": "The identity of (ℚ⁺, ∗) with a ∗ b = ab/2 is:",
+   "o": [
+    "1",
+    "2",
+    "1/2",
+    "0"
+   ],
+   "c": 1,
+   "e": "ae/2 = a gives e = 2."
+  },
+  {
+   "ch": 3,
+   "q": "For a ∗ b = a + b + 2ab on ℝ, which element has no inverse?",
+   "o": [
+    "0",
+    "1",
+    "−1",
+    "−1/2"
+   ],
+   "c": 3,
+   "e": "a⁻¹ = −a/(1 + 2a) is undefined at a = −1/2."
+  },
+  {
+   "ch": 3,
+   "q": "Which elements of (ℤ₆, ·) are invertible?",
+   "o": [
+    "1 and 5",
+    "1, 2, 4",
+    "All non-zero elements",
+    "Only 1"
+   ],
+   "c": 0,
+   "e": "Only 1·1 ≡ 1 and 5·5 = 25 ≡ 1 (mod 6)."
+  },
+  {
+   "ch": 3,
+   "q": "Which is NOT a subgroup of (ℤ, +)?",
+   "o": [
+    "2ℤ",
+    "3ℤ",
+    "The non-negative integers",
+    "{0}"
+   ],
+   "c": 2,
+   "e": "1 − 2 = −1 is not non-negative, so the set lacks inverses."
+  },
+  {
+   "ch": 3,
+   "q": "How many distinct cosets does H = {0, 4, 8} have in (ℤ₁₂, +)?",
+   "o": [
+    "3",
+    "2",
+    "6",
+    "4"
+   ],
+   "c": 3,
+   "e": "By Lagrange, 12/3 = 4 cosets."
+  },
+  {
+   "ch": 3,
+   "q": "A group of order 7 can have a subgroup of order:",
+   "o": [
+    "1 or 7 only",
+    "2",
+    "3",
+    "Any order below 7"
+   ],
+   "c": 0,
+   "e": "By Lagrange the order divides 7."
+  },
+  {
+   "ch": 3,
+   "q": "Which map is an isomorphism from (ℝ, +) to (ℝ⁺, ·)?",
+   "o": [
+    "x ↦ x²",
+    "x ↦ 2ˣ",
+    "x ↦ ln x",
+    "x ↦ 2x"
+   ],
+   "c": 1,
+   "e": "2ˣ⁺ʸ = 2ˣ·2ʸ, and the map is one-one and onto ℝ⁺."
+  },
+  {
+   "ch": 4,
+   "q": "What is the weight of 10110?",
+   "o": [
+    "2",
+    "3",
+    "5",
+    "4"
+   ],
+   "c": 1,
+   "e": "It has three 1s."
+  },
+  {
+   "ch": 4,
+   "q": "What is H(110101, 000111)?",
+   "o": [
+    "4",
+    "2",
+    "3",
+    "6"
+   ],
+   "c": 2,
+   "e": "110101 ⊕ 000111 = 110010, which has weight 3."
+  },
+  {
+   "ch": 4,
+   "q": "A code with d_min = 3 can:",
+   "o": [
+    "Detect 2 errors or correct 1",
+    "Detect 3 errors and correct 2",
+    "Detect 1 error only",
+    "Correct 3 errors"
+   ],
+   "c": 0,
+   "e": "3 ≥ k + 1 gives k ≤ 2 for detection; 3 ≥ 2k + 1 gives k ≤ 1 for correction."
+  },
+  {
+   "ch": 4,
+   "q": "For a group code, the minimum distance equals:",
+   "o": [
+    "The code length n",
+    "The largest weight of a code word",
+    "The number of messages",
+    "The minimum weight of a non-zero code word"
+   ],
+   "c": 3,
+   "e": "x ⊕ y is itself a code word, so distances are weights of code words."
+  },
+  {
+   "ch": 4,
+   "q": "The size of the parity-check matrix for an (m, n) code is:",
+   "o": [
+    "m × n",
+    "(n − m) × n",
+    "n × n",
+    "m × (n − m)"
+   ],
+   "c": 1,
+   "e": "H = [Aᵀ | Iₙ₋ₘ] has n − m rows and n columns."
+  },
+  {
+   "ch": 4,
+   "q": "If the syndrome of a received word is 0, then:",
+   "o": [
+    "The received word is a code word",
+    "Exactly one error occurred",
+    "More than one error occurred",
+    "The last bit must be flipped"
+   ],
+   "c": 0,
+   "e": "s = H rᵀ = 0 exactly when r is a code word."
+  },
+  {
+   "ch": 4,
+   "q": "The (3, 6) code with G rows 100111, 010101, 001011 encodes 011 as:",
+   "o": [
+    "011011",
+    "010101",
+    "011110",
+    "001011"
+   ],
+   "c": 2,
+   "e": "e(011) = 010101 ⊕ 001011 = 011110."
+  },
+  {
+   "ch": 4,
+   "q": "A syndrome that is non-zero and matches no column of H means:",
+   "o": [
+    "No error",
+    "An error in the first bit",
+    "An error in the parity bits only",
+    "More than one error; not uniquely decodable"
+   ],
+   "c": 3,
+   "e": "Only single errors give a syndrome equal to a column of H."
+  },
+  {
+   "ch": 4,
+   "q": "How many errors can a code with d_min = 2 correct?",
+   "o": [
+    "0",
+    "1",
+    "2",
+    "4"
+   ],
+   "c": 0,
+   "e": "Correcting 1 error needs d_min ≥ 3."
+  },
+  {
+   "ch": 5,
+   "q": "Which of these is a subspace of ℝ³?",
+   "o": [
+    "{(x, y, z) : x + y + z = 1}",
+    "{(x, y, z) : x = 2y}",
+    "The closed unit ball",
+    "{(x, y, z) : x ≥ 0}"
+   ],
+   "c": 1,
+   "e": "x = 2y passes through the origin and is closed under x + ky."
+  },
+  {
+   "ch": 5,
+   "q": "For subspaces U, W, which is always a subspace?",
+   "o": [
+    "U ∩ W",
+    "U ∪ W",
+    "U ∖ W",
+    "The complement of U"
+   ],
+   "c": 0,
+   "e": "The intersection of subspaces is always a subspace; the union only when one contains the other."
+  },
+  {
+   "ch": 5,
+   "q": "What is det of the matrix with rows (1, 2, 3), (2, 5, 7), (1, 3, 5)?",
+   "o": [
+    "0",
+    "4",
+    "1",
+    "−1"
+   ],
+   "c": 2,
+   "e": "1(25 − 21) − 2(10 − 7) + 3(6 − 5) = 4 − 6 + 3 = 1."
+  },
+  {
+   "ch": 5,
+   "q": "(3, 7, −4) = α₁(1, 2, 3) + α₂(2, 3, 7) + α₃(3, 5, 6). The coefficients are:",
+   "o": [
+    "2, 4, −3",
+    "3, −4, 2",
+    "1, 1, 0",
+    "2, −4, 3"
+   ],
+   "c": 3,
+   "e": "2(1,2,3) − 4(2,3,7) + 3(3,5,6) = (3, 7, −4)."
+  },
+  {
+   "ch": 5,
+   "q": "What is dim P₃?",
+   "o": [
+    "3",
+    "4",
+    "6",
+    "Infinite"
+   ],
+   "c": 1,
+   "e": "Basis 1, t, t², t³ has four elements."
+  },
+  {
+   "ch": 5,
+   "q": "The dimension of the plane {(x, y, z) : 3x − 4y + z = 0} is:",
+   "o": [
+    "2",
+    "1",
+    "3",
+    "0"
+   ],
+   "c": 0,
+   "e": "Two free variables x, y give the basis (1, 0, −3), (0, 1, 4)."
+  },
+  {
+   "ch": 5,
+   "q": "Do (2, 0, 0) and (0, −1, 0) form a basis of ℝ³?",
+   "o": [
+    "Yes, they are independent",
+    "Yes, their determinant is non-zero",
+    "No, they are dependent",
+    "No, two vectors cannot span ℝ³"
+   ],
+   "c": 3,
+   "e": "They are independent, but every combination has third coordinate 0."
+  },
+  {
+   "ch": 5,
+   "q": "What is the dimension of the space of 2 × 2 symmetric matrices?",
+   "o": [
+    "2",
+    "4",
+    "3",
+    "1"
+   ],
+   "c": 2,
+   "e": "Basis [1 0;0 0], [0 1;1 0], [0 0;0 1]."
+  },
+  {
+   "ch": 6,
+   "q": "Which formula is an inner product on ℝ²?",
+   "o": [
+    "x₁y₂ − x₂y₁",
+    "x₁y₁ − x₂y₂",
+    "2x₁y₁ + x₂y₂",
+    "x₁x₂y₁y₂"
+   ],
+   "c": 2,
+   "e": "Positive weights on the diagonal give a symmetric, positive definite form."
+  },
+  {
+   "ch": 6,
+   "q": "⟨u, v⟩ = x₁x₂y₁y₂ fails which axiom?",
+   "o": [
+    "Homogeneity",
+    "Symmetry",
+    "It is an inner product",
+    "None of the four"
+   ],
+   "c": 0,
+   "e": "⟨ku, v⟩ = k²⟨u, v⟩, e.g. 1080 versus 360 for k = 3."
+  },
+  {
+   "ch": 6,
+   "q": "With ⟨x, y⟩ = 2x₁y₁ + 3x₂y₂, what is cos θ for x = (1, 2), y = (1, 0)?",
+   "o": [
+    "1/√5",
+    "1/2",
+    "2/√5",
+    "1/√7"
+   ],
+   "c": 3,
+   "e": "⟨x, y⟩ = 2, ⟨x, x⟩ = 14, ⟨y, y⟩ = 2, so 2/√28 = 1/√7."
+  },
+  {
+   "ch": 6,
+   "q": "In C[0, 1] with ∫₀¹ fg dx, the angle between f = 1 and g = x is:",
+   "o": [
+    "45°",
+    "30°",
+    "60°",
+    "90°"
+   ],
+   "c": 1,
+   "e": "cos θ = (1/2)/(1/√3) = √3/2."
+  },
+  {
+   "ch": 6,
+   "q": "If ‖x‖ = ‖y‖ = 1 and ⟨x, y⟩ = −1/2, then ‖x − y‖ is:",
+   "o": [
+    "1",
+    "√2",
+    "√3",
+    "3"
+   ],
+   "c": 2,
+   "e": "‖x − y‖² = 1 + 1 − 2(−1/2) = 3."
+  },
+  {
+   "ch": 6,
+   "q": "Equality in Cauchy–Schwarz holds exactly when:",
+   "o": [
+    "x and y are linearly dependent",
+    "x and y are orthogonal",
+    "‖x‖ = ‖y‖",
+    "x and y are unit vectors"
+   ],
+   "c": 0,
+   "e": "The theorem states equality iff x and y are dependent; orthogonal vectors give ⟨x, y⟩ = 0 instead."
+  },
+  {
+   "ch": 6,
+   "q": "Gram–Schmidt on (1, 2, 0), (8, 1, −6): what is V₂?",
+   "o": [
+    "(7, −1, −6)",
+    "(8, 1, −6)",
+    "(2, −1, −2)",
+    "(6, −3, −6)"
+   ],
+   "c": 3,
+   "e": "⟨x₂, V₁⟩/⟨V₁, V₁⟩ = 10/5 = 2, so V₂ = (8, 1, −6) − 2(1, 2, 0)."
+  },
+  {
+   "ch": 6,
+   "q": "A unit vector orthogonal to (1, 1, 2) and (0, 1, 3) is:",
+   "o": [
+    "(1, −3, 1)/√11",
+    "(1, 1, −1)/√3",
+    "(3, −1, 0)/√10",
+    "(1, 2, 3)/√14"
+   ],
+   "c": 0,
+   "e": "The cross product is (1, −3, 1), with norm √11."
+  },
+  {
+   "ch": 6,
+   "q": "The matrix of ⟨f, g⟩ = ∫₀¹ fg dx on P₂ in the basis 1, x, x² has (i, j) entry:",
+   "o": [
+    "1/(i + j)",
+    "1/(i + j + 1)",
+    "i + j + 1",
+    "1/(ij)"
+   ],
+   "c": 1,
+   "e": "∫₀¹ xⁱ⁺ʲ dx = 1/(i + j + 1), giving the Hilbert matrix."
+  },
+  {
+   "ch": 7,
+   "q": "The symmetric matrix of 5x₁² − 10x₁x₂ + x₂² is:",
+   "o": [
+    "[5 −10; 0 1]",
+    "[5 −5; −5 1]",
+    "[5 10; 10 1]",
+    "[5 −5; 5 1]"
+   ],
+   "c": 1,
+   "e": "The cross-term −10 is split equally into −5 and −5."
+  },
+  {
+   "ch": 7,
+   "q": "2x² + 2xy + 3y² is:",
+   "o": [
+    "Indefinite",
+    "Negative definite",
+    "Positive definite",
+    "Positive semidefinite only"
+   ],
+   "c": 2,
+   "e": "D₁ = 2 > 0 and D₂ = 6 − 1 = 5 > 0."
+  },
+  {
+   "ch": 7,
+   "q": "x² + 4xy + 4y² is:",
+   "o": [
+    "Positive semidefinite",
+    "Positive definite",
+    "Indefinite",
+    "Negative semidefinite"
+   ],
+   "c": 0,
+   "e": "D₂ = 0 with D₁ = 1, D₁′ = 4 ≥ 0; it equals (x + 2y)²."
+  },
+  {
+   "ch": 7,
+   "q": "For A = [1 −2 4; −2 2 0; 4 0 −7], the leading minors are 1, −2, −18. The form is:",
+   "o": [
+    "Positive definite",
+    "Negative definite",
+    "Negative semidefinite",
+    "Indefinite"
+   ],
+   "c": 3,
+   "e": "D₁ > 0 but D₂ < 0 fits neither definite pattern."
+  },
+  {
+   "ch": 7,
+   "q": "For a positive definite form Q, the point x = 0 is:",
+   "o": [
+    "A strict global maximum",
+    "A saddle point",
+    "A strict global minimum",
+    "Not determined"
+   ],
+   "c": 2,
+   "e": "Q > 0 away from 0 and Q(0) = 0, so 0 is the minimum (the notes swap this)."
+  },
+  {
+   "ch": 7,
+   "q": "For which k is x² + 2kxy + 4y² positive definite?",
+   "o": [
+    "k > 2",
+    "−2 < k < 2",
+    "k < 4",
+    "All real k"
+   ],
+   "c": 1,
+   "e": "D₂ = 4 − k² > 0."
+  },
+  {
+   "ch": 7,
+   "q": "For constrained definiteness with n variables and m constraints, which bordered minors are checked?",
+   "o": [
+    "The first m",
+    "All m + n",
+    "Only M₂ₘ",
+    "The last n − m"
+   ],
+   "c": 3,
+   "e": "Only M₂ₘ₊₁, …, Mₘ₊ₙ carry information about A on Bx = 0."
+  },
+  {
+   "ch": 7,
+   "q": "Q = 5x₁² − 10x₁x₂ + x₂² has signature:",
+   "o": [
+    "0",
+    "2",
+    "1",
+    "−1"
+   ],
+   "c": 0,
+   "e": "Eigenvalues 3 ± √29 have opposite signs, so n₊ = n₋ = 1."
+  },
+  {
+   "ch": 7,
+   "q": "Under x = Py, the matrix of the form becomes:",
+   "o": [
+    "P⁻¹AP",
+    "PᵀAP",
+    "APPᵀ",
+    "PAPᵀ"
+   ],
+   "c": 1,
+   "e": "Q = (Py)ᵀA(Py) = yᵀ(PᵀAP)y."
+  }
+ ],
+ "practice": [
+  {
+   "ch": 1,
+   "q": "Write the negation of: (i) Some pilots are pirates; (ii) All businesses are closed; (iii) I am careful or I make mistakes; (iv) If today is Thanksgiving then tomorrow is Friday.",
+   "a": "(i) No pilot is a pirate. (ii) Some business is not closed. (iii) I am not careful and I make no mistakes (De Morgan). (iv) Today is Thanksgiving and tomorrow is not Friday (¬(p → q) ≡ p ∧ ¬q)."
+  },
+  {
+   "ch": 1,
+   "q": "Show that [(P ∨ Q) ∧ ¬P] → Q and (P → Q) ↔ (¬Q → ¬P) are tautologies.",
+   "a": "Build the truth tables: both final columns are all T. (The first is disjunctive syllogism; the second says a conditional equals its contrapositive.)"
+  },
+  {
+   "ch": 1,
+   "q": "Show that ¬(P ⊕ Q) and P ↔ Q are equivalent, and that ¬P → (Q → R) and Q → (P ∨ R) are equivalent.",
+   "a": "In both pairs the truth-table columns are identical. (Using p ⊕ q ≡ (p ∨ q) ∧ ¬(p ∧ q), ¬(P ⊕ Q) is true exactly when P and Q agree.)"
+  },
+  {
+   "ch": 1,
+   "q": "Show that (P → Q) → R and P → (Q → R) are not equivalent (give an assignment).",
+   "a": "Take P = F, Q = T, R = F. Left: (F → T) → F = T → F = F. Right: F → (T → F) = T. The sides differ, so they are not equivalent."
+  },
+  {
+   "ch": 1,
+   "q": "Write the converse, inverse and contrapositive of \"If you add two odd numbers then their sum is even\".",
+   "a": "Converse: if the sum is even then you added two odd numbers. Inverse: if you do not add two odd numbers then the sum is not even. Contrapositive: if the sum is not even then you did not add two odd numbers."
+  },
+  {
+   "ch": 1,
+   "q": "Find the PDNF and PCNF of (Q → P) ∧ (¬P ∧ Q) and of Q ∧ (P ∨ ¬Q).",
+   "a": "First: a contradiction, so PDNF is empty and PCNF = (¬P ∨ ¬Q)(¬P ∨ Q)(P ∨ ¬Q)(P ∨ Q). Second: true only at P = Q = T, so PDNF = P ∧ Q and PCNF = (¬P ∨ Q)(P ∨ ¬Q)(P ∨ Q)."
+  },
+  {
+   "ch": 1,
+   "q": "Show ¬Q, P → Q ⇒ ¬P, and that R → S follows from P → (P → S), ¬R ∨ P, Q.",
+   "a": "First: modus tollens. Second: P → (P → S) ≡ P → S (exportation and idempotence), ¬R ∨ P ≡ R → P; then R → P and P → S give R → S by hypothetical syllogism. Q is not needed."
+  },
+  {
+   "ch": 1,
+   "q": "Is the following valid? ¬(P ∧ ¬Q), ¬Q ∨ P, ¬R ∴ ¬P. (Tutorial 2, Q5.)",
+   "a": "Invalid. P = Q = T, R = F makes all three premises true and the conclusion ¬P false."
+  },
+  {
+   "ch": 1,
+   "q": "Translate with predicates: \"Everyone loves someone\" and \"There is someone everyone loves\". Are they equivalent?",
+   "a": "∀x∃y L(x, y) and ∃y∀x L(x, y). Not equivalent: the order of unlike quantifiers matters."
+  },
+  {
+   "ch": 1,
+   "q": "Prove or refute: ∀x[P(x) ∨ Q(x)] ⇒ ∀xP(x) ∨ ∀xQ(x).",
+   "a": "Refuted. Take U = {1, 2}, P true only at 1, Q true only at 2. Then ∀x[P ∨ Q] is true but neither ∀xP nor ∀xQ is true. (Only the reverse direction holds.)"
+  },
+  {
+   "ch": 1,
+   "q": "State the order of precedence of connectives and evaluate p ∧ ¬q → r for p = T, q = T, r = F.",
+   "a": "Precedence: ( ), ¬, ∧, ∨, →, ↔. Here p ∧ ¬q = T ∧ F = F, so F → F = T."
+  },
+  {
+   "ch": 1,
+   "q": "Define PDNF and PCNF; how many minterms exist for 4 variables?",
+   "a": "PDNF: an equivalent sum (disjunction) of minterms; PCNF: an equivalent product (conjunction) of maxterms; both are unique. For 4 variables there are 2⁴ = 16 minterms."
+  },
+  {
+   "ch": 1,
+   "q": "Using laws only, simplify (¬p ∧ ¬q ∧ r) ∨ (q ∧ r) ∨ (p ∧ r).",
+   "a": "Factor r: r ∧ [(¬p ∧ ¬q) ∨ q ∨ p]. By De Morgan, ¬p ∧ ¬q ≡ ¬(p ∨ q), and ¬(p ∨ q) ∨ (p ∨ q) ≡ T. So the formula ≡ r ∧ T ≡ r."
+  },
+  {
+   "ch": 1,
+   "q": "State the rules US, ES, EG, UG. Why must ES be applied before US in a derivation?",
+   "a": "US: ∀x P(x) ⇒ P(a) for any a. ES: ∃x P(x) ⇒ P(a) for some particular a. EG: P(a) ⇒ ∃x P(x). UG: P(a) ⇒ ∀x P(x) only for arbitrary a. ES introduces a particular element that must not clash with names already used, so it is applied first; US can then be applied to that same name."
+  },
+  {
+   "ch": 1,
+   "q": "Test the validity of: \"All humans are mammals; all mammals are warm-blooded; therefore all humans are warm-blooded\".",
+   "a": "Valid. ∀x[H(x) → M(x)], ∀x[M(x) → W(x)]. US on an arbitrary x gives H(x) → M(x) and M(x) → W(x); hypothetical syllogism gives H(x) → W(x); UG (x arbitrary) gives ∀x[H(x) → W(x)]."
+  },
+  {
+   "ch": 2,
+   "q": "A password has four digits followed by two capital letters. How many passwords are possible?",
+   "a": "Product rule: 10⁴ · 26² = 6 760 000."
+  },
+  {
+   "ch": 2,
+   "q": "How many 3-digit numbers can be formed from {4, 5, 9, 0, 1} if repetition is allowed? If it is not?",
+   "a": "With repetition: 4 · 5 · 5 = 100 (first digit not 0). Without repetition: 4 · 4 · 3 = 48."
+  },
+  {
+   "ch": 2,
+   "q": "Among 100 students, at least how many were born in the same month? How many students guarantee that four share a month?",
+   "a": "⌈100/12⌉ = 9. To force four in a month: 12 · 3 + 1 = 37."
+  },
+  {
+   "ch": 2,
+   "q": "In how many ways can the letters of MATHEMATICS be arranged? How many begin and end with the same letter?",
+   "a": "11!/(2!2!2!) = 4 989 600 (M, A, T each twice). Same first and last letter: choose M, A or T for both ends, then arrange the other 9 letters: 3 × 9!/(2!2!) = 272 160."
+  },
+  {
+   "ch": 2,
+   "q": "How many ways to distribute 12 identical sweets among 4 children if each child gets at least two?",
+   "a": "Give 2 each first; 4 sweets remain for 4 children: C(4 + 4 − 1, 4) = C(7, 4) = 35."
+  },
+  {
+   "ch": 2,
+   "q": "Find the number of integer solutions of x₁ + x₂ + x₃ = 15 with 0 ≤ xᵢ ≤ 6.",
+   "a": "Unrestricted: C(17, 2) = 136. One bound broken (xᵢ ≥ 7) leaves 8: C(10, 2) = 45 for each of 3 variables. Two bounds broken leave 1: C(3, 2) = 3 for each of 3 pairs. All three is impossible. Answer: 136 − 3·45 + 3·3 = 10."
+  },
+  {
+   "ch": 2,
+   "q": "How many integers from 1 to 500 are divisible by 3, 5 or 7?",
+   "a": "166 + 100 + 71 − 33 − 23 − 14 + 4 = 271."
+  },
+  {
+   "ch": 2,
+   "q": "Solve aₙ = 5aₙ₋₁ − 6aₙ₋₂, a₀ = 1, a₁ = 0.",
+   "a": "r² − 5r + 6 = 0, roots 2 and 3. aₙ = p·2ⁿ + q·3ⁿ with p + q = 1, 2p + 3q = 0, so p = 3, q = −2: aₙ = 3·2ⁿ − 2·3ⁿ (1, 0, −6, −30, …)."
+  },
+  {
+   "ch": 2,
+   "q": "Solve aₙ = 2aₙ₋₁ + 3ⁿ, a₀ = 2.",
+   "a": "Homogeneous A·2ⁿ. Particular c·3ⁿ: 3c = 2c + 3, so c = 3. aₙ = A·2ⁿ + 3·3ⁿ; a₀ = 2 gives A = −1. aₙ = 3ⁿ⁺¹ − 2ⁿ."
+  },
+  {
+   "ch": 2,
+   "q": "Using generating functions solve aₙ = 3aₙ₋₁ + 1, a₀ = 1.",
+   "a": "G − 1 − 3xG = x/(1 − x), so G = 1/((1 − x)(1 − 3x)) = (−1/2)/(1 − x) + (3/2)/(1 − 3x). Hence aₙ = (3ⁿ⁺¹ − 1)/2."
+  },
+  {
+   "ch": 2,
+   "q": "State and prove the generalised pigeonhole principle.",
+   "a": "If N objects are placed in k boxes, some box contains at least ⌈N/k⌉ objects. Proof: if every box held at most ⌈N/k⌉ − 1 < N/k objects, the total would be less than k · N/k = N, a contradiction."
+  },
+  {
+   "ch": 2,
+   "q": "State the inclusion–exclusion principle for three sets and use it to count the integers up to 1000 divisible by 2, 3 or 13.",
+   "a": "|A∪B∪C| = |A| + |B| + |C| − |A∩B| − |B∩C| − |A∩C| + |A∩B∩C|. The integers up to 1000 divisible by none of 2, 3, 13 number 308, so 1000 − 308 = 692 are divisible by at least one."
+  },
+  {
+   "ch": 2,
+   "q": "Obtain the explicit formula of the Fibonacci sequence.",
+   "a": "fₙ = fₙ₋₁ + fₙ₋₂, f₀ = 0, f₁ = 1. Characteristic equation r² − r − 1 = 0, roots (1 ± √5)/2. From k₁ + k₂ = 0 and k₁r₁ + k₂r₂ = 1: k₁ = 1/√5, k₂ = −1/√5. So fₙ = (1/√5)[((1 + √5)/2)ⁿ − ((1 − √5)/2)ⁿ]."
+  },
+  {
+   "ch": 2,
+   "q": "Explain how a particular solution is chosen when f(n) = n·2ⁿ and 2 is a root of multiplicity 1 of the characteristic equation.",
+   "a": "Normally the trial would be (p₀ + p₁n)2ⁿ. Because s = 2 is a root of multiplicity m = 1, multiply by nᵐ = n: try n(p₀ + p₁n)2ⁿ, substitute to find p₀, p₁, then fit the initial conditions to the full solution."
+  },
+  {
+   "ch": 2,
+   "q": "A team plays at least one game per day for 30 days, at most 45 games. Show that some run of consecutive days has exactly 14 games.",
+   "a": "Let aⱼ be the games played up to day j: 1 ≤ a₁ < ⋯ < a₃₀ ≤ 45. The 60 numbers a₁, …, a₃₀, a₁ + 14, …, a₃₀ + 14 lie in {1, …, 59}. By pigeonhole two are equal; since each half is distinct, aᵢ = aⱼ + 14 for some i > j, so exactly 14 games are played on days j + 1 to i."
+  },
+  {
+   "ch": 3,
+   "q": "Show that ℤ with a ∗ b = a + b − 1 is an abelian group. Find e and a⁻¹.",
+   "a": "Closure: a + b − 1 ∈ ℤ. Associative: both (a ∗ b) ∗ c and a ∗ (b ∗ c) equal a + b + c − 2. Identity: a + e − 1 = a ⇒ e = 1. Inverse: a + a′ − 1 = 1 ⇒ a′ = 2 − a. Commutative: a + b − 1 = b + a − 1. So it is an abelian group with e = 1, a⁻¹ = 2 − a."
+  },
+  {
+   "ch": 3,
+   "q": "Is (ℤ₈, ·) a monoid? Which elements are invertible?",
+   "a": "Yes: multiplication mod 8 is closed and associative with identity 1. Invertible elements: 1, 3, 5, 7, each its own inverse (e.g. 3·3 = 9 ≡ 1)."
+  },
+  {
+   "ch": 3,
+   "q": "Is (ℤ, −) a semigroup? Justify.",
+   "a": "No. Subtraction is not associative: (5 − 3) − 1 = 1 but 5 − (3 − 1) = 3."
+  },
+  {
+   "ch": 3,
+   "q": "List the subgroups of (ℤ₆, +).",
+   "a": "{0}, {0, 3}, {0, 2, 4} and ℤ₆ (orders 1, 2, 3, 6, all dividing 6)."
+  },
+  {
+   "ch": 3,
+   "q": "Find all cosets of {0, 3} in (ℤ₆, +).",
+   "a": "{0, 3}, {1, 4}, {2, 5} (6/2 = 3 cosets)."
+  },
+  {
+   "ch": 3,
+   "q": "Show that f : ℤ₁₂ → ℤ₃, f(x) = x mod 3 is a homomorphism. Find {x : f(x) = 0}.",
+   "a": "f(x + y) = (x + y) mod 3 = (f(x) + f(y)) mod 3, so f preserves addition. {x : f(x) = 0} = {0, 3, 6, 9}."
+  },
+  {
+   "ch": 3,
+   "q": "Prove: the intersection of two subgroups is a subgroup.",
+   "a": "The identity lies in both H₁ and H₂, so H₁ ∩ H₂ is non-empty. If a, b ∈ H₁ ∩ H₂ then ab⁻¹ ∈ H₁ and ab⁻¹ ∈ H₂ (each is a subgroup), so ab⁻¹ ∈ H₁ ∩ H₂. By the one-step test it is a subgroup."
+  },
+  {
+   "ch": 3,
+   "q": "Define semigroup, monoid and group, with one example each that separates them.",
+   "a": "Semigroup: closed and associative, e.g. (ℕ, +). Monoid: semigroup with identity, e.g. (ℤ₆, ·) (identity 1, but 2 has no inverse). Group: monoid with inverses, e.g. (ℤ, +)."
+  },
+  {
+   "ch": 3,
+   "q": "State and prove that the identity of a group is unique.",
+   "a": "If e and e′ are both identities, then e = e ∗ e′ (since e′ is an identity) and e ∗ e′ = e′ (since e is an identity), so e = e′."
+  },
+  {
+   "ch": 3,
+   "q": "State Lagrange's theorem and use it to show that a group of order 7 has only trivial subgroups.",
+   "a": "If G is finite and H is a subgroup, |H| divides |G| and the number of cosets is |G|/|H|. For |G| = 7, |H| divides 7 so |H| ∈ {1, 7}: H = {e} or H = G."
+  },
+  {
+   "ch": 3,
+   "q": "Show that ℚ⁺ with a ∗ b = ab/2 is a group.",
+   "a": "Closure: ab/2 is a positive rational. Associative: both bracketings give abc/4. Identity: ae/2 = a ⇒ e = 2. Inverse: aa′/2 = 2 ⇒ a′ = 4/a ∈ ℚ⁺. (It is also commutative, so abelian.)"
+  },
+  {
+   "ch": 4,
+   "q": "Find the weights of 110101 and 000111, and H(110101, 000111).",
+   "a": "|110101| = 4, |000111| = 3. 110101 ⊕ 000111 = 110010, so H = 3."
+  },
+  {
+   "ch": 4,
+   "q": "Find the minimum distance of {00000, 01110, 10101, 11011}. How many errors can it detect and correct?",
+   "a": "Pairwise distances 3, 3, 4, 4, 3, 3, so d_min = 3. It detects 2 errors and corrects 1."
+  },
+  {
+   "ch": 4,
+   "q": "Show that e(00) = 000000, e(01) = 011110, e(10) = 101010, e(11) = 111000 is not a group code.",
+   "a": "011110 ⊕ 101010 = 110100, which is not a code word, so the set is not closed under ⊕. (Also d_min = 2.)"
+  },
+  {
+   "ch": 4,
+   "q": "With G = [1 0 1 1 0 ; 0 1 0 1 1] find all code words.",
+   "a": "e(00) = 00000, e(10) = 10110 (row 1), e(01) = 01011 (row 2), e(11) = 10110 ⊕ 01011 = 11101."
+  },
+  {
+   "ch": 4,
+   "q": "For G = [I₃ | A] with A rows 111, 101, 011, write H and verify GHᵀ = 0.",
+   "a": "H = [Aᵀ | I₃] with rows 110100, 101010, 111001. Each row of G times Hᵀ gives 0 mod 2, so GHᵀ = 0."
+  },
+  {
+   "ch": 4,
+   "q": "Decode 011111 using the table of Example 4.8 (code words 000000, 001011, 010101, 011110, 100111, 101100, 110010, 111001).",
+   "a": "011111 is at distance 1 from 011110 (bit 6 flipped), so the message is 011."
+  },
+  {
+   "ch": 4,
+   "q": "How many errors can a code with d_min = 5 detect? Correct?",
+   "a": "Detects up to 4 errors (5 ≥ k + 1) and corrects up to 2 (5 ≥ 2k + 1)."
+  },
+  {
+   "ch": 4,
+   "q": "Define Hamming distance and state the detection and correction theorems.",
+   "a": "H(x, y) is the number of positions where x and y differ, equal to |x ⊕ y|. Theorem 1: a code detects up to k errors iff d_min ≥ k + 1. Theorem 2: it corrects up to k errors iff d_min ≥ 2k + 1 (decoding to the nearest code word)."
+  },
+  {
+   "ch": 4,
+   "q": "Define a group code and explain why its minimum distance is the minimum non-zero weight.",
+   "a": "A group code is an encoding whose range is a subgroup of (Bⁿ, ⊕). For distinct code words x, y, H(x, y) = |x ⊕ y| and x ⊕ y is a non-zero code word, so every distance is the weight of some non-zero code word, and every non-zero code word x has weight H(x, 0). Hence d_min = minimum non-zero weight. The zero word is excluded because only distinct words are compared."
+  },
+  {
+   "ch": 4,
+   "q": "Explain syndrome decoding, including the case where the syndrome matches no column.",
+   "a": "Compute s = H rᵀ (mod 2). If s = 0, r is a code word and the message is its first m digits. If s equals the j-th column of H, assume a single error in position j and flip bit j. If s ≠ 0 matches no column, more than one error occurred and r cannot be decoded uniquely."
+  },
+  {
+   "ch": 4,
+   "q": "Difference between even and odd parity; what can a single parity digit do?",
+   "a": "Even parity appends a digit making the total number of 1s even; odd parity makes it odd. A single parity digit detects an odd number of errors (in particular one error) but cannot locate or correct it."
+  },
+  {
+   "ch": 5,
+   "q": "Is W = {(x, y, z) : x + y + z = 1} a subspace of ℝ³? Is {(x, y, z) : x = 2y}?",
+   "a": "The first is not: 0 ∉ W (and the sum of two points has coordinate sum 2). The second is: if x = 2y and x′ = 2y′ then x + kx′ = 2(y + ky′), so it is closed under x + ky and contains 0."
+  },
+  {
+   "ch": 5,
+   "q": "Is the set of 2 × 2 symmetric matrices a subspace of M₂(ℝ)? Find a basis and the dimension.",
+   "a": "Yes (sums and multiples of symmetric matrices are symmetric). Basis: [1 0; 0 0], [0 1; 1 0], [0 0; 0 1]. Dimension 3."
+  },
+  {
+   "ch": 5,
+   "q": "Write (1, 1, 1) as a combination of (1, 0, 1), (0, 1, 1), (1, 1, 0).",
+   "a": "The matrix with these columns has determinant −2, so the solution is unique: a = b = c = 1/2. (1, 1, 1) = ½(1, 0, 1) + ½(0, 1, 1) + ½(1, 1, 0)."
+  },
+  {
+   "ch": 5,
+   "q": "Test (1, 0, 1), (0, 1, 1), (1, 1, 0) for independence.",
+   "a": "det = −2 ≠ 0, so they are independent."
+  },
+  {
+   "ch": 5,
+   "q": "Find a basis and the dimension of {(x, y, z) : x + 2y − z = 0}.",
+   "a": "z = x + 2y with x, y free: (x, y, z) = x(1, 0, 1) + y(0, 1, 2). Basis {(1, 0, 1), (0, 1, 2)}, dimension 2."
+  },
+  {
+   "ch": 5,
+   "q": "Show that the union of two subspaces U, W is a subspace iff U ⊆ W or W ⊆ U.",
+   "a": "If one contains the other, the union is the larger subspace. Conversely, if neither contains the other, pick u ∈ U ∖ W and w ∈ W ∖ U. If u + w were in U then w = (u + w) − u ∈ U, and if it were in W then u ∈ W; both are false, so u + w is in neither and the union is not closed."
+  },
+  {
+   "ch": 5,
+   "q": "What is dim P₃? Give a basis.",
+   "a": "dim P₃ = 4; basis {1, t, t², t³}."
+  },
+  {
+   "ch": 5,
+   "q": "State the subspace test and apply it to {(x, y) : y = 3x}.",
+   "a": "W ⊆ V is a subspace iff it is non-empty and x, y ∈ W, k ∈ K ⇒ x + ky ∈ W. For (x, y), (x′, y′) with y = 3x, y′ = 3x′: y + ky′ = 3x + 3kx′ = 3(x + kx′), so the combination lies on the line. It is a subspace."
+  },
+  {
+   "ch": 5,
+   "q": "Define linear independence, span, basis and dimension.",
+   "a": "Independent: a₁v₁ + ⋯ + aₖvₖ = 0 forces all aᵢ = 0. Span L(S): the set of all linear combinations of S (the smallest subspace containing S). Basis: an independent set that spans V. Dimension: the number of vectors in any basis (the same for every basis)."
+  },
+  {
+   "ch": 5,
+   "q": "Prove that every f is a sum of an even and an odd function, uniquely.",
+   "a": "Write f(x) = ½(f(x) + f(−x)) + ½(f(x) − f(−x)); the first part is even, the second odd. Uniqueness: Vₑ ∩ Vₒ = {0}, since a function both even and odd satisfies f(x) = f(−x) = −f(x), so f = 0. Hence V = Vₑ ⊕ Vₒ."
+  },
+  {
+   "ch": 5,
+   "q": "Show that (1, 2, 3), (2, 5, 7), (1, 3, 5) is a basis of ℝ³.",
+   "a": "det [1 2 3; 2 5 7; 1 3 5] = 4 − 6 + 3 = 1 ≠ 0, so the three vectors are independent; three independent vectors in the 3-dimensional space ℝ³ form a basis."
+  },
+  {
+   "ch": 6,
+   "q": "Is ⟨u, v⟩ = 2x₁y₁ + x₂y₂ an inner product on ℝ²? Find ‖(1, 2)‖ for it.",
+   "a": "Yes: symmetric, bilinear, and ⟨u, u⟩ = 2x₁² + x₂² > 0 for u ≠ 0 (positive diagonal weights). ‖(1, 2)‖² = 2 + 4 = 6, so ‖(1, 2)‖ = √6."
+  },
+  {
+   "ch": 6,
+   "q": "Is ⟨u, v⟩ = x₁y₁ − x₂y₂ an inner product? Justify.",
+   "a": "No: ⟨(0, 1), (0, 1)⟩ = −1 < 0, so positive definiteness fails."
+  },
+  {
+   "ch": 6,
+   "q": "In C[0, 1] with ∫₀¹ fg, find ⟨x, x²⟩, ‖x‖ and the angle between x and x².",
+   "a": "⟨x, x²⟩ = ∫₀¹ x³ dx = 1/4; ‖x‖ = 1/√3; ‖x²‖ = 1/√5. cos θ = (1/4)/((1/√3)(1/√5)) = √15/4 ≈ 0.968, so θ ≈ 14.5°."
+  },
+  {
+   "ch": 6,
+   "q": "Apply Gram–Schmidt to (1, 1, 0), (1, 0, 1) in ℝ³.",
+   "a": "u₁ = (1, 1, 0)/√2. ⟨u₁, x₂⟩ = 1/√2, so V₂ = (1, 0, 1) − ½(1, 1, 0) = (1/2, −1/2, 1), and u₂ = (1, −1, 2)/√6."
+  },
+  {
+   "ch": 6,
+   "q": "Find a unit vector orthogonal to (1, 2, 2) and (2, 1, −2).",
+   "a": "Cross product (1, 2, 2) × (2, 1, −2) = (−6, 6, −3), norm 9, so n = (1/3)(−2, 2, −1) (or its negative)."
+  },
+  {
+   "ch": 6,
+   "q": "If ‖x‖ = ‖y‖ = 1 and ⟨x, y⟩ = −1/2, find ‖x − y‖.",
+   "a": "‖x − y‖² = ‖x‖² + ‖y‖² − 2⟨x, y⟩ = 1 + 1 + 1 = 3, so ‖x − y‖ = √3."
+  },
+  {
+   "ch": 6,
+   "q": "Show that if x = (x₁, …, xₙ) makes angles θᵢ with the basis vectors eᵢ, then cos²θ₁ + ⋯ + cos²θₙ = 1.",
+   "a": "cos θᵢ = ⟨x, eᵢ⟩/(‖x‖‖eᵢ‖) = xᵢ/‖x‖. So Σ cos²θᵢ = Σ xᵢ²/‖x‖² = ‖x‖²/‖x‖² = 1."
+  },
+  {
+   "ch": 6,
+   "q": "State the four inner-product axioms.",
+   "a": "For all u, v, w and real k: (1) symmetry ⟨u, v⟩ = ⟨v, u⟩; (2) additivity ⟨u + v, w⟩ = ⟨u, w⟩ + ⟨v, w⟩; (3) homogeneity ⟨ku, v⟩ = k⟨u, v⟩; (4) positive definiteness ⟨u, u⟩ ≥ 0 with equality iff u = 0."
+  },
+  {
+   "ch": 6,
+   "q": "State and prove the Cauchy–Schwarz inequality.",
+   "a": "⟨x, y⟩² ≤ ⟨x, x⟩⟨y, y⟩, with equality iff x, y are dependent. Proof: for all real t, 0 ≤ ⟨x + ty, x + ty⟩ = ⟨y, y⟩t² + 2⟨x, y⟩t + ⟨x, x⟩. A quadratic at² + 2bt + c that is never negative has b² ≤ ac, which gives ⟨x, y⟩² ≤ ⟨x, x⟩⟨y, y⟩."
+  },
+  {
+   "ch": 6,
+   "q": "State the Gram–Schmidt process and use it to produce an orthonormal basis from {(1, 1, 0), (0, 1, 1), (1, 0, 1)}.",
+   "a": "V₁ = x₁, Vₖ = xₖ − Σ (⟨xₖ, Vᵢ⟩/⟨Vᵢ, Vᵢ⟩)Vᵢ, uₖ = Vₖ/‖Vₖ‖. Applying it: u₁ = (1, 1, 0)/√2, u₂ = (−1, 1, 2)/√6, u₃ = (1, −1, 1)/√3."
+  },
+  {
+   "ch": 6,
+   "q": "Prove the triangle inequality for an inner product space.",
+   "a": "‖x + y‖² = ‖x‖² + 2⟨x, y⟩ + ‖y‖² ≤ ‖x‖² + 2‖x‖‖y‖ + ‖y‖² (Cauchy–Schwarz) = (‖x‖ + ‖y‖)². Taking square roots, ‖x + y‖ ≤ ‖x‖ + ‖y‖."
+  },
+  {
+   "ch": 7,
+   "q": "Write 2x² − 6xy + 5y² as xᵀAx with symmetric A and classify it.",
+   "a": "A = [2 −3; −3 5]. D₁ = 2 > 0, D₂ = 10 − 9 = 1 > 0: positive definite."
+  },
+  {
+   "ch": 7,
+   "q": "Classify Q = x₁² + x₂² + x₃² + 2x₁x₂ + 2x₂x₃ + 2x₁x₃ using eigenvalues or minors.",
+   "a": "A is the 3 × 3 all-ones matrix. D₁ = 1, D₂ = 0, D₃ = 0; eigenvalues 3, 0, 0 (all ≥ 0). Positive semidefinite, not definite. Indeed Q = (x₁ + x₂ + x₃)²."
+  },
+  {
+   "ch": 7,
+   "q": "Give an example of a positive semidefinite form in three variables that is not positive definite.",
+   "a": "Q = (x₁ + x₂ + x₃)², or x₁² + x₂² (zero at (0, 0, 1) ≠ 0)."
+  },
+  {
+   "ch": 7,
+   "q": "Classify Q = −2x₁² − 3x₂² − x₃².",
+   "a": "Diagonal with all entries negative: D₁ = −2, D₂ = 6, D₃ = −6 (alternating, starting negative). Negative definite."
+  },
+  {
+   "ch": 7,
+   "q": "For which k is x² + 2kxy + 4y² positive definite?",
+   "a": "A = [1 k; k 4]: D₁ = 1 > 0 and D₂ = 4 − k² > 0, so −2 < k < 2."
+  },
+  {
+   "ch": 7,
+   "q": "Find the definiteness of Q = x₁² + x₂² on the constraint x₁ + x₂ = 0 using the two-variable bordered determinant.",
+   "a": "Constraint coefficients A = 1, B = 1. det [0 1 1; 1 1 0; 1 0 1] = −1(1) + 1(−1) = −2 < 0, so Q is positive definite on the line (indeed q = 2t²)."
+  },
+  {
+   "ch": 7,
+   "q": "State Sylvester's law of inertia.",
+   "a": "When a symmetric matrix is diagonalised as PᵀAP with diagonal entries 1, −1, 0, the numbers n₊, n₋, n₀ of each do not depend on the diagonalisation chosen. The signature is n₊ − n₋."
+  },
+  {
+   "ch": 7,
+   "q": "Define positive definite, positive semidefinite, negative definite and indefinite.",
+   "a": "Q = xᵀAx is positive definite if Q(x) > 0 for all x ≠ 0; positive semidefinite if Q(x) ≥ 0 for all x; negative definite if Q(x) < 0 for all x ≠ 0; indefinite if Q takes both positive and negative values."
+  },
+  {
+   "ch": 7,
+   "q": "State Sylvester's criterion and show why D₁ ≥ 0, D₂ ≥ 0 is not enough for semidefiniteness.",
+   "a": "Positive definite ⟺ all leading principal minors Dₖ > 0; negative definite ⟺ they alternate starting negative; a non-zero Dₖ fitting neither pattern ⇒ indefinite. For semidefiniteness all principal minors are needed. Example: Q = −x₂² has a = 0, b = 0, c = −1, so D₁ = 0 and D₂ = 0, yet Q < 0 for x₂ ≠ 0; the missing minor D₁′ = c = −1 reveals this."
+  },
+  {
+   "ch": 7,
+   "q": "State the bordered-matrix test and apply it to x₁² + x₂² − x₃² + 4x₁x₃ − 2x₁x₂ on x₁ + x₂ + x₃ = 0.",
+   "a": "With H = [0 B; Bᵀ A], Q is positive definite on Bx = 0 iff the last n − m leading minors M₂ₘ₊₁, …, Mₘ₊ₙ all have sign (−1)ᵐ, and negative definite iff they alternate with M₂ₘ₊₁ of sign (−1)ᵐ⁺¹ and Mₘ₊ₙ of sign (−1)ⁿ. Here n = 3, m = 1: M₃ = −4, M₄ = 16, signs (−, +). PD needs (−, −); ND needs (+, −). Neither holds: indefinite on the constraint."
+  },
+  {
+   "ch": 7,
+   "q": "Describe how the sign of Q decides the nature of a critical point.",
+   "a": "Near a critical point the first-order Taylor terms vanish and the second-order term is a quadratic form in the displacement h. If it is positive definite the point is a local minimum; if negative definite, a local maximum; if indefinite, a saddle."
+  }
+ ]
+}

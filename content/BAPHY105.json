@@ -1,0 +1,1974 @@
+{
+ "code": "BAPHY105",
+ "name": "Engineering Physics",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Wave–Particle Duality",
+   "items": [
+    "Introduction: why classical physics fails",
+    "Dual nature of radiation",
+    "Young's double-slit experiment",
+    "Blackbody radiation",
+    "Wien's displacement and Stefan–Boltzmann laws",
+    "Rayleigh–Jeans law, Wien's law and the ultraviolet catastrophe",
+    "Planck's quantum hypothesis and Planck's law",
+    "Compton effect",
+    "Photoelectric effect",
+    "Dual nature of matter",
+    "de Broglie hypothesis",
+    "Heisenberg uncertainty principle",
+    "Young's double-slit experiment with electrons",
+    "Stern–Gerlach experiment",
+    "Stern–Gerlach technical details",
+    "Wave function and probability interpretation",
+    "Properties of the wavefunction",
+    "Schrödinger wave equation"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Mathematical Foundations of Quantum Mechanics",
+   "items": [
+    "Why study the mathematical formalism?",
+    "Particle in a 1-D box and the idea of a vector space",
+    "Linear vector space",
+    "Examples of vector spaces",
+    "Formal definition of a vector space",
+    "Inner product and dual vectors",
+    "Examples of inner products",
+    "Outer product of vectors",
+    "Linearly independent vectors and basis vectors",
+    "Examples of bases",
+    "Hilbert space",
+    "Tensor product of vector spaces",
+    "Product states and entangled states",
+    "Dirac notation",
+    "Operators",
+    "Operators in different Hilbert spaces",
+    "Types of operators: Hermitian, projection, unitary",
+    "Eigenvalues and eigenvectors",
+    "Pauli matrices and commutation relations",
+    "Eigenvalues and eigenvectors of the Pauli matrices",
+    "Properties of the Pauli matrices",
+    "Connection to quantum computing"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Postulates of Quantum Mechanics",
+   "items": [
+    "Introduction to the postulates",
+    "State of the system (Postulate 1)",
+    "Observables (Postulate 2)",
+    "Examples of Hermitian operators: position, momentum, Hamiltonian, spin",
+    "Expectation values (Postulate 3)",
+    "Expectation values in terms of eigenstates",
+    "Measurement in quantum mechanics (Postulate 4)",
+    "Connection to the electron double-slit experiment",
+    "Sequential Stern–Gerlach experiment",
+    "Schrödinger equation (Postulate 5)",
+    "Solution for a time-independent Hamiltonian",
+    "Unitary-operator approach",
+    "Schrödinger equation in the position basis",
+    "Time-independent Schrödinger equation (separation of variables)"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Applications of Quantum Mechanics",
+   "items": [
+    "Introduction: the time-independent Schrödinger equation",
+    "Particle in a 1-D infinite potential well",
+    "The potential",
+    "Solving the Schrödinger equation",
+    "Quantization of energy",
+    "Normalization",
+    "Energy levels, wave functions and probabilities",
+    "Time evolution of the wave function",
+    "Particle in a 3-D infinite potential well",
+    "Separation of variables",
+    "Degeneracy",
+    "Quantum tunnelling",
+    "Why tunnelling is impossible classically",
+    "Tunnelling through a potential barrier",
+    "Scanning tunnelling microscope (STM)"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Elements of Quantum Computing",
+   "items": [
+    "Introduction to classical computation",
+    "How information is encoded physically",
+    "How information is stored",
+    "How information is communicated",
+    "How information is processed: transistors and logic gates",
+    "Introduction to quantum computation",
+    "How qubits can be encoded physically",
+    "How quantum information can be stored",
+    "How quantum information can be processed",
+    "Classical vs quantum computation",
+    "Single-qubit states: Bloch sphere",
+    "Two qubits: product and entangled states",
+    "Bell states",
+    "n-qubit systems",
+    "Quantum entanglement",
+    "Why entanglement is important: teleportation and cryptography",
+    "How entanglement is created in labs",
+    "Entanglement in quantum computation",
+    "Introduction to quantum gates",
+    "Single-qubit gates: Pauli-X, Pauli-Z, Pauli-Y",
+    "Hadamard gate",
+    "Two-qubit gates",
+    "Local and non-local gates",
+    "Local operations and classical communication (LOCC)",
+    "CNOT gate",
+    "Broad perspective on quantum computation"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "ch": 1,
+   "title": "Failure of classical physics and Young's double-slit experiment",
+   "body": "# Why classical physics fails\n**Classical physics** = motion of matter by Newton's equations + light as described by Maxwell's equations. It works brilliantly for stones, rockets, planets and gas molecules, but fails at subatomic scales:\n- Newton's equation cannot explain why electrons revolve around the nucleus in specific orbits.\n- Maxwell's equations cannot explain the Compton effect, the photoelectric effect or the blackbody spectrum.\nThe formalism that is accurate in the subatomic domain is **quantum mechanics** (part of modern physics).\n\n**Dual nature of radiation**: electromagnetic radiation shows both wave-like behaviour (interference, diffraction, polarisation) and particle-like behaviour (blackbody radiation, Compton effect, photoelectric effect).\n\n# Young's double-slit experiment (wave nature of light)\n- **Diffraction**: spreading and bending of a wave around obstacles or through narrow openings (happens even for a single wave).\n- **Interference**: two or more coherent waves overlap, giving alternating bright (constructive) and dark (destructive) regions.\n\nSet-up: monochromatic light of wavelength λ falls on two slits separated by d; the screen is at distance D ≫ d. Each slit acts as a source of secondary waves, and the overlapping waves form fringes.\n\nPath difference between the two rays reaching a point at angle θ:\n```\nΔx = d sin θ\nBright:  d sin θ = nλ          n = 0, 1, 2, …   (1.1)\nDark:    d sin θ = (n + ½)λ    n = 0, 1, 2, …   (1.2)\n```\n# Fringe width derivation\n1. For a point at height y on the screen, small θ: Δx = d sin θ ≈ d tan θ = yd/D.\n2. Bright fringe when Δx = nλ, so yₙ = nλD/d.\n3. Dark fringe when Δx = (n + ½)λ.\n4. Fringe width β = yₙ₊₁ − yₙ:\n```\nβ = λD/d   (independent of the order n)\n```\n# Significance\nYoung first showed interference of light in 1801. Interference and diffraction happen only for waves, so the fringe pattern proves light is a wave (Maxwell: an electromagnetic wave). This view held until blackbody radiation studies changed it.",
+   "kp": [
+    "Path difference Δx = d sin θ ≈ yd/D (small angle, D ≫ d)",
+    "Bright fringe: d sin θ = nλ; dark fringe: d sin θ = (n + ½)λ",
+    "Fringe width β = λD/d, independent of n",
+    "Diffraction = spreading of one wave; interference = superposition of coherent waves",
+    "Interference fringes are proof of the wave nature of light",
+    "Classical physics fails for atomic orbits, Compton effect, photoelectric effect and blackbody spectrum"
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Blackbody radiation and Planck's quantum hypothesis",
+   "body": "# Blackbody\nA **blackbody** is an idealised object that absorbs all radiation falling on it and re-emits thermal radiation that depends only on its temperature T (not on surface or composition). Hotter bodies emit more intensely at shorter wavelengths: a stove burner glows dull red, a hotter tungsten filament glows yellowish.\n\n**Spectral density** Bλ(T) (or Bν(T) per frequency) = intensity emitted per unit volume per unit time at each wavelength.\n\n# Experimental features of the spectrum\n- Non-monotonic: rises from zero, peaks, then falls slowly in the infrared.\n- **Wien's displacement law**: the peak wavelength decreases as T rises:\n```\nλmax = b/T,   b = 2.892 × 10⁻³ m K (notes; standard value 2.898 × 10⁻³)\n```\n- **Stefan–Boltzmann law**: total power per unit area (area under the curve) grows as T⁴:\n```\nI = σT⁴,   σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴\n```\n# Classical attempts\n- **Rayleigh–Jeans law**: Bλ = 8πkBT/λ⁴. Agrees only at long wavelengths; diverges as λ → 0. This failure is the **ultraviolet catastrophe**.\n- **Wien's law**: Bλ = (8πhc/λ⁵) e^(−hc/λkBT). Agrees only at short wavelengths.\nBoth assume energy changes smoothly (continuously), so neither explains the full curve.\n\n# Planck's hypothesis (1900)\nRadiation sources are oscillating atoms whose energy is **quantized**:\n```\nE = nhν,  n = 1, 2, 3, …     h = 6.63 × 10⁻³⁴ J s\nE₂ − E₁ = hν   (one quantum emitted)\n```\nPlanck's law (fits all wavelengths):\n```\nBλ(T) = (8πhc/λ⁵) · 1/(e^(hc/λkBT) − 1)        (1.7)\nBν(T) = (8πhν³/c³) · 1/(e^(hν/kBT) − 1)        (1.8)\n```\nThe frequency form follows from Bν = Bλ |dλ/dν| with λ = c/ν and |dλ/dν| = c/ν² (a Jacobian, not just substitution).\n\n# Limits of Planck's law\nLet x = hc/λkBT.\n- Short λ (x ≫ 1): 1/(eˣ − 1) ≈ e⁻ˣ → Wien's law.\n- Long λ (x → 0): 1/(eˣ − 1) ≈ 1/x → Rayleigh–Jeans law.\n- Finding the peak gives λmax = b/T; integrating over all λ gives I = σT⁴.\nSo Planck's law explains every feature of blackbody radiation and establishes quantization of light.",
+   "kp": [
+    "Blackbody emission depends only on temperature",
+    "Wien's displacement: λmax T = b (2.892 × 10⁻³ m K in notes)",
+    "Stefan–Boltzmann: I = σT⁴, σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴",
+    "Rayleigh–Jeans works only at long λ — fails at short λ (ultraviolet catastrophe)",
+    "Wien's law works only at short λ",
+    "Planck: oscillator energy quantized, E = nhν; quantum emitted E₂ − E₁ = hν",
+    "Planck's law reduces to Wien (x ≫ 1) and Rayleigh–Jeans (x → 0)",
+    "Bλ → Bν needs the Jacobian |dλ/dν| = c/ν²"
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Particle nature of light and matter waves",
+   "body": "# Compton effect\nA photon collides with an electron; the electron gains kinetic energy and the photon's wavelength increases. If light were only a wave, the scattered wavelength would not change. Compton treated photon and electron as particles in an elastic collision (energy and momentum conserved):\n```\nΔλ = λ′ − λ = (h/mₑc)(1 − cos θ)        (1.9)\nh/mₑc = 0.2429 × 10⁻¹¹ m ≈ 2.43 pm  (Compton wavelength)\n```\nShift is zero at θ = 0°, grows with θ, maximum Δλmax = 2h/mₑc at 180°. It does not depend on the incident wavelength.\n\n# Photoelectric effect\nClassical theory predicts intense low-frequency light should eventually eject electrons. Experiment shows:\n- emission only above a threshold frequency;\n- above it, electron kinetic energy rises with frequency;\n- intensity changes only the number of electrons, not their energy.\nEinstein: light consists of photons of energy E = hν; one photon ejects one electron only if its energy exceeds the work function ϕ. Editor's form: Kmax = hν − ϕ, threshold ν₀ = ϕ/h.\n\n# de Broglie hypothesis\nAll matter (electrons, cricket balls…) has a wave nature:\n```\nλ = h/p           (1.10)\nλ = h/√(2mE)      (1.11)  E = kinetic energy, non-relativistic\nλ = h/√(2m|q|V)   charge accelerated through V\n```\nMacroscopic objects: a 0.15 kg ball at 161 km/h has λ ≈ 1.0 × 10⁻³⁴ m — unobservable. An electron at 0.1c has λ ≈ 2.4 × 10⁻¹¹ m (24 pm), comparable to atomic sizes, so electron diffraction is observable. Higher V → larger p → smaller λ.\n\n# Heisenberg uncertainty principle\n```\nΔx · Δpₓ ≥ h/4π = ħ/2\n```\nA pure wave of one wavelength has definite p but Δx → ∞; a localized particle needs a wave packet of many wavelengths, so Δp grows. It is a consequence of the wave nature of matter, not instrument error. Consequences: an electron cannot be at rest in an atom; microscopic particles have no definite trajectories; effects are negligible for macroscopic objects.\n\n# Electron double-slit experiment\n- Electrons form bright/dark fringes: P₁₂(x) ≠ P₁(x) + P₂(x). Measuring β = λD/d checks λ = h/p.\n- Sent one at a time, each electron lands as a dot, yet dots build up the same pattern: an electron interferes with itself.\n- A which-slit detector destroys the fringes: P₁₂ = P₁ + P₂. Localizing the electron to ~d gives a random transverse momentum (Δx Δpₓ ≥ ħ/2), scrambling the relative phase.",
+   "kp": [
+    "Compton shift Δλ = (h/mₑc)(1 − cos θ); zero at 0°, max 2h/mₑc at 180°",
+    "Compton wavelength h/mₑc ≈ 2.43 pm; shift independent of incident λ",
+    "Photoelectric: frequency controls electron energy, intensity controls number",
+    "de Broglie: λ = h/p = h/√(2mE) = h/√(2m|q|V)",
+    "Δx·Δpₓ ≥ ħ/2 — intrinsic, not instrument error",
+    "Single electrons build an interference pattern; which-path detection destroys it",
+    "Electron double-slit shows wave–particle duality, superposition, probability and the role of measurement"
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Stern–Gerlach experiment, wavefunction and Schrödinger equation",
+   "body": "# Stern–Gerlach experiment (1921)\nA beam of silver atoms from an oven passes through a collimator and an **inhomogeneous** magnetic field, then hits a detector plate.\n- Field off: one spot (classical and observed).\n- Field on: classical prediction is a continuous spread; observed: **two sharp spots**.\nThis shows electrons have intrinsic angular momentum (**spin**) whose component along any direction is quantized.\n\nTechnical details:\n```\nμ = IA = (e/2m)L          (current-loop moment)\nU = −μ·B,   F = −∇U = ∇(μ·B)\nB ≈ Bz(z) ẑ  ⇒  Fz = μz dBz/dz\nSpin-½:  μz = ±μB,  μB = eh/4πm  (Bohr magneton)\nFz = ±μB dBz/dz  → two trajectories\n```\nA uniform field gives no net force, so the field must be non-uniform. **Why silver atoms?** They are neutral (no Lorentz force, which would swamp the spin force on free electrons), and the unpaired valence electron is in an s-orbital, so the orbital moment vanishes and splitting comes only from spin. The field converts an invisible spin into a visible landing position.\n\n# Wavefunction Ψ(x,t)\nA successful theory must include duality, the uncertainty principle, superposition, probabilistic predictions and the role of measurement. The **wavefunction** gives a complete description of the system. Properties:\n- Contains all information about the system.\n- Probability density |Ψ(x,t)|² = Ψ*Ψ (real, ≥ 0). If ψ = a + ib, |ψ|² = a² + b².\n- Normalization: ∫ |Ψ|² dx = 1 (from −∞ to ∞).\n- Continuous and single-valued.\n- Obeys superposition: Ψ = c₁Ψ₁ + c₂Ψ₂. Double slit: |Ψ₁ + Ψ₂|² = |Ψ₁|² + |Ψ₂|² + 2 Re(Ψ₁*Ψ₂); the last term is interference.\n- Found by solving the Schrödinger equation.\n\n# Schrödinger wave equation (postulated, not derived)\n```\niħ ∂Ψ/∂t = ĤΨ                          (1.12)\nĤ = −(ħ²/2m) ∂²/∂x² + V(x,t)           (1.13)\np̂ = −iħ ∂/∂x,   ħ = h/2π\n```\nIt comes from H = p²/2m + V with p replaced by the operator. It is linear and first order in time (unlike the classical wave equation), the quantum counterpart of Newton's second law. Only V changes between systems: V = 0 for a free particle, Coulomb attraction for an atom, a periodic potential in a crystal. It does not apply to photons or relativistic particles, and spin needs the abstract state-vector framework of Module 2.",
+   "kp": [
+    "Stern–Gerlach: two spots instead of a continuous spread ⇒ spin component is quantized",
+    "Force needs a non-uniform field: Fz = μz dBz/dz = ±μB dBz/dz",
+    "Bohr magneton μB = eh/4πm",
+    "Silver atoms: neutral (no Lorentz force) and s-electron (no orbital moment)",
+    "|Ψ|² = Ψ*Ψ is the probability density; ∫|Ψ|² dx = 1",
+    "Well-behaved Ψ: single-valued, continuous, normalizable",
+    "TDSE: iħ ∂Ψ/∂t = ĤΨ with Ĥ = −(ħ²/2m)∂²/∂x² + V",
+    "Schrödinger equation is postulated, linear and first order in time"
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Linear vector spaces",
+   "body": "# Why vector spaces?\nWavefunctions can be superposed like ordinary vectors, so linear algebra on Hilbert spaces is the natural language of quantum mechanics. Example: a particle in a 1-D box has energy eigenfunctions\n```\nψₙ(x) = √(2/L) sin(nπx/L),  n = 1, 2, 3, …\nΨ(x) = Σ cₙ ψₙ(x)   (cₙ complex)\n```\nThe {ψₙ} act like the unit vectors î, ĵ, k̂: they span all acceptable wavefunctions, are orthogonal (∫₀ᴸ ψₘψₙ dx = 0 for m ≠ n), and cₙ says \"how much\" of each ψₙ is in Ψ. Observables are linear operators; their eigenvalues/eigenvectors give measurement outcomes.\n\n# Definition\nA **linear vector space** is a set of vectors {|ψ⟩, |ϕ⟩, |χ⟩, …}, a set of scalars {a, b, c, …}, a rule for addition and a rule for scalar multiplication obeying:\n\n**Addition**\n- Closure: |ψ⟩ + |ϕ⟩ is in the space\n- Commutativity: |ψ⟩ + |ϕ⟩ = |ϕ⟩ + |ψ⟩\n- Associativity: (|ψ⟩ + |ϕ⟩) + |χ⟩ = |ψ⟩ + (|ϕ⟩ + |χ⟩)\n- Zero vector: |0⟩ + |ψ⟩ = |ψ⟩\n- Inverse: |ψ⟩ + (−|ψ⟩) = |0⟩\n\n**Scalar multiplication**\n- Closure: a|ψ⟩ + b|ϕ⟩ is in the space\n- Distributivity: a(|ψ⟩ + |ϕ⟩) = a|ψ⟩ + a|ϕ⟩ and (a + b)|ψ⟩ = a|ψ⟩ + b|ψ⟩\n- Associativity of scalars: a(b|ψ⟩) = (ab)|ψ⟩\n- Unit and zero scalar: 1|ψ⟩ = |ψ⟩, 0|ψ⟩ = |0⟩\n\n# Examples\n- 3-D vectors (ℝ³), n-dimensional vectors (ℝⁿ).\n- Real 2 × 2 matrices (entry-wise addition and scaling).\n- Functions on [0, 1]; square-integrable wavefunctions.\n- Polynomials of degree ≤ 2.\nWhat matters is the operations and rules, not the form of the objects. Dirac's ket |α⟩ can stand for any of them.\n\n# Non-example\nPolynomials of **exactly** degree 2 are not a vector space: the zero polynomial is not in the set, and x² + (−x²) = 0 is not of degree 2 (not closed).\n\n**Exam tip:** to show a set is not a vector space, one counterexample is enough — first check the zero vector and closure under addition.",
+   "kp": [
+    "A vector space needs closure under addition and scalar multiplication plus the axioms",
+    "Addition axioms: closure, commutativity, associativity, zero vector, inverse",
+    "Multiplication axioms: closure, distributivity, scalar associativity, unit and zero scalar",
+    "Matrices, functions, polynomials (degree ≤ 2) and wavefunctions are all vector spaces",
+    "Polynomials of exactly degree 2 fail: no zero vector, not closed",
+    "Box eigenfunctions ψₙ = √(2/L) sin(nπx/L) form a basis like î, ĵ, k̂"
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Inner product, dual space, outer product and bases",
+   "body": "# Inner product\nThe **inner product** ⟨u|v⟩ generalizes the dot product and measures the overlap of two vectors.\n- It is a scalar (complex in general).\n- Conjugate symmetry: ⟨u|v⟩ = ⟨v|u⟩* (so in general ⟨u|v⟩ ≠ ⟨v|u⟩).\n- Positive: ⟨v|v⟩ ≥ 0, norm ‖v‖ = √⟨v|v⟩, zero only for |0⟩.\n- Linear in the ket: ⟨u|(a|v⟩ + b|w⟩) = a⟨u|v⟩ + b⟨u|w⟩.\n\nEvery ket |u⟩ has a **bra** ⟨u|. The set of bras is the **dual space** V*: linear functionals mapping kets to scalars; V* is itself a vector space. For a column vector, the bra is the conjugate transpose: ⟨f| = (|f⟩)† = (f₁*, f₂*).\n```\nVectors:   ⟨v|u⟩ = v₁*u₁ + v₂*u₂ + … + vₙ*uₙ\nFunctions: ⟨f|g⟩ = ∫ f*(x) g(x) dx\nMatrices:  ⟨A|B⟩ = Tr(A†B) = Σ aᵢⱼ* bᵢⱼ\nBorn rule: P(a) = |⟨a|ψ⟩|²\n```\nExample: |u⟩ = (1 + i, 2)ᵀ, |v⟩ = (2 − i, 3)ᵀ ⇒ ⟨u|v⟩ = (1 − i)(2 − i) + 6 = 7 − 3i. Conjugate symmetry makes ⟨ψ|ψ⟩ real and non-negative (so it can be a probability); linearity makes superposition and interference work.\n\n# Outer product\n|u⟩⟨v| is an **operator**: (|u⟩⟨v|)|w⟩ = |u⟩⟨v|w⟩ — it takes the component of |w⟩ along |v⟩ and points it along |u⟩. In components (|u⟩⟨v|)ᵢⱼ = uᵢvⱼ*. For functions it is an integral operator with kernel K(x, y) = f(x)g*(y). Properties: (|u⟩⟨v|)† = |v⟩⟨u|; if ⟨u|u⟩ = 1, |u⟩⟨u| is a projection operator and ⟨ψ|(|u⟩⟨u|)|ψ⟩ = |⟨u|ψ⟩|².\n\n# Linear independence and basis\n{|ϕ₁⟩, …, |ϕ_N⟩} is **linearly independent** if a₁|ϕ₁⟩ + … + a_N|ϕ_N⟩ = |0⟩ only for all aᵢ = 0. A **basis** is a linearly independent set that spans the space; the **dimension** is the number of basis vectors.\n```\n|ψ⟩ = Σ aⱼ |eⱼ⟩,   aⱼ = ⟨eⱼ|ψ⟩\nOrthonormal: ⟨eᵢ|eⱼ⟩ = δᵢⱼ\nCompleteness: Σ |eⱼ⟩⟨eⱼ| = I\n```\nIn QM aⱼ is a probability amplitude and |aⱼ|² the probability. Examples: standard bases of ℝ² and ℝ³; complex functions (infinite-dimensional); spin-½ with |↑⟩ = (1, 0)ᵀ, |↓⟩ = (0, 1)ᵀ, and x/y bases |±x⟩ = (1, ±1)ᵀ/√2, |±y⟩ = (1, ±i)ᵀ/√2. Example of dependence: (1,0,1), (0,1,1), (1,1,2) — the third is the sum of the first two. 1, x, x² on [0, 1] are independent.",
+   "kp": [
+    "Bra = conjugate transpose of the ket; conjugate the bra components",
+    "⟨u|v⟩ = ⟨v|u⟩*; ⟨v|v⟩ ≥ 0; linear in the ket",
+    "Function inner product ⟨f|g⟩ = ∫ f* g dx",
+    "Inner product → number; outer product |u⟩⟨v| → operator (matrix)",
+    "|u⟩⟨u| with ⟨u|u⟩ = 1 is a projector",
+    "Basis = linearly independent + spanning; dimension = number of basis vectors",
+    "Components aⱼ = ⟨eⱼ|ψ⟩; completeness Σ|eⱼ⟩⟨eⱼ| = I",
+    "Born rule: P(a) = |⟨a|ψ⟩|²"
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Hilbert space, tensor products, Dirac notation and operators",
+   "body": "# Hilbert space\nQuantum states often arise as limits of infinite superpositions, so the space must contain those limits. A vector space H is a **Hilbert space** if it has an inner product (⟨ψ|ψ⟩ ≥ 0, zero only for the zero vector) and is **complete**: every Cauchy sequence (vectors that get arbitrarily close in norm) converges to a vector inside H. Examples: n-dimensional complex vectors with ⟨ψ|ϕ⟩ = Σ ψᵢ*ϕᵢ; square-integrable functions L² with ∫|ψ|²dx < ∞ (Riesz–Fischer theorem). Infinite-dimensional spaces must be checked explicitly.\n\n# Tensor product\nFor two systems A and B: |Ψ⟩ = |ψ_A⟩ ⊗ |ψ_B⟩ and H_total = H_A ⊗ H_B, containing all products and their combinations, e.g. c₁|ψ_A1⟩⊗|ψ_B1⟩ + c₂|ψ_A2⟩⊗|ψ_B2⟩ + …\n```\n(a, b)ᵀ ⊗ (c, d)ᵀ = (ac, ad, bc, bd)ᵀ\nA ⊗ B = [a₁₁B a₁₂B; a₂₁B a₂₂B]   (2×2 ⊗ 2×2 = 4×4)\n```\n- **Product state**: can be written |ϕ_A⟩ ⊗ |ϕ_B⟩, e.g. (|10⟩ + |11⟩)/√2 = |1⟩⊗(|0⟩ + |1⟩)/√2.\n- **Entangled state**: cannot be factorized, e.g. (|00⟩ + |11⟩)/√2, (|10⟩ + |01⟩)/√2.\n\n# Dirac notation\nKets |ψ⟩ (vectors), bras ⟨ϕ| (dual), inner product ⟨ϕ|ψ⟩, operator action Â|ψ⟩, expectation ⟨ψ|Â|ψ⟩, matrix element ⟨ϕ|Â|ψ⟩, representation ψ(x) = ⟨x|ψ⟩. It is compact and basis-independent.\n\n# Operators\nÂ|ψ⟩ = |ϕ⟩. Eigenvalue equation Â|ψ⟩ = a|ψ⟩. Adjoint relation ⟨α|Â|β⟩ = ⟨β|Â†|α⟩*. In finite dimensions operators are n × n matrices; on functions: x̂ψ = xψ, p̂ψ = −iħ dψ/dx, T̂ = p̂²/2m = −(ħ²/2m) d²/dx².\n\n**Hermitian** Â† = Â (observables). Proved properties: (1) real expectation values; (2) real eigenvalues; (3) eigenvectors with distinct eigenvalues are orthogonal: (λ₁ − λ₂)⟨ψ₁|ψ₂⟩ = 0; (4) eigenvectors span the space. Examples: x̂, p̂ (with boundary conditions), Ĥ = −(ħ²/2m)d²/dx² + V, matrix [a, b − ic; b + ic, d].\n\n**Projection** P̂† = P̂ and P̂² = P̂ (measuring again gives the same result). |u⟩⟨u| is a projector; Pr = ⟨ψ|P̂|ψ⟩ = |⟨u|ψ⟩|².\n\n**Unitary** Û†Û = ÛÛ† = I. Preserves the norm: ‖Ûψ‖² = ⟨ψ|Û†Û|ψ⟩ = ‖ψ‖², so probability is conserved. Examples: [0 1; 1 0]; time evolution Û(t) = e^(−iĤt/ħ); e^(iA) is unitary if A is Hermitian.",
+   "kp": [
+    "Hilbert space = inner-product space that is complete (Cauchy sequences converge inside)",
+    "Composite system: H_A ⊗ H_B; (a,b)⊗(c,d) = (ac, ad, bc, bd)",
+    "Entangled state cannot be written as |ϕ_A⟩ ⊗ |ϕ_B⟩",
+    "Hermitian (Â† = Â): real expectation values and eigenvalues, orthogonal eigenvectors, complete basis",
+    "Projector: P̂† = P̂, P̂² = P̂; ⟨ψ|P̂|ψ⟩ = |⟨u|ψ⟩|²",
+    "Unitary: Û†Û = I; preserves norm (probability)",
+    "Position rep: x̂ψ = xψ, p̂ψ = −iħ dψ/dx",
+    "Adjoint relation ⟨α|Â|β⟩ = ⟨β|Â†|α⟩*"
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Eigenvalue problems and the Pauli matrices",
+   "body": "# Matrix algebra\nA state is a column vector (ψ₁, …, ψₙ)ᵀ, its bra the row of conjugates; an operator is an n × n matrix acting by matrix multiplication. If A|ϕ⟩ = λ|ϕ⟩, the eigenvalues solve\n```\ndet(A − λI) = 0\n```\nWorked example: A = [2 1; 1 2] ⇒ (2 − λ)² − 1 = 0 ⇒ λ² − 4λ + 3 = 0 ⇒ λ = 3, 1. Eigenvectors: λ = 3 → (1, 1)ᵀ/√2; λ = 1 → (1, −1)ᵀ/√2.\n\n# Why Pauli matrices?\nSpin is measurable, so it needs a Hermitian operator; Stern–Gerlach shows two outcomes; spin components must obey the angular-momentum commutation relations:\n```\n[Sx, Sy] = iħSz,  [Sy, Sz] = iħSx,  [Sz, Sx] = iħSy    ([A,B] = AB − BA)\nŜᵢ = (ħ/2) σᵢ\nσx = [0 1; 1 0]   σy = [0 −i; i 0]   σz = [1 0; 0 −1]\n[σx, σy] = 2iσz,  [σy, σz] = 2iσx,  [σz, σx] = 2iσy\n```\n# Eigenvalues and eigenvectors\nAll three have eigenvalues ±1 (spin ±ħ/2). Identify states by column vector:\n- σz: +1 → (1, 0)ᵀ; −1 → (0, 1)ᵀ\n- σx: +1 → (1, 1)ᵀ/√2; −1 → (1, −1)ᵀ/√2\n- σy: +1 → (1, i)ᵀ/√2; −1 → (1, −i)ᵀ/√2\nLabel warning: the Pauli section calls (1, 0)ᵀ \"|1⟩z\", while the quantum-computing convention (and Module 5) calls it |0⟩. The vectors are the same.\n\n# Properties\n- Hermitian σᵢ† = σᵢ (observables)\n- Unitary σᵢ†σᵢ = I (preserve norm)\n- Traceless Tr σᵢ = 0\n- det σᵢ = −1 (product of eigenvalues +1 × −1)\n- σᵢ² = I (applying twice returns the state; forces eigenvalues ±1)\n- Do not commute ⇒ spin components are incompatible observables. Sequential SG: a z-filtered beam still splits 50/50 along x.\n\n# Connection to quantum computing\nA spin-½ state |ψ⟩ = α|0⟩ + β|1⟩ = (α, β)ᵀ with |α|² + |β|² = 1 is a qubit. Unitary matrices (like the Pauli matrices) act as gates; measurement gives 0 or 1 with probabilities |α|² and |β|². Example: |ψ⟩ = (1, 2)ᵀ/√5 gives ⟨σz⟩ = (1 − 4)/5 = −3/5.",
+   "kp": [
+    "Eigenvalues from det(A − λI) = 0",
+    "σx = [0 1; 1 0], σy = [0 −i; i 0], σz = [1 0; 0 −1]",
+    "[σx, σy] = 2iσz (cyclic); [Sx, Sy] = iħSz with Ŝ = (ħ/2)σ",
+    "Pauli eigenvalues ±1; σᵢ² = I, Tr σᵢ = 0, det σᵢ = −1",
+    "Pauli matrices are Hermitian AND unitary — their own inverses",
+    "Non-commuting spin components cannot both be definite",
+    "Check the |0⟩/|1⟩ label convention — trust the column vector"
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Postulates 1 and 2: state vectors and observables",
+   "body": "# What is a postulate?\nA **postulate** is an assumption accepted as the starting point of a theory, motivated by experiment and kept because its predictions agree with experiment (like Newton's laws). History: 1900 Planck (quantized energy exchange), 1905 Einstein (photons), 1913 Bohr (quantized atomic levels), 1924 de Broglie (matter waves), 1926 Schrödinger (wave mechanics). The five postulates cover: state, observables, expectation values, measurement, time evolution.\n\n# Postulate 1 — state of the system\nA quantum system is described by a **state vector** |ψ⟩ in a Hilbert space H; it contains all physical information. It must be normalized:\n```\n⟨ψ|ψ⟩ = 1\n|ψ⟩ = c₁|ψ₁⟩ + c₂|ψ₂⟩ + …  ⇒  |c₁|² + |c₂|² + … = 1\nΨ(x,t) = ⟨x|ψ⟩,   ∫ Ψ*Ψ dx = ⟨ψ|(∫|x⟩⟨x|dx)|ψ⟩ = 1\n```\nThe state vector is fundamental; the wavefunction is its representation in the position basis. **Identity operator**: Î|ψ⟩ = |ψ⟩; Î = Σ|n⟩⟨n| = ∫|x⟩⟨x|dx. Composite systems: |Ψ⟩ = |ψ_A⟩ ⊗ |ψ_B⟩ or superpositions of such products in H_A ⊗ H_B.\n\nWorked example: |ψ⟩ = (1/√3)|ϕ₁⟩ + (2/3)|ϕ₂⟩ + (√2/3)|ϕ₃⟩ gives P = 1/3, 4/9, 2/9 (sum 1).\n\n# Postulate 2 — observables\nEvery observable is a **Hermitian operator** Â = Â†. Hermiticity gives real expectation values, real eigenvalues, orthogonal eigenvectors and a complete eigenbasis.\n- **Position**: x̂|x⟩ = x|x⟩; ⟨x|x̂|ψ⟩ = xψ(x) (multiplication by x).\n- **Momentum**: p̂|p⟩ = p|p⟩; in the position basis p̂ψ(x) = −iħ ∂ψ/∂x. Origin: momentum generates translations, T̂(a) = e^(−iap̂/ħ); for small da, ψ(x − da) ≈ ψ(x) − da ∂ψ/∂x, and comparing gives the derivative form.\n- Consistency with de Broglie: −iħ ∂ψₚ/∂x = pψₚ gives ψₚ = A e^(ipx/ħ), a plane wave with k = p/ħ = 2π/λ, so λ = h/p.\n- **Hamiltonian**: Ĥ = p̂²/2m + V(r̂); Ĥψ = [−(ħ²/2m)∇² + V]ψ. Hermitian, so energies are real.\n- **Spin**: [Ŝx, Ŝy] = iħŜz (cyclic), Ŝᵢ = (ħ/2)σᵢ, e.g. Ŝz = (ħ/2)[1 0; 0 −1].",
+   "kp": [
+    "Postulate 1: state |ψ⟩ in a Hilbert space, normalized ⟨ψ|ψ⟩ = 1",
+    "Wavefunction = position representation Ψ(x,t) = ⟨x|ψ⟩",
+    "Identity: Î = Σ|n⟩⟨n| = ∫|x⟩⟨x|dx",
+    "Postulate 2: observables are Hermitian operators",
+    "Momentum in position basis: p̂ = −iħ ∂/∂x (momentum generates translations)",
+    "Momentum eigenfunction e^(ipx/ħ) reproduces λ = h/p",
+    "Ĥ = p̂²/2m + V; Ŝᵢ = (ħ/2)σᵢ"
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Postulates 3 and 4: expectation values, measurement and collapse",
+   "body": "# Postulate 3 — expectation values\nFor a system in |ψ⟩, the expectation value of observable Â is\n```\n⟨A⟩ = ⟨ψ|Â|ψ⟩ = ∫ ψ*(x) Â ψ(x) dx\n```\n— the **average over many measurements on identically prepared systems**, not the result of one measurement. P(x)dx = |ψ(x)|²dx is the probability of finding the particle between x and x + dx.\n```\n⟨x⟩ = ∫ x|ψ|² dx\n⟨p⟩ = ∫ ψ*(−iħ ∂/∂x)ψ dx\n⟨E⟩ = ∫ ψ*[−(ħ²/2m)∂²/∂x² + V]ψ dx\n```\nIn eigenstates: if Â|aₙ⟩ = aₙ|aₙ⟩ and |ψ⟩ = Σcₙ|aₙ⟩, then P(aₙ) = |cₙ|², Σ|cₙ|² = 1 and ⟨A⟩ = Σ|cₙ|²aₙ (probability-weighted average). Spin-½: for |ψ⟩ = α|↑⟩ + β|↓⟩, ⟨Sz⟩ = (ħ/2)(|α|² − |β|²).\n\n# Postulate 4 — measurement\nA measurement of Â can yield only one of its real eigenvalues aₙ. If aₘ is obtained, the state immediately becomes |aₘ⟩ (**wavefunction collapse**).\n```\nP(aₙ) = |cₙ|² = |⟨aₙ|ψ⟩|²\n|ψ⟩ → |aₘ⟩  (if aₘ is obtained)\n```\nThe probabilistic character is intrinsic, even for identical preparations.\n\n# Double slit revisited\nIntroduce a which-slit operator Ŵ with eigenstates |ψ₁⟩, |ψ₂⟩; after the slits |ψ⟩ = c₁|ψ₁⟩ + c₂|ψ₂⟩. No path measurement: superposition survives, P(r) = P₁ + P₂ + interference; each screen detection is a position measurement. Path measured: collapse to |ψ₁⟩ or |ψ₂⟩ with probabilities |c₁|², |c₂|²; pattern P₁ + P₂, no interference.\n\n# Sequential Stern–Gerlach\nSGz splits a beam into spin-up and spin-down along z. Block spin-down, keep |↑z⟩:\n- (a) Second SGz: only spin-up emerges — repeating the same measurement gives the same result.\n- (b) SGx: |↑z⟩ = (|+x⟩ + |−x⟩)/√2, so the beam splits 50/50 into ±x.\n- (c) Keep one x-beam, then SGz again: both spin-up and spin-down along z reappear (50/50).\nThe x-measurement collapsed the state onto an Sx eigenstate, which is not an Sz eigenstate, destroying the earlier z information. This is non-commutativity: [Ŝx, Ŝz] ≠ 0. For a 50/50 start, z → x → z selecting \"up\" each time passes ½ × ½ × ½ = 1/8 of the beam.\nLabel warning: this subsection of the notes calls spin-up |0⟩z; the solved problems call it |1⟩z.",
+   "kp": [
+    "Postulate 3: ⟨A⟩ = ⟨ψ|Â|ψ⟩ — average over many identical systems",
+    "⟨A⟩ = Σ|cₙ|²aₙ with P(aₙ) = |cₙ|²",
+    "Postulate 4: outcomes are eigenvalues; state collapses to the corresponding eigenstate",
+    "Spin: ⟨Sz⟩ = (ħ/2)(|α|² − |β|²)",
+    "Which-path measurement collapses the path superposition → no interference",
+    "Same SG measurement repeated gives the same result; an intermediate SGx scrambles z",
+    "z → x → z (up each time) from a 50/50 start: 1/8 pass",
+    "Sx and Sz do not commute: [Ŝx, Ŝz] ≠ 0"
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Postulate 5: Schrödinger equation, time evolution and the TISE",
+   "body": "# Postulate 5\n```\niħ d|ψ(t)⟩/dt = Ĥ|ψ(t)⟩,   Ĥ = p̂²/2m + V(r̂, t)      (3.3)\n```\nA closed system evolves smoothly and deterministically: Ĥ and the initial state fix the state at all later times.\n\n# Time-independent Ĥ — eigen-expansion\nExpand |ψ(t)⟩ = Σcₙ(t)|ψₙ⟩ in energy eigenstates (Ĥ|ψₙ⟩ = Eₙ|ψₙ⟩). Substituting: iħ dcₙ/dt = Eₙcₙ ⇒ cₙ(t) = cₙ(0)e^(−iEₙt/ħ).\n```\n|ψ(t)⟩ = Σ cₙ(0) e^(−iEₙt/ħ) |ψₙ⟩\n```\n- Pₙ = |cₙ|² does not change in time; only phases change. Hence ⟨H⟩ is constant (energy conservation).\n- **Stationary states** = energy eigenstates: all probabilities and expectation values are time-independent. An electron in an atomic orbital has a static charge distribution, so it does not radiate. Excited states still decay because real atoms are perturbed (other atoms, radiation, vacuum fluctuations); the 1s ground state has no lower state, so it is stable.\n\n# Unitary-operator approach\n```\n|ψ(t)⟩ = Û(t, t₀)|ψ(t₀)⟩,  Û(t₀, t₀) = Î,  iħ ∂Û/∂t = ĤÛ\nÛ(t, t₀) = exp[−i(t − t₀)Ĥ/ħ]   (time-independent Ĥ)\n```\nÛ is unitary (probability conserved); Ĥ generates time translations. Applied to Σcₙ|ψₙ⟩ it gives the same eigen-expansion.\n\n# Position basis and the TISE\n```\niħ ∂Ψ/∂t = −(ħ²/2m) ∂²Ψ/∂x² + V(x,t)Ψ     (3.11)\n```\nOnly V changes between systems; exact solutions exist only for simple potentials. If V = V(x), try Ψ(x,t) = T(t)ψ(x) and divide by ψT: the left side depends only on t, the right only on x, so both equal a constant E.\n```\nTime part:  iħ dT/dt = ET  ⇒  T(t) = A e^(−iEt/ħ)\nTISE:       −(ħ²/2m) d²ψ/dx² + V(x)ψ = Eψ      (3.17)\nΨ(x,t) = Aψ(x) e^(−iEt/ħ),  |Ψ|² = |Aψ(x)|²   (stationary)\nGeneral:   Ψ(x,t) = Σ cₙ ψₙ(x) e^(−iEₙt/ħ)\n```\n# Free particle (V = 0)\nTISE: d²ψ/dx² + k²ψ = 0 with k² = 2mE/ħ². Solution ψ = Ae^(ikx) + Be^(−ikx). For definite momentum (A = 1, B = 0): Ψ = e^(i(kx − ωt)), ω = E/ħ. Since k = 2π/λ and k = √(2mE)/ħ, λ = h/√(2mE) = h/p — the de Broglie relation, giving theoretical support to wave–particle duality.",
+   "kp": [
+    "TDSE: iħ d|ψ⟩/dt = Ĥ|ψ⟩ — postulated, linear, first order in time",
+    "cₙ(t) = cₙ(0)e^(−iEₙt/ħ); probabilities |cₙ|² are time-independent",
+    "⟨H⟩ is constant for time-independent Ĥ (energy conservation)",
+    "Stationary state: energy eigenstate, |Ψ|² independent of time",
+    "Û(t, t₀) = e^(−iĤ(t − t₀)/ħ) is unitary",
+    "Separation Ψ = ψ(x)T(t) gives T = e^(−iEt/ħ) and the TISE −(ħ²/2m)ψ″ + Vψ = Eψ",
+    "Free particle: plane wave e^(i(kx − ωt)) with λ = h/p"
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Particle in a one-dimensional infinite potential well",
+   "body": "# The potential\nA particle of mass m in a 1-D box of width L:\n```\nU(x) = 0   for 0 < x < L\nU(x) = ∞   otherwise                 (4.1)\n```\nOutside, ψ = 0 (the particle cannot exist there). Inside we solve the TISE and impose ψ(0) = 0 and ψ(L) = 0 so ψ is continuous.\n\n# Solving the TISE\n```\n−(ħ²/2m) d²ψ/dx² = Eψ  ⇒  d²ψ/dx² = −k²ψ,  k² = 2mE/ħ²\nψ(x) = A sin kx + B cos kx\nψ(0) = 0 ⇒ B = 0\nψ(L) = 0 ⇒ sin kL = 0 ⇒ kL = nπ,  n = 1, 2, 3, …\n```\n(A = 0 would make ψ vanish everywhere.)\n\n# Quantization of energy\nEquating kₙ = nπ/L with k = √(2mE)/ħ:\n```\nEₙ = n²π²ħ²/2mL² = n²h²/8mL²,   n = 1, 2, 3, …   (4.7)\n```\nQuantization comes from fitting the wave inside the box (λₙ = 2L/n).\n- Eₙ ∝ n²: E₁ : E₂ : E₃ = 1 : 4 : 9; spacing grows (E₂ − E₁ = 3E₁, E₃ − E₂ = 5E₁).\n- Eₙ ∝ 1/L²: smaller box → larger, more widely spaced energies.\n- Eₙ ∝ 1/m: heavy particles have closely spaced levels (classical limit).\n- n = 0 gives ψ = 0, so the lowest energy E₁ is not zero (zero-point energy).\n\n# Normalization\n∫₀ᴸ A² sin²(kx) dx = (A²/2)[L − ∫cos(2kx)dx]; the cosine integral is sin(2kL)/2k = 0 since kL = nπ. So A²L/2 = 1:\n```\nψₙ(x) = √(2/L) sin(nπx/L)         (4.13)\n```\n# States and probabilities\n- Ground state n = 1: E₁ = π²ħ²/2mL²; |ψ₁|² peaks at the centre and is zero at the walls.\n- First excited n = 2 (E₂ = 4E₁), second excited n = 3 (E₃ = 9E₁).\n- ψₙ has n half-wavelengths and n − 1 interior nodes. ψ₁, ψ₃ are symmetric about L/2, ψ₂ antisymmetric, but every |ψₙ|² is symmetric. Hence ⟨x⟩ = L/2 and ⟨p⟩ = 0 in every state.\n\n# Time evolution\n```\nΨₙ(x,t) = ψₙ(x) e^(−iEₙt/ħ)\nΨ(x,t) = Σ cₙ ψₙ(x) e^(−iEₙt/ħ),  Σ|cₙ|² = 1,  ⟨H⟩ = Σ|cₙ|²Eₙ\n```\nExample: Ψ(x,0) = (ψ₁ + ψ₂)/√2 is normalized (orthonormality) and ⟨H⟩ = (E₁ + 4E₁)/2 = 5E₁/2. A 3 → 1 transition in a 1 nm box gives ΔE = 8h²/8mL² = h²/mL² ≈ 3.0 eV.",
+   "kp": [
+    "Boundary conditions ψ(0) = ψ(L) = 0 force kL = nπ",
+    "Eₙ = n²h²/8mL² = n²π²ħ²/2mL², n = 1, 2, 3, …",
+    "ψₙ = √(2/L) sin(nπx/L); n − 1 interior nodes",
+    "E ∝ n², ∝ 1/L², ∝ 1/m; levels 1 : 4 : 9",
+    "Zero-point energy: n = 0 not allowed, E₁ ≠ 0",
+    "Every |ψₙ|² is symmetric ⇒ ⟨x⟩ = L/2, ⟨p⟩ = 0",
+    "Ψ(x,t) = Σcₙψₙe^(−iEₙt/ħ); ⟨H⟩ = Σ|cₙ|²Eₙ"
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Particle in a three-dimensional box and degeneracy",
+   "body": "# Set-up\nA particle of mass m in a rectangular box of sides Lx, Ly, Lz with zero potential inside and infinite potential outside (ψ = 0 outside).\n```\n−(ħ²/2m) ∇²ψ = Eψ,   ∇² = ∂²/∂x² + ∂²/∂y² + ∂²/∂z²   (4.17)\n```\n# Separation of variables\n1. Assume ψ(x, y, z) = X(x)Y(y)Z(z), substitute, divide by XYZ:\n(1/X)X″ + (1/Y)Y″ + (1/Z)Z″ = −2mE/ħ².\n2. Each term depends on one variable but the sum is constant, so each is a constant: (1/X)X″ = −kx², etc., with kx² + ky² + kz² = 2mE/ħ².\n3. Three 1-D box problems with X(0) = X(Lx) = 0 etc., giving kᵢ = nᵢπ/Lᵢ.\n```\nψ = √(8/(LxLyLz)) sin(nxπx/Lx) sin(nyπy/Ly) sin(nzπz/Lz)   (4.20)\nE = (π²ħ²/2m)(nx²/Lx² + ny²/Ly² + nz²/Lz²)                  (4.21)\nCubic box: E = (h²/8mL²)(nx² + ny² + nz²)                    (4.22)\n```\n# Degeneracy\n**Degeneracy**: different combinations (nx, ny, nz) giving the same energy (same nx² + ny² + nz² in a cubic box); the number of such states is the degree of degeneracy. In units of E₁ = h²/8mL²:\n- Ground state (1,1,1): 3E₁, non-degenerate.\n- 1st excited (2,1,1), (1,2,1), (1,1,2): 6E₁, 3-fold.\n- 2nd excited (2,2,1), (1,2,2), (2,1,2): 9E₁, 3-fold.\n- 3rd excited (3,1,1) and permutations: 11E₁, 3-fold.\n- 4th excited (2,2,2): 12E₁, non-degenerate.\n- 5th excited permutations of (1,2,3): 14E₁, 6-fold.\n(The 1st and 2nd excited levels are 2× and 3× the 3-D ground energy, i.e. 6× and 9× the 1-D ground energy — the notes' \"thrice\" is a slip.) Degeneracy comes from symmetry; a general rectangular box removes most of it.\n\n**Analogy with hydrogen**: Eₙ = −13.6/n² eV depends only on n, so 2s and 2p (or 3s, 3p, 3d) are degenerate.\n\n# Worked example (electron, L = 1 nm)\nh²/8mL² = 6.02 × 10⁻²⁰ J. E₁₁₁ = 1.81 × 10⁻¹⁹ J = 1.13 eV; E₁₁₂ = 3.61 × 10⁻¹⁹ J = 2.26 eV. Transition from the sum-11 level (third excited) to the ground state: ΔE = (11 − 3) × 6.02 × 10⁻²⁰ J = 4.82 × 10⁻¹⁹ J ≈ 3.0 eV.",
+   "kp": [
+    "3-D box separates into three 1-D boxes: ψ = XYZ",
+    "Cubic box: E = (h²/8mL²)(nx² + ny² + nz²)",
+    "ψ = √(8/LxLyLz) sin(nxπx/Lx) sin(nyπy/Ly) sin(nzπz/Lz)",
+    "Levels in units of h²/8mL²: 3, 6, 9, 11, 12, 14",
+    "Degeneracies: 1, 3, 3, 3, 1, 6",
+    "Degeneracy = different quantum numbers, same energy; arises from symmetry",
+    "Hydrogen analogy: 2s and 2p share energy (Eₙ = −13.6/n² eV)"
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Quantum tunnelling and the scanning tunnelling microscope",
+   "body": "# Quantum tunnelling\n**Tunnelling**: particles pass through a potential barrier even though they lack the energy to cross it classically — a purely quantum consequence of wave–particle duality.\n\n# Why it is impossible classically\nE = K + U is constant. A stone thrown up stops where K = 0 (maximum height h); a pendulum turns back at its maximum angle ±θ. Going further would need K = ½mv² < 0, so the regions beyond are classically forbidden. Quantum mechanically there is a tiny but non-zero probability of entering them; for macroscopic objects it is negligible (large mass), for electrons it is significant.\n\n# Rectangular barrier\n```\nU(x) = 0 (x ≤ 0),  U (0 < x < L),  0 (x ≥ L),   E < U    (4.23)\nRegion I:   ψ = Ae^(ikx) + Be^(−ikx)    incident + reflected\nRegion II:  ψ = Ce^(αx) + De^(−αx)      exponential (evanescent)\nRegion III: ψ = Fe^(ikx)                transmitted only\nk = √(2mE)/ħ,   α = √(2m(U − E))/ħ\n```\nNo e^(−ikx) term in region III because nothing comes in from the right. The wave decays exponentially inside the barrier but does not vanish, so a smaller transmitted wave emerges.\n\n**Tunnelling probability (transmission coefficient)**: ratio of transmitted to incident intensity (Born rule). Continuity of ψ and dψ/dx at x = 0 and x = L fixes F/A, giving\n```\nT = |F|²/|A|² ≈ e^(−2αL)        (4.29)\nInverse forms:  L = −ln T/(2α),   U = E + (ħ²/2m)(−ln T/2L)²\n```\nValid for E < U and thick/high barriers (αL ≫ 1).\n\n# Dependence on parameters\n- Width L: T falls exponentially as L increases.\n- Height U: larger U − E → larger α → T drops rapidly.\n- Energy E: as E → U, α decreases and T increases.\n- Mass m: heavier → larger α → tunnelling extremely unlikely (why stones and pendulums never tunnel).\n\nWorked example: electron, U = 10 eV, E = 6 eV, L = 0.5 nm: α ≈ 1.02 × 10¹⁰ m⁻¹, 2αL ≈ 10.2, T ≈ 3.7 × 10⁻⁵. For U − E = 4 eV and T = 10⁻⁶, L ≈ 0.68 nm. Convert eV to J and keep L in metres.\n\n# Scanning tunnelling microscope (STM)\nA sharp tip is brought within a few ångströms of a surface. Tip and surface wavefunctions overlap, and with a small voltage electrons tunnel across the gap, giving a current\n```\nI ∝ e^(−Az)     (z = tip–sample separation)\n```\nBecause the current is exponentially sensitive to z, scanning over atoms gives large current changes. Piezoelectric actuators adjust the tip height to keep the current constant (feedback); plotting tip height against position maps the surface with atomic resolution. STMs can also manipulate individual atoms.",
+   "kp": [
+    "Tunnelling: passing through a barrier with E < U — impossible classically (would need K < 0)",
+    "Region II wave is exponential: Ce^(αx) + De^(−αx)",
+    "k = √(2mE)/ħ, α = √(2m(U − E))/ħ",
+    "T = |F|²/|A|² ≈ e^(−2αL)",
+    "T falls with width, barrier height and mass; rises with particle energy",
+    "No reflected wave in region III",
+    "STM: tunnelling current I ∝ e^(−Az) gives atomic resolution"
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Classical computation vs quantum computation",
+   "body": "# What is computation?\nManipulating information by prescribed rules. Information is encoded in physical systems, stored, transported, but **processing** is the primary function.\n\n# Classical information\n**Classical information** = ability to distinguish states of a physical system, encoded in bits (0 or 1).\n- Encoding: low/high voltage; magnetic domain orientation; no charge/charge in RAM; light OFF/ON; pits and lands on CD/DVD.\n- Storage must be stable against noise and thermal fluctuations: magnetic domains (non-volatile), flash memory (trapped charge), optical pits, even a light switch. Light is hard to confine; capacitor charge leaks (needs refreshing).\n- Communication: electrical signals, wireless EM waves, optical fibre — low noise, integrity, speed.\n- Processing: **transistors** (npn/pnp; emitter, base, collector) — a small base current controls a larger emitter–collector current, acting as an ON/OFF switch.\n\n# Logic gates\n- NOT inverts (one transistor).\n- AND = 1 only if all inputs are 1 (like a product; two transistors in series).\n- OR = 1 if at least one input is 1 (Boolean addition, 1 + 1 = 1; two transistors in parallel).\nCombinations give NAND, NOR, XOR, adders, flip-flops, registers. {AND, OR, NOT} is a universal set; **NAND alone or NOR alone is a universal gate**.\n\n# Why quantum computation?\nMore gates need more transistors → space, power and heat problems → miniaturisation. At nanoscopic sizes (comparable to the electron de Broglie wavelength) quantum effects dominate. Two-level quantum systems (e.g. spin-½) can act as **qubits**.\n- Encoding of |0⟩ and |1⟩: electron spin up/down; two atomic energy levels; photon horizontal/vertical polarization; two current or charge states of a superconducting circuit. Unlike bits, these can be in superposition.\n- Storage is delicate: noise and unwanted interactions cause **decoherence** (loss of phase information). Needs isolation and often very low temperatures (trapped ions, superconducting circuits, spins); scalable quantum memory is still open.\n- Processing: gates are **unitary** operations done with magnetic/microwave pulses (spins), lasers (atoms), beam splitters and phase shifters (photons). Computation ends with a measurement that collapses the state.\n\n# Comparison\n- State: classical always 0 or 1; quantum a superposition of |0⟩ and |1⟩.\n- Readout: classical deterministic and non-disturbing; quantum probabilistic and collapses the state.\n- Learning an unknown state: classical — read directly; quantum — impossible from one copy, needs statistics over many identical systems.",
+   "kp": [
+    "Classical bit: two stable, distinguishable physical states",
+    "Transistor = electronic switch, building block of logic gates",
+    "AND ~ product (series), OR ~ Boolean sum (parallel), NOT inverts",
+    "NAND or NOR alone is a universal classical gate",
+    "Qubit encodings: spin, atomic levels, photon polarization, superconducting circuits",
+    "Decoherence makes quantum storage hard — needs isolation, low temperature",
+    "Quantum readout is probabilistic and disturbs the state"
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Qubits, the Bloch sphere, entanglement and Bell states",
+   "body": "# Single qubit\nBasis = eigenvectors of σz (Module 5 convention: |0⟩ has σz = +1):\n```\n|0⟩ = (1, 0)ᵀ,  |1⟩ = (0, 1)ᵀ\n|ψ⟩ = α|0⟩ + β|1⟩,   |α|² + |β|² = 1\n```\n|α|², |β|² are the probabilities of outcomes 0 and 1. (Parts of Modules 2–3 call (1, 0)ᵀ \"|1⟩z\" — trust the column vector.)\n\n# Bloch sphere\n```\n|ψ⟩ = cos(θ/2)|0⟩ + e^(iϕ) sin(θ/2)|1⟩,  0 ≤ θ ≤ π, 0 ≤ ϕ < 2π\nP(0) = cos²(θ/2),  P(1) = sin²(θ/2)\n```\nNorth pole |0⟩, south pole |1⟩; the equator (θ = π/2) holds equal superpositions: ϕ = 0 gives |+⟩ = (|0⟩ + |1⟩)/√2, ϕ = π gives |−⟩ = (|0⟩ − |1⟩)/√2, ϕ = ±π/2 gives (|0⟩ ± i|1⟩)/√2. Half-angles are needed so that the poles are the basis states and the probabilities match the geometry. The phase ϕ does not affect computational-basis probabilities. A qubit has infinitely many states but a measurement gives only one bit; gates are rotations on the sphere.\n\n# Two qubits\nBasis |00⟩, |01⟩, |10⟩, |11⟩ (4-D unit vectors); |ψ⟩ = Σ αᵢⱼ|ij⟩ with Σ|αᵢⱼ|² = 1.\n- **Product (separable)**: (a|0⟩ + b|1⟩) ⊗ (c|0⟩ + d|1⟩), e.g. |01⟩, (|00⟩ + |10⟩)/√2.\n- **Entangled**: cannot be factorized, e.g. α|00⟩ + β|11⟩ or α|01⟩ + β|10⟩ with both non-zero.\n```\nSeparability test: product ⇔ α₀₀α₁₁ = α₀₁α₁₀  (det of coefficient matrix = 0)\n```\nExample: (|00⟩ + |01⟩ + |11⟩)/√3 has α₀₀α₁₁ = 1/3 ≠ 0 = α₀₁α₁₀ ⇒ entangled. The test applies to pure two-qubit states only.\n\n# Bell states (maximally entangled)\n```\n|Φ±⟩ = (|00⟩ ± |11⟩)/√2,   |Ψ±⟩ = (|01⟩ ± |10⟩)/√2\n```\nOutcomes perfectly correlated (Φ) or anti-correlated (Ψ); the four form an orthonormal basis. A superposition of Bell states can be a product: (Φ⁺ + Φ⁻)/√2 = |00⟩.\n\n# n qubits\nHilbert-space dimension 2ⁿ (2, 4, 8, 16, 32 …); independent qubits need only 2n parameters, an entangled state needs 2ⁿ amplitudes. Beyond ≈ 50 qubits classical simulation is intractable. But measurement gives one n-bit outcome, so algorithms must use interference to amplify correct answers.\n\n# Entanglement\nA composite state that cannot be decomposed into independent states of its parts; subsystems stay correlated regardless of distance. Uses:\n- **Teleportation**: Alice and Bob share an entangled pair; Alice measures her particle with the unknown state and sends the result classically; Bob reconstructs the state. Classical communication is essential — nothing travels faster than light.\n- **Quantum cryptography**: measuring states in different bases and comparing some results publicly; an eavesdropper introduces detectable errors; the rest forms a secret key.\nCreated in labs by interaction: a photon split into two in a nonlinear material (linked polarizations), or atoms/electrons whose spins become linked. A universal gate set must include at least one entangling gate.",
+   "kp": [
+    "Qubit |ψ⟩ = α|0⟩ + β|1⟩, |α|² + |β|² = 1",
+    "Bloch form cos(θ/2)|0⟩ + e^(iϕ)sin(θ/2)|1⟩; ϕ doesn't change P(0), P(1)",
+    "Equator: |±⟩ = (|0⟩ ± |1⟩)/√2",
+    "Two-qubit product ⇔ α₀₀α₁₁ = α₀₁α₁₀",
+    "Bell states Φ± = (|00⟩ ± |11⟩)/√2, Ψ± = (|01⟩ ± |10⟩)/√2",
+    "n qubits → 2ⁿ-dimensional space; measurement still gives one n-bit result",
+    "Teleportation needs entanglement + classical communication (no FTL)"
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Quantum gates: Pauli and Hadamard",
+   "body": "# Quantum gates\nGates are **unitary**: UU† = U†U = I, so evolution preserves normalization and is reversible. They act linearly:\n```\nU(α|0⟩ + β|1⟩) = αU|0⟩ + βU|1⟩\nU Σαᵢⱼ|ij⟩ = Σ αᵢⱼ U|ij⟩\n```\nAll basis states evolve at once (**quantum parallelism**). But a measurement gives one outcome, so algorithms arrange destructive interference for wrong answers and constructive interference for right ones.\n\n**Universal quantum gate set**: arbitrary single-qubit gates (full control of each qubit, but no entanglement) plus at least one entangling two-qubit gate such as CNOT. Single-qubit gates (apart from a global phase) belong to SU(2) and are done with timed microwave or laser pulses.\n\n# Pauli gates\n```\nX = [0 1; 1 0]    Y = [0 −i; i 0]    Z = [1 0; 0 −1]\n```\n- **X (quantum NOT, bit flip)**: X|0⟩ = |1⟩, X|1⟩ = |0⟩, X(α|0⟩ + β|1⟩) = β|0⟩ + α|1⟩. 180° rotation about the x-axis (poles swap).\n- **Z (phase flip)**: Z|0⟩ = |0⟩, Z|1⟩ = −|1⟩, Z(α|0⟩ + β|1⟩) = α|0⟩ − β|1⟩. 180° about z — poles stay, superpositions change phase (the sign is visible only in superpositions).\n- **Y (bit + phase flip)**: Y|0⟩ = i|1⟩, Y|1⟩ = −i|0⟩, Y(α|0⟩ + β|1⟩) = −iβ|0⟩ + iα|1⟩. 180° about y.\nProperties: Hermitian and unitary, X² = Y² = Z² = I (each its own inverse); [X, Y] = 2iZ, [Y, Z] = 2iX, [Z, X] = 2iY.\n\n# Hadamard gate (superposition gate)\n```\nH = (1/√2)[1 1; 1 −1] = (X + Z)/√2\nH|0⟩ = (|0⟩ + |1⟩)/√2 = |+⟩\nH|1⟩ = (|0⟩ − |1⟩)/√2 = |−⟩\nH² = I,  HH† = H†H = I\n```\nH takes the poles to the equator (|+⟩ along +X, |−⟩ along −X). On the Bloch sphere it is a π rotation about the diagonal axis (X + Z)/√2, swapping the z- and x-axes. It is a key ingredient of interference-based algorithms.\n\n# Worked example\nFor |ψ⟩ = α|0⟩ + β|1⟩: X|ψ⟩ = β|0⟩ + α|1⟩, Y|ψ⟩ = −iβ|0⟩ + iα|1⟩, and their overlap is i(|α|² − |β|²), zero when |α|² = |β|² = ½.",
+   "kp": [
+    "Quantum gates are unitary: reversible and norm-preserving",
+    "Universal set = arbitrary single-qubit gates + one entangling gate (e.g. CNOT)",
+    "X: bit flip (NOT); Z: phase flip; Y: both, with factors i",
+    "X² = Y² = Z² = I; Pauli gates are Hermitian and unitary",
+    "H = (X + Z)/√2; H|0⟩ = |+⟩, H|1⟩ = |−⟩, H² = I",
+    "Gates act as rotations on the Bloch sphere (Paulis: 180° about x, y, z)",
+    "Parallelism alone isn't the advantage — interference is"
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Two-qubit gates, LOCC and CNOT",
+   "body": "# Two-qubit gates\nA two-qubit gate is a 4 × 4 unitary (UU† = I₄) on the basis |00⟩, |01⟩, |10⟩, |11⟩.\n**Local gate**: U = U₁ ⊗ U₂ acting separately, (U ⊗ V)(|ψ⟩ ⊗ |ϕ⟩) = U|ψ⟩ ⊗ V|ϕ⟩. Example: (H ⊗ I)|00⟩ = (|00⟩ + |10⟩)/√2 = H|0⟩ ⊗ |0⟩ — only the first qubit changes.\n**Non-local gate**: cannot be written as U₁ ⊗ U₂ (e.g. CNOT).\n\n# LOCC theorem\n**Local gates cannot produce entanglement; non-local gates can.** Proof: let U₁|ψ₁⟩ = |ϕ₁⟩, U₂|ψ₂⟩ = |ϕ₂⟩. Using (A ⊗ B)(C ⊗ D) = (AC) ⊗ (BD):\n```\n(U₁ ⊗ U₂)(|ψ₁⟩ ⊗ |ψ₂⟩) = U₁|ψ₁⟩ ⊗ U₂|ψ₂⟩ = |ϕ₁⟩ ⊗ |ϕ₂⟩\n```\n— still a product state. So local operations with classical communication cannot entangle unentangled qubits, and a universal gate set needs an entangling gate. Even H ⊗ X, a valid 4 × 4 unitary, cannot entangle.\n\n# CNOT (controlled-NOT)\nIf the control (first qubit) is |1⟩, the target is flipped; if |0⟩, the target is unchanged: |a, b⟩ → |a, b ⊕ a⟩.\n```\nCNOT = [1 0 0 0; 0 1 0 0; 0 0 0 1; 0 0 1 0]\n|00⟩ → |00⟩, |01⟩ → |01⟩, |10⟩ → |11⟩, |11⟩ → |10⟩\n```\nOn α|00⟩ + β|01⟩ + γ|10⟩ + δ|11⟩ it gives α|00⟩ + β|01⟩ + δ|10⟩ + γ|11⟩. CNOT on |00⟩ does nothing — it entangles only when the control is in superposition.\n\n# Bell-state circuit (H on qubit 1, then CNOT)\n```\n|00⟩ → (|00⟩ + |10⟩)/√2 → (|00⟩ + |11⟩)/√2 = |Φ⁺⟩\n|01⟩ → (|01⟩ + |11⟩)/√2 → (|01⟩ + |10⟩)/√2 = |Ψ⁺⟩\n|10⟩ → (|00⟩ − |10⟩)/√2 → (|00⟩ − |11⟩)/√2 = |Φ⁻⟩\n|11⟩ → (|01⟩ − |11⟩)/√2 → (|01⟩ − |10⟩)/√2 = |Ψ⁻⟩\n```\n**Disentangling**: CNOT|Φ⁺⟩ = (|0⟩ + |1⟩)/√2 ⊗ |0⟩ (product), then (H ⊗ I) gives |00⟩. Similarly (H ⊗ I)CNOT|Φ⁻⟩ = |10⟩, |Ψ⁺⟩ → |01⟩, |Ψ⁻⟩ → |11⟩.\n\n# Broad perspective\nQuantum computation steers amplitudes in a complex Hilbert space using superposition, interference and entanglement. Next steps: algorithms (Deutsch–Jozsa, Grover, Shor), error correction, communication, simulation. Challenges: decoherence while scaling (physical); no-cloning theorem and measurement disturbance (fundamental); not every problem has a quantum advantage (computational).",
+   "kp": [
+    "Local gate U₁ ⊗ U₂ maps product states to product states — cannot entangle",
+    "Non-local (entangling) gate, e.g. CNOT, is needed for universality",
+    "CNOT: |a, b⟩ → |a, b ⊕ a⟩; swaps |10⟩ ↔ |11⟩",
+    "H on qubit 1 then CNOT: |00⟩ → Φ⁺, |01⟩ → Ψ⁺, |10⟩ → Φ⁻, |11⟩ → Ψ⁻",
+    "CNOT then H ⊗ I disentangles Φ⁺ back to |00⟩",
+    "CNOT on |00⟩ does nothing — control must be in superposition",
+    "Challenges: decoherence, no-cloning, finding real quantum advantage"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "ch": 1,
+   "f": "Fringe width in Young's double-slit experiment",
+   "b": "β = λD/d (independent of fringe order n)"
+  },
+  {
+   "ch": 1,
+   "f": "Condition for a bright fringe (YDSE)",
+   "b": "d sin θ = nλ, n = 0, 1, 2, …"
+  },
+  {
+   "ch": 1,
+   "f": "Condition for a dark fringe (YDSE)",
+   "b": "d sin θ = (n + ½)λ, n = 0, 1, 2, …"
+  },
+  {
+   "ch": 1,
+   "f": "Wien's displacement law",
+   "b": "λmax = b/T, b = 2.892 × 10⁻³ m K (notes; standard 2.898 × 10⁻³)"
+  },
+  {
+   "ch": 1,
+   "f": "Stefan–Boltzmann law",
+   "b": "I = σT⁴, σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴; I = power emitted per unit area"
+  },
+  {
+   "ch": 1,
+   "f": "Ultraviolet catastrophe",
+   "b": "Failure of the Rayleigh–Jeans law at short wavelengths: predicted radiance grows without bound as λ → 0"
+  },
+  {
+   "ch": 1,
+   "f": "Planck's postulate",
+   "b": "Oscillator energy is quantized: E = nhν; a transition emits one quantum E₂ − E₁ = hν"
+  },
+  {
+   "ch": 1,
+   "f": "Planck's law (wavelength form)",
+   "b": "Bλ(T) = (8πhc/λ⁵) · 1/(e^(hc/λkBT) − 1)"
+  },
+  {
+   "ch": 1,
+   "f": "Compton shift formula",
+   "b": "Δλ = (h/mₑc)(1 − cos θ); max 2h/mₑc at θ = 180°"
+  },
+  {
+   "ch": 1,
+   "f": "Value of the Compton wavelength h/mₑc",
+   "b": "0.2429 × 10⁻¹¹ m ≈ 2.43 pm"
+  },
+  {
+   "ch": 1,
+   "f": "Three photoelectric observations that defeat classical theory",
+   "b": "Threshold frequency; KE rises with frequency; intensity changes only the number of electrons"
+  },
+  {
+   "ch": 1,
+   "f": "de Broglie wavelength of a charge accelerated through V",
+   "b": "λ = h/√(2m|q|V)"
+  },
+  {
+   "ch": 1,
+   "f": "Heisenberg uncertainty principle",
+   "b": "Δx·Δpₓ ≥ h/4π = ħ/2 — a consequence of wave nature, not instrument error"
+  },
+  {
+   "ch": 1,
+   "f": "Stern–Gerlach force on a spin-½ atom",
+   "b": "Fz = ±μB dBz/dz, μB = eh/4πm — two beams, two spots"
+  },
+  {
+   "ch": 2,
+   "f": "Two axioms most useful for showing a set is NOT a vector space",
+   "b": "Presence of the zero vector and closure under addition"
+  },
+  {
+   "ch": 2,
+   "f": "Bra of the ket (f₁, f₂)ᵀ",
+   "b": "⟨f| = (f₁*, f₂*) — conjugate transpose"
+  },
+  {
+   "ch": 2,
+   "f": "Inner product of two functions",
+   "b": "⟨f|g⟩ = ∫ f*(x) g(x) dx"
+  },
+  {
+   "ch": 2,
+   "f": "Conjugate symmetry of the inner product",
+   "b": "⟨u|v⟩ = ⟨v|u⟩*"
+  },
+  {
+   "ch": 2,
+   "f": "What does the outer product |u⟩⟨v| do to |w⟩?",
+   "b": "(|u⟩⟨v|)|w⟩ = |u⟩⟨v|w⟩ — takes the component along |v⟩ and points it along |u⟩"
+  },
+  {
+   "ch": 2,
+   "f": "Linear independence",
+   "b": "Σ aᵢ|ϕᵢ⟩ = 0 only when all aᵢ = 0"
+  },
+  {
+   "ch": 2,
+   "f": "Completeness relation for an orthonormal basis",
+   "b": "Σⱼ |eⱼ⟩⟨eⱼ| = I"
+  },
+  {
+   "ch": 2,
+   "f": "Hilbert space",
+   "b": "An inner-product space that is complete: every Cauchy sequence converges to a vector in the space"
+  },
+  {
+   "ch": 2,
+   "f": "Product vs entangled state",
+   "b": "Product: |ϕ_A⟩ ⊗ |ϕ_B⟩; entangled: cannot be factorized, e.g. (|00⟩ + |11⟩)/√2"
+  },
+  {
+   "ch": 2,
+   "f": "Four properties of a Hermitian operator",
+   "b": "Real expectation values, real eigenvalues, orthogonal eigenvectors (distinct eigenvalues), eigenvectors span the space"
+  },
+  {
+   "ch": 2,
+   "f": "Conditions for a projection operator",
+   "b": "P̂† = P̂ and P̂² = P̂"
+  },
+  {
+   "ch": 2,
+   "f": "Unitary operator and its key property",
+   "b": "Û†Û = ÛÛ† = I; preserves the norm, so probability is conserved"
+  },
+  {
+   "ch": 2,
+   "f": "The three Pauli matrices",
+   "b": "σx = [0 1; 1 0], σy = [0 −i; i 0], σz = [1 0; 0 −1]"
+  },
+  {
+   "ch": 2,
+   "f": "Pauli commutation relation",
+   "b": "[σx, σy] = 2iσz (and cyclic); for spin [Sx, Sy] = iħSz"
+  },
+  {
+   "ch": 3,
+   "f": "Postulate 1",
+   "b": "A system is described by a normalized state vector |ψ⟩ in a Hilbert space; it contains all physical information"
+  },
+  {
+   "ch": 3,
+   "f": "Postulate 2",
+   "b": "Every observable is represented by a Hermitian operator Â = Â†"
+  },
+  {
+   "ch": 3,
+   "f": "Postulate 3",
+   "b": "Expectation value ⟨A⟩ = ⟨ψ|Â|ψ⟩ — the average over many identically prepared systems"
+  },
+  {
+   "ch": 3,
+   "f": "Postulate 4",
+   "b": "Measurement yields an eigenvalue aₙ with probability |⟨aₙ|ψ⟩|²; the state collapses to |aₙ⟩"
+  },
+  {
+   "ch": 3,
+   "f": "Postulate 5",
+   "b": "iħ d|ψ(t)⟩/dt = Ĥ|ψ(t)⟩ (Schrödinger equation)"
+  },
+  {
+   "ch": 3,
+   "f": "Momentum operator in the position basis",
+   "b": "p̂ψ(x) = −iħ ∂ψ/∂x"
+  },
+  {
+   "ch": 3,
+   "f": "Translation operator",
+   "b": "T̂(a) = e^(−iap̂/ħ) — momentum generates translations"
+  },
+  {
+   "ch": 3,
+   "f": "Expectation value in terms of eigenvalues",
+   "b": "⟨A⟩ = Σ|cₙ|² aₙ"
+  },
+  {
+   "ch": 3,
+   "f": "⟨Sz⟩ for α|↑⟩ + β|↓⟩",
+   "b": "(ħ/2)(|α|² − |β|²)"
+  },
+  {
+   "ch": 3,
+   "f": "Time dependence of energy-basis coefficients",
+   "b": "cₙ(t) = cₙ(0) e^(−iEₙt/ħ)"
+  },
+  {
+   "ch": 3,
+   "f": "Stationary state",
+   "b": "An energy eigenstate; its probability distributions and expectation values do not change in time"
+  },
+  {
+   "ch": 3,
+   "f": "Time-evolution operator (time-independent Ĥ)",
+   "b": "Û(t, t₀) = exp[−i(t − t₀)Ĥ/ħ], unitary"
+  },
+  {
+   "ch": 3,
+   "f": "Time-independent Schrödinger equation",
+   "b": "−(ħ²/2m) d²ψ/dx² + V(x)ψ = Eψ"
+  },
+  {
+   "ch": 3,
+   "f": "Fraction passing z → x → z (selecting up each time) from a 50/50 beam",
+   "b": "½ × ½ × ½ = 1/8"
+  },
+  {
+   "ch": 4,
+   "f": "Energy levels of a particle in a 1-D infinite well",
+   "b": "Eₙ = n²h²/8mL² = n²π²ħ²/2mL², n = 1, 2, 3, …"
+  },
+  {
+   "ch": 4,
+   "f": "Normalized 1-D box wavefunction",
+   "b": "ψₙ(x) = √(2/L) sin(nπx/L)"
+  },
+  {
+   "ch": 4,
+   "f": "Boundary conditions in the infinite well and what they give",
+   "b": "ψ(0) = 0 ⇒ B = 0; ψ(L) = 0 ⇒ kL = nπ"
+  },
+  {
+   "ch": 4,
+   "f": "Why is n = 0 not allowed in a box?",
+   "b": "It gives ψ = 0 everywhere, so the lowest energy E₁ is not zero (zero-point energy)"
+  },
+  {
+   "ch": 4,
+   "f": "Number of interior nodes of ψₙ in a 1-D box",
+   "b": "n − 1"
+  },
+  {
+   "ch": 4,
+   "f": "⟨x⟩ and ⟨p⟩ for any 1-D box eigenstate",
+   "b": "⟨x⟩ = L/2, ⟨p⟩ = 0"
+  },
+  {
+   "ch": 4,
+   "f": "Energy levels of a cubic box",
+   "b": "E = (h²/8mL²)(nx² + ny² + nz²)"
+  },
+  {
+   "ch": 4,
+   "f": "Degeneracy",
+   "b": "Different quantum-number combinations giving the same energy; number of such states = degree of degeneracy"
+  },
+  {
+   "ch": 4,
+   "f": "First six cubic-box levels (units of h²/8mL²) and degeneracies",
+   "b": "3 (1), 6 (3), 9 (3), 11 (3), 12 (1), 14 (6)"
+  },
+  {
+   "ch": 4,
+   "f": "Quantum tunnelling",
+   "b": "Passing through a potential barrier without enough energy to cross it classically"
+  },
+  {
+   "ch": 4,
+   "f": "Decay constant inside a barrier",
+   "b": "α = √(2m(U − E))/ħ"
+  },
+  {
+   "ch": 4,
+   "f": "Approximate tunnelling probability",
+   "b": "T ≈ e^(−2αL)"
+  },
+  {
+   "ch": 4,
+   "f": "STM tunnelling current vs tip–sample separation",
+   "b": "I ∝ e^(−Az) — exponentially sensitive to z"
+  },
+  {
+   "ch": 5,
+   "f": "Universal classical gates",
+   "b": "NAND alone or NOR alone; {AND, OR, NOT} is a universal set"
+  },
+  {
+   "ch": 5,
+   "f": "Bloch-sphere form of a qubit",
+   "b": "|ψ⟩ = cos(θ/2)|0⟩ + e^(iϕ) sin(θ/2)|1⟩, 0 ≤ θ ≤ π, 0 ≤ ϕ < 2π"
+  },
+  {
+   "ch": 5,
+   "f": "Bloch-sphere location of |0⟩, |1⟩, |+⟩, |−⟩",
+   "b": "|0⟩ north pole, |1⟩ south pole, |±⟩ on the equator along ±X"
+  },
+  {
+   "ch": 5,
+   "f": "Separability test for a two-qubit state",
+   "b": "Product ⇔ α₀₀α₁₁ = α₀₁α₁₀"
+  },
+  {
+   "ch": 5,
+   "f": "The four Bell states",
+   "b": "Φ± = (|00⟩ ± |11⟩)/√2, Ψ± = (|01⟩ ± |10⟩)/√2"
+  },
+  {
+   "ch": 5,
+   "f": "Hilbert-space dimension of n qubits",
+   "b": "2ⁿ"
+  },
+  {
+   "ch": 5,
+   "f": "Pauli-X action on α|0⟩ + β|1⟩",
+   "b": "β|0⟩ + α|1⟩ (bit flip, quantum NOT)"
+  },
+  {
+   "ch": 5,
+   "f": "Pauli-Z action on α|0⟩ + β|1⟩",
+   "b": "α|0⟩ − β|1⟩ (phase flip)"
+  },
+  {
+   "ch": 5,
+   "f": "Pauli-Y on |0⟩ and |1⟩",
+   "b": "Y|0⟩ = i|1⟩, Y|1⟩ = −i|0⟩"
+  },
+  {
+   "ch": 5,
+   "f": "Hadamard matrix and action",
+   "b": "H = (1/√2)[1 1; 1 −1] = (X + Z)/√2; H|0⟩ = |+⟩, H|1⟩ = |−⟩"
+  },
+  {
+   "ch": 5,
+   "f": "Universal quantum gate set",
+   "b": "Arbitrary single-qubit gates + at least one entangling two-qubit gate (e.g. CNOT)"
+  },
+  {
+   "ch": 5,
+   "f": "LOCC theorem",
+   "b": "Local gates (U₁ ⊗ U₂) cannot create entanglement; non-local gates can"
+  },
+  {
+   "ch": 5,
+   "f": "CNOT action on basis states",
+   "b": "|00⟩→|00⟩, |01⟩→|01⟩, |10⟩→|11⟩, |11⟩→|10⟩"
+  },
+  {
+   "ch": 5,
+   "f": "Circuit that makes |Φ⁺⟩ from |00⟩",
+   "b": "Hadamard on qubit 1, then CNOT (qubit 1 control)"
+  }
+ ],
+ "quiz": [
+  {
+   "ch": 1,
+   "q": "In Young's double-slit experiment the fringe width is:",
+   "o": [
+    "λd/D",
+    "λD/d",
+    "dD/λ",
+    "λ/(dD)"
+   ],
+   "c": 1,
+   "e": "β = yₙ₊₁ − yₙ = λD/d, independent of the order n."
+  },
+  {
+   "ch": 1,
+   "q": "The Rayleigh–Jeans law agrees with the blackbody spectrum:",
+   "o": [
+    "Only at short wavelengths",
+    "At all wavelengths",
+    "Only at long wavelengths",
+    "Only at the peak wavelength"
+   ],
+   "c": 2,
+   "e": "It diverges as λ → 0 (ultraviolet catastrophe) and fits only at long wavelengths."
+  },
+  {
+   "ch": 1,
+   "q": "Planck's law reduces to Wien's law when x = hc/λkBT is:",
+   "o": [
+    "Much greater than 1",
+    "Close to 0",
+    "Equal to 1",
+    "Negative"
+   ],
+   "c": 0,
+   "e": "For x ≫ 1, 1/(eˣ − 1) ≈ e⁻ˣ, giving Wien's law (short wavelengths)."
+  },
+  {
+   "ch": 1,
+   "q": "In the photoelectric effect, increasing the light intensity (above threshold) increases:",
+   "o": [
+    "The maximum kinetic energy of electrons",
+    "The threshold frequency",
+    "The work function",
+    "The number of emitted electrons"
+   ],
+   "c": 3,
+   "e": "Intensity changes the number of electrons; frequency changes their energy."
+  },
+  {
+   "ch": 1,
+   "q": "The Compton shift is maximum at a scattering angle of:",
+   "o": [
+    "0°",
+    "90°",
+    "180°",
+    "45°"
+   ],
+   "c": 2,
+   "e": "Δλ = (h/mₑc)(1 − cos θ) is largest when cos θ = −1, giving 2h/mₑc."
+  },
+  {
+   "ch": 1,
+   "q": "When a which-slit detector is placed in the electron double-slit experiment:",
+   "o": [
+    "Fringes become sharper",
+    "The pattern becomes P₁ + P₂ with no interference",
+    "Electrons stop reaching the screen",
+    "The fringe width doubles"
+   ],
+   "c": 1,
+   "e": "Gaining which-path information destroys interference: P₁₂ = P₁ + P₂."
+  },
+  {
+   "ch": 1,
+   "q": "Silver atoms rather than free electrons are used in the Stern–Gerlach experiment because:",
+   "o": [
+    "Silver atoms are heavier and move slower",
+    "Free electrons have no spin",
+    "Silver atoms are neutral and their s-electron has no orbital moment",
+    "Silver is a good conductor"
+   ],
+   "c": 2,
+   "e": "Neutral atoms feel no Lorentz force, and the s-orbital electron makes the splitting purely due to spin."
+  },
+  {
+   "ch": 1,
+   "q": "Which is NOT a requirement for a well-behaved wavefunction?",
+   "o": [
+    "Single-valued",
+    "Continuous",
+    "Normalizable",
+    "Always real"
+   ],
+   "c": 3,
+   "e": "Ψ can be complex; only |Ψ|² = Ψ*Ψ must be real and non-negative."
+  },
+  {
+   "ch": 2,
+   "q": "Which set is NOT a vector space?",
+   "o": [
+    "Polynomials of degree ≤ 2",
+    "Real 2 × 2 matrices",
+    "Polynomials of exactly degree 2",
+    "Square-integrable functions"
+   ],
+   "c": 2,
+   "e": "The zero polynomial is not of degree 2, and x² + (−x²) = 0 leaves the set."
+  },
+  {
+   "ch": 2,
+   "q": "For |u⟩ = (1 + i, 2)ᵀ and |v⟩ = (2 − i, 3)ᵀ, ⟨u|v⟩ equals:",
+   "o": [
+    "7 − 3i",
+    "7 + 3i",
+    "9 − 3i",
+    "5 − i"
+   ],
+   "c": 0,
+   "e": "⟨u| = (1 − i, 2), so ⟨u|v⟩ = (1 − i)(2 − i) + 6 = 7 − 3i."
+  },
+  {
+   "ch": 2,
+   "q": "The outer product |u⟩⟨v| is:",
+   "o": [
+    "A complex number",
+    "A linear operator",
+    "A bra",
+    "Always the identity"
+   ],
+   "c": 1,
+   "e": "The inner product gives a number; the outer product gives an operator (matrix)."
+  },
+  {
+   "ch": 2,
+   "q": "A Hilbert space must be:",
+   "o": [
+    "Finite-dimensional",
+    "An inner-product space that is complete",
+    "Spanned by real vectors only",
+    "Closed under the outer product"
+   ],
+   "c": 1,
+   "e": "Completeness ensures infinite superpositions (Cauchy limits) stay inside the space."
+  },
+  {
+   "ch": 2,
+   "q": "Eigenvalues of the matrix [2 1; 1 2] are:",
+   "o": [
+    "2 and 2",
+    "1 and −1",
+    "4 and 0",
+    "3 and 1"
+   ],
+   "c": 3,
+   "e": "det(A − λI) = (2 − λ)² − 1 = 0 gives λ = 3, 1."
+  },
+  {
+   "ch": 2,
+   "q": "Which statement about Pauli matrices is FALSE?",
+   "o": [
+    "They are Hermitian",
+    "They are unitary",
+    "They commute with each other",
+    "Their square is the identity"
+   ],
+   "c": 2,
+   "e": "[σx, σy] = 2iσz ≠ 0, so they do not commute."
+  },
+  {
+   "ch": 2,
+   "q": "A projection operator satisfies:",
+   "o": [
+    "P̂² = P̂ and P̂† = P̂",
+    "P̂†P̂ = 0",
+    "P̂² = −P̂",
+    "Tr P̂ = 0 always"
+   ],
+   "c": 0,
+   "e": "Projectors are Hermitian and idempotent."
+  },
+  {
+   "ch": 2,
+   "q": "The state (|00⟩ + |11⟩)/√2 is:",
+   "o": [
+    "A product state",
+    "Not normalized",
+    "Equal to |0⟩ ⊗ |1⟩",
+    "Entangled"
+   ],
+   "c": 3,
+   "e": "It cannot be written as a product of single-system states."
+  },
+  {
+   "ch": 3,
+   "q": "According to the postulates, observables are represented by:",
+   "o": [
+    "Unitary operators",
+    "Hermitian operators",
+    "Projection operators only",
+    "Any linear operator"
+   ],
+   "c": 1,
+   "e": "Hermitian operators guarantee real outcomes and a complete eigenbasis."
+  },
+  {
+   "ch": 3,
+   "q": "The expectation value ⟨A⟩ = ⟨ψ|Â|ψ⟩ represents:",
+   "o": [
+    "The result of every single measurement",
+    "The largest eigenvalue",
+    "The average over many identically prepared systems",
+    "The probability of the ground state"
+   ],
+   "c": 2,
+   "e": "A single measurement gives an eigenvalue; ⟨A⟩ is the long-run average."
+  },
+  {
+   "ch": 3,
+   "q": "After measuring Â and getting eigenvalue aₘ, the state is:",
+   "o": [
+    "Unchanged",
+    "The eigenstate |aₘ⟩",
+    "An equal superposition of all eigenstates",
+    "Zero"
+   ],
+   "c": 1,
+   "e": "This is wavefunction collapse (Postulate 4)."
+  },
+  {
+   "ch": 3,
+   "q": "Atoms filtered to spin-up along z pass through an SGx apparatus. The beam:",
+   "o": [
+    "Does not split",
+    "Goes entirely to +x",
+    "Splits 50/50 into +x and −x",
+    "Splits into three beams"
+   ],
+   "c": 2,
+   "e": "|↑z⟩ = (|+x⟩ + |−x⟩)/√2, so each x outcome has probability ½."
+  },
+  {
+   "ch": 3,
+   "q": "For a time-independent Hamiltonian, which quantity changes with time?",
+   "o": [
+    "The phases of the energy-basis coefficients",
+    "The probabilities |cₙ|²",
+    "⟨H⟩",
+    "The energy eigenvalues"
+   ],
+   "c": 0,
+   "e": "cₙ(t) = cₙ(0)e^(−iEₙt/ħ): only phases change."
+  },
+  {
+   "ch": 3,
+   "q": "The time part of the separated Schrödinger equation gives T(t) =",
+   "o": [
+    "A cos(Et)",
+    "A e^(−Et/ħ)",
+    "A e^(+iEt)",
+    "A e^(−iEt/ħ)"
+   ],
+   "c": 3,
+   "e": "iħ dT/dt = ET integrates to T = A e^(−iEt/ħ)."
+  },
+  {
+   "ch": 3,
+   "q": "In the position basis, the momentum operator is:",
+   "o": [
+    "x d/dx",
+    "−iħ ∂/∂x",
+    "iħ ∂/∂t",
+    "−(ħ²/2m) ∂²/∂x²"
+   ],
+   "c": 1,
+   "e": "Derived from momentum generating translations; consistent with de Broglie."
+  },
+  {
+   "ch": 3,
+   "q": "The free-particle solution of the TISE shows that:",
+   "o": [
+    "Energy is quantized",
+    "The particle cannot move",
+    "λ = h/p, the de Broglie relation",
+    "Momentum is always zero"
+   ],
+   "c": 2,
+   "e": "With k = √(2mE)/ħ = 2π/λ, λ = h/√(2mE) = h/p."
+  },
+  {
+   "ch": 4,
+   "q": "For a particle in a 1-D infinite well, E₁ : E₂ : E₃ is:",
+   "o": [
+    "1 : 2 : 3",
+    "1 : 4 : 9",
+    "1 : 3 : 5",
+    "1 : 8 : 27"
+   ],
+   "c": 1,
+   "e": "Eₙ ∝ n²."
+  },
+  {
+   "ch": 4,
+   "q": "If the width of a 1-D box is doubled, the ground-state energy:",
+   "o": [
+    "Doubles",
+    "Halves",
+    "Becomes one quarter",
+    "Is unchanged"
+   ],
+   "c": 2,
+   "e": "Eₙ ∝ 1/L²."
+  },
+  {
+   "ch": 4,
+   "q": "The normalization constant of ψₙ = A sin(nπx/L) is:",
+   "o": [
+    "√(2/L)",
+    "√(1/L)",
+    "2/L",
+    "√(L/2)"
+   ],
+   "c": 0,
+   "e": "A²L/2 = 1 gives A = √(2/L)."
+  },
+  {
+   "ch": 4,
+   "q": "The first excited state of an electron in a cubic box has degeneracy:",
+   "o": [
+    "1",
+    "2",
+    "6",
+    "3"
+   ],
+   "c": 3,
+   "e": "(2,1,1), (1,2,1), (1,1,2) all give nx² + ny² + nz² = 6."
+  },
+  {
+   "ch": 4,
+   "q": "Which cubic-box level is non-degenerate?",
+   "o": [
+    "(2,2,2) with sum 12",
+    "Sum 6",
+    "Sum 11",
+    "Sum 14"
+   ],
+   "c": 0,
+   "e": "Only one arrangement, (2,2,2), gives 12."
+  },
+  {
+   "ch": 4,
+   "q": "Inside a barrier with E < U, the wavefunction is:",
+   "o": [
+    "Zero",
+    "Oscillatory with wavenumber k",
+    "Exponential (growing/decaying)",
+    "Constant"
+   ],
+   "c": 2,
+   "e": "ψ = Ce^(αx) + De^(−αx) with α = √(2m(U − E))/ħ."
+  },
+  {
+   "ch": 4,
+   "q": "Tunnelling probability increases when:",
+   "o": [
+    "The barrier gets wider",
+    "The particle mass increases",
+    "The barrier gets higher",
+    "The particle energy approaches the barrier height"
+   ],
+   "c": 3,
+   "e": "As E → U, α decreases, so T ≈ e^(−2αL) increases."
+  },
+  {
+   "ch": 4,
+   "q": "The STM achieves atomic resolution because:",
+   "o": [
+    "The tip is magnetic",
+    "The tunnelling current depends exponentially on the gap",
+    "Electrons travel at light speed",
+    "The sample is cooled to 0 K"
+   ],
+   "c": 1,
+   "e": "I ∝ e^(−Az), so tiny height changes produce large current changes."
+  },
+  {
+   "ch": 5,
+   "q": "Which classical gate is universal on its own?",
+   "o": [
+    "AND",
+    "NAND",
+    "OR",
+    "NOT"
+   ],
+   "c": 1,
+   "e": "NAND (or NOR) alone can implement any Boolean function."
+  },
+  {
+   "ch": 5,
+   "q": "For |ψ⟩ = cos(θ/2)|0⟩ + e^(iϕ)sin(θ/2)|1⟩, the probability of measuring 0 depends on:",
+   "o": [
+    "θ only",
+    "ϕ only",
+    "Both θ and ϕ",
+    "Neither"
+   ],
+   "c": 0,
+   "e": "P(0) = cos²(θ/2); the phase ϕ does not affect computational-basis probabilities."
+  },
+  {
+   "ch": 5,
+   "q": "The state (|00⟩ + |01⟩ + |11⟩)/√3 is:",
+   "o": [
+    "A product state",
+    "A Bell state",
+    "Not normalized",
+    "Entangled"
+   ],
+   "c": 3,
+   "e": "α₀₀α₁₁ = 1/3 but α₀₁α₁₀ = 0, so the separability condition fails."
+  },
+  {
+   "ch": 5,
+   "q": "The Pauli-Z gate acting on α|0⟩ + β|1⟩ gives:",
+   "o": [
+    "β|0⟩ + α|1⟩",
+    "α|0⟩ − β|1⟩",
+    "−iβ|0⟩ + iα|1⟩",
+    "(α + β)|0⟩"
+   ],
+   "c": 1,
+   "e": "Z leaves |0⟩ unchanged and puts a minus sign on |1⟩."
+  },
+  {
+   "ch": 5,
+   "q": "H|1⟩ equals:",
+   "o": [
+    "|0⟩",
+    "(|0⟩ + |1⟩)/√2",
+    "(|0⟩ − |1⟩)/√2",
+    "−|1⟩"
+   ],
+   "c": 2,
+   "e": "H|1⟩ = |−⟩ = (|0⟩ − |1⟩)/√2."
+  },
+  {
+   "ch": 5,
+   "q": "Why can H ⊗ X never create entanglement?",
+   "o": [
+    "It is not unitary",
+    "It is a local (tensor-product) gate",
+    "It acts only on |00⟩",
+    "It is not Hermitian"
+   ],
+   "c": 1,
+   "e": "Local gates map product states to product states (LOCC theorem)."
+  },
+  {
+   "ch": 5,
+   "q": "Applying H to the first qubit of |01⟩ and then CNOT gives:",
+   "o": [
+    "|Ψ⁺⟩ = (|01⟩ + |10⟩)/√2",
+    "|Φ⁺⟩",
+    "|Φ⁻⟩",
+    "|11⟩"
+   ],
+   "c": 0,
+   "e": "(H ⊗ I)|01⟩ = (|01⟩ + |11⟩)/√2, and CNOT turns |11⟩ into |10⟩."
+  },
+  {
+   "ch": 5,
+   "q": "CNOT acting on |10⟩ (first qubit control) gives:",
+   "o": [
+    "|10⟩",
+    "|00⟩",
+    "|01⟩",
+    "|11⟩"
+   ],
+   "c": 3,
+   "e": "The control is 1, so the target flips: |10⟩ → |11⟩."
+  }
+ ],
+ "practice": [
+  {
+   "ch": 1,
+   "q": "Explain how you conclude that classical physics (Newton's mechanics and Maxwell's wave theory) fails at subatomic length scales. Give relevant examples.",
+   "a": "Newton's equation cannot explain why electrons revolve in specific orbits; Maxwell's theory cannot explain the Compton effect, the photoelectric effect or the blackbody spectrum. Examples: the Rayleigh–Jeans law gives the ultraviolet catastrophe; intense low-frequency light never ejects photoelectrons; Compton scattering changes the wavelength of light. Quantum mechanics is the accurate formalism at these scales."
+  },
+  {
+   "ch": 1,
+   "q": "Describe Young's double-slit experiment and explain how it confirms the wave nature of light.",
+   "a": "Monochromatic light (λ) falls on two slits separated by d; the screen is at D ≫ d. Each slit diffracts the wave and the two waves interfere, giving bright fringes where d sin θ = nλ and dark fringes where d sin θ = (n + ½)λ. Interference and diffraction occur only for waves; classical particles would give no fringes, so the pattern proves light is a wave."
+  },
+  {
+   "ch": 1,
+   "q": "Define diffraction and interference. Explain their roles in producing fringes in Young's double-slit experiment.",
+   "a": "Diffraction: spreading and bending of a wave around obstacles or through narrow openings. Interference: overlap of two or more coherent waves giving alternating bright (constructive) and dark (destructive) regions. In YDSE, diffraction at each slit makes the slits act as sources of spreading secondary waves; their overlap (interference) produces the fringes."
+  },
+  {
+   "ch": 1,
+   "q": "Derive the expression for fringe width in Young's double-slit experiment.",
+   "a": "Path difference Δx = d sin θ ≈ d tan θ = yd/D (small θ, D ≫ d). Bright fringe: Δx = nλ ⇒ yₙ = nλD/d. Dark: Δx = (n + ½)λ. Fringe width β = yₙ₊₁ − yₙ = λD/d, independent of n."
+  },
+  {
+   "ch": 1,
+   "q": "Briefly explain blackbody radiation. Mention its key experimental features.",
+   "a": "A blackbody absorbs all incident radiation and re-emits thermal radiation depending only on T. Features: (i) spectral radiance is non-monotonic in λ; (ii) λmax decreases as T rises (Wien's displacement law); (iii) the area under the curve rises rapidly with T (Stefan–Boltzmann, I = σT⁴)."
+  },
+  {
+   "ch": 1,
+   "q": "State Wien's displacement law and the Stefan–Boltzmann law. Discuss their significance.",
+   "a": "Wien: λmax = b/T, b = 2.892 × 10⁻³ m K (notes) — the peak shifts to shorter λ as T rises (hotter bodies look bluer). Stefan–Boltzmann: I = σT⁴, σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴ — total power per unit area grows as T⁴. They were reproducible experimental laws, later both recovered from Planck's law."
+  },
+  {
+   "ch": 1,
+   "q": "What is the ultraviolet catastrophe? Explain how the Rayleigh–Jeans law fails at low wavelengths.",
+   "a": "The Rayleigh–Jeans law Bλ = 8πkBT/λ⁴ (classical) matches experiment only at long wavelengths. As λ → 0 it predicts radiance growing without bound, while the real spectrum falls to zero. This failure at short wavelengths (high frequencies) is the ultraviolet catastrophe; it arises because the law assumes energy varies continuously."
+  },
+  {
+   "ch": 1,
+   "q": "State the Rayleigh–Jeans law and Wien's law. Mention the wavelength regions where each is valid.",
+   "a": "Rayleigh–Jeans: Bλ = 8πkBT/λ⁴ — valid at long wavelengths (hc/λkBT ≪ 1). Wien's law: Bλ = (8πhc/λ⁵) e^(−hc/λkBT) — valid at short wavelengths (hc/λkBT ≫ 1). Both are classical and fail outside their regions."
+  },
+  {
+   "ch": 1,
+   "q": "State Planck's quantum hypothesis. Explain how it resolved the failure of classical theories of radiation.",
+   "a": "Radiation sources are oscillating atoms whose energy is quantized, E = nhν (n = 1, 2, 3…); a transition E₂ → E₁ emits one quantum hν. This gives Planck's law Bλ = (8πhc/λ⁵)/(e^(hc/λkBT) − 1), which fits the whole spectrum, reduces to Wien (short λ) and Rayleigh–Jeans (long λ), and reproduces Wien's displacement and Stefan–Boltzmann laws."
+  },
+  {
+   "ch": 1,
+   "q": "What are the properties of the wavefunction in quantum mechanics? Briefly discuss why it is introduced.",
+   "a": "Introduced because microscopic systems cannot be described by position and momentum (duality, uncertainty, superposition, probabilistic outcomes, role of measurement). Properties: contains all information; |Ψ|² = Ψ*Ψ is the probability density and ∫|Ψ|²dx = 1; continuous and single-valued; obeys superposition; determined by the Schrödinger equation."
+  },
+  {
+   "ch": 1,
+   "q": "Define de Broglie wavelength. Explain why it is insignificant for macroscopic objects and significant for microscopic objects.",
+   "a": "λ = h/p = h/√(2mE). For a 0.15 kg cricket ball at 161 km/h, λ ≈ 1.0 × 10⁻³⁴ m — far too small to observe because the mass is large. For an electron at 0.1c, λ ≈ 2.4 × 10⁻¹¹ m (24 pm), comparable to atomic dimensions, so electron diffraction and interference are observable."
+  },
+  {
+   "ch": 1,
+   "q": "Explain the role of measurement in the double-slit experiment with electrons.",
+   "a": "Without measurement each electron's wave passes through both slits and interferes, giving fringes (P₁₂ ≠ P₁ + P₂). With a which-slit detector the fringes vanish and P₁₂ = P₁ + P₂. To find the slit, the electron must be localized to ~d, which by Δx Δpₓ ≥ ħ/2 gives a random transverse momentum; the relative phase varies from electron to electron and the fringes wash out."
+  },
+  {
+   "ch": 1,
+   "q": "Explain the Stern–Gerlach experimental set-up with an appropriate diagram. What are its main findings?",
+   "a": "Oven → collimator → inhomogeneous magnetic field between shaped poles → detector plate. Field off: one spot. Field on: classically a continuous spread is expected, but two sharp spots appear. Findings: particles have intrinsic magnetic moments from spin; the z-component is quantized (μz = ±μB); a non-uniform field converts this into separated beams (Fz = ±μB dBz/dz)."
+  },
+  {
+   "ch": 1,
+   "q": "Discuss in detail the dual nature of radiation, including Young's experiment, blackbody radiation, the photoelectric effect and the Compton effect.",
+   "a": "Wave nature: YDSE interference fringes (d sin θ = nλ, β = λD/d). Particle nature: blackbody spectrum explained only by quantized energy E = nhν (Planck); photoelectric effect — emission only above a threshold frequency, KE rises with frequency, intensity changes only the number (photons E = hν); Compton effect — photons collide with electrons like particles, Δλ = (h/mₑc)(1 − cos θ). Together these establish wave–particle duality of light."
+  },
+  {
+   "ch": 1,
+   "q": "Explain the blackbody radiation spectrum: the observed intensity versus wavelength, comparison with the Rayleigh–Jeans and Wien laws, and the ultraviolet catastrophe.",
+   "a": "Each curve rises from zero, peaks at λmax (which shifts left as T rises) and falls slowly in the infrared; hotter curves lie above cooler ones. Rayleigh–Jeans fits only long λ and diverges at short λ (ultraviolet catastrophe); Wien's law fits only short λ. Planck's law with quantized energy fits all wavelengths."
+  },
+  {
+   "ch": 1,
+   "q": "Show that Planck's law converges to Wien's law and the Rayleigh–Jeans law in the short- and long-wavelength limits respectively.",
+   "a": "Let x = hc/λkBT in Bλ = (8πhc/λ⁵)/(eˣ − 1). Short λ (x ≫ 1): eˣ − 1 ≈ eˣ, so Bλ ≈ (8πhc/λ⁵)e^(−hc/λkBT) — Wien's law. Long λ (x → 0): eˣ ≈ 1 + x, so 1/(eˣ − 1) ≈ 1/x = λkBT/hc and Bλ ≈ 8πkBT/λ⁴ — Rayleigh–Jeans."
+  },
+  {
+   "ch": 1,
+   "q": "Explain Young's double-slit experiment with mathematical derivation: path difference, conditions for constructive and destructive interference, and fringe width. Draw neat sketches.",
+   "a": "Δx = d sin θ. Constructive: d sin θ = nλ; destructive: d sin θ = (n + ½)λ. With small θ, Δx ≈ yd/D, so bright fringes at yₙ = nλD/d and β = λD/d. Sketch: source, two slits A and B separated by d, screen at D, ray paths to a point at angle θ, alternating bright/dark fringes."
+  },
+  {
+   "ch": 1,
+   "q": "Write a detailed note on the failure of classical physics and the emergence of quantum mechanics, including the historical developments.",
+   "a": "Classical physics (Newton + Maxwell) failed for atomic orbits, blackbody radiation, the photoelectric and Compton effects. 1801 Young showed light interference (wave). 1900 Planck quantized oscillator energy (E = nhν). Einstein explained the photoelectric effect with photons. Compton showed photons scatter like particles. de Broglie proposed matter waves (λ = h/p), confirmed by electron diffraction; Heisenberg's uncertainty principle followed. 1921 Stern–Gerlach revealed quantized spin. These led to the wavefunction and the Schrödinger equation."
+  },
+  {
+   "ch": 1,
+   "q": "Explain the Stern–Gerlach experiment: set-up, expected classical outcome, observed quantum splitting, and its importance for spin quantization.",
+   "a": "Silver atoms pass through a non-uniform field B ≈ Bz(z)ẑ; U = −μ·B, Fz = μz dBz/dz. Classically μz can take any value in [−μ, +μ] → continuous smear. Observed: two spots, because for spin-½ μz = ±μB (μB = eh/4πm), so Fz = ±μB dBz/dz. It is direct evidence that spin components are quantized and that measurement yields one of the allowed values."
+  },
+  {
+   "ch": 1,
+   "q": "A tungsten filament glows yellowish at high temperature while a stove heater glows dull red. Explain using blackbody radiation.",
+   "a": "Blackbody emission depends only on temperature. By Wien's displacement law λmax = b/T, the hotter tungsten filament has its peak at a shorter wavelength (towards the visible/yellow), while the cooler stove burner emits mainly at longer wavelengths (dull red/orange)."
+  },
+  {
+   "ch": 1,
+   "q": "Explain the ultraviolet catastrophe with a diagram. Write Planck's formula and show when it reduces to the Rayleigh–Jeans law. Plot blackbody spectra versus frequency for T₁ < T₂ < T₃.",
+   "a": "Diagram: Rayleigh–Jeans curve rising without bound at short λ (high ν) while data fall to zero. Planck (frequency form): Bν = (8πhν³/c³)/(e^(hν/kBT) − 1). For hν ≪ kBT, Bν ≈ 8πν²kBT/c³ (Rayleigh–Jeans). Plot: each curve peaks and falls; hotter curves are higher with peaks at higher frequency."
+  },
+  {
+   "ch": 1,
+   "q": "State the three conditions for a well-behaved wavefunction and explain the physical significance of the probability density.",
+   "a": "Ψ must be single-valued, continuous and normalizable (∫|Ψ|²dx = 1). |Ψ(x,t)|² = Ψ*Ψ is the probability density: |Ψ|²dx is the probability of finding the particle between x and x + dx at time t; it is real and non-negative, and total probability is 1."
+  },
+  {
+   "ch": 1,
+   "q": "A photon of initial energy 90 keV undergoes Compton scattering by a stationary electron through 60°. Calculate the energy of the scattered photon.",
+   "a": "λ = hc/E, Δλ = (h/mₑc)(1 − cos 60°) ≈ 1.21 pm; λ′ = λ + Δλ, E′ = hc/λ′ ≈ 82.7 keV (editor's key)."
+  },
+  {
+   "ch": 1,
+   "q": "Explain the principle and set-up of Young's double-slit experiment. How does it demonstrate the wave nature of light?",
+   "a": "Principle: superposition of coherent waves from two slits. Set-up: monochromatic source, double slit (separation d), screen at D ≫ d. Alternating bright (d sin θ = nλ) and dark (d sin θ = (n + ½)λ) fringes with β = λD/d appear; such interference is a property of waves only."
+  },
+  {
+   "ch": 1,
+   "q": "Discuss quantization of energy as introduced by Planck. How did it resolve the ultraviolet catastrophe?",
+   "a": "Planck assumed the energy of blackbody oscillators takes only discrete values E = nhν and is exchanged in quanta hν. The resulting law Bλ = (8πhc/λ⁵)/(e^(hc/λkBT) − 1) falls to zero at short wavelengths instead of diverging, matching experiment at all wavelengths and removing the ultraviolet catastrophe."
+  },
+  {
+   "ch": 1,
+   "q": "What is a matter wave? Derive the expression for the de Broglie wavelength. Discuss the properties of matter waves.",
+   "a": "A matter wave is the wave associated with any moving particle (de Broglie). λ = h/p; with E = p²/2m, p = √(2mE), so λ = h/√(2mE); for a charge through V, E = |q|V and λ = h/√(2m|q|V). Properties: λ is negligible for macroscopic bodies, significant for electrons (atomic-scale λ); higher energy → shorter λ; verified by electron diffraction/interference (β = λD/d)."
+  },
+  {
+   "ch": 1,
+   "q": "X-rays of wavelength 142 pm are incident on a calcite target. Calculate the wavelength of X-rays scattered at 60°. What is the maximum wavelength shift that can be observed?",
+   "a": "Δλ = (h/mₑc)(1 − cos 60°) ≈ 1.21 pm, so λ′ ≈ 143.2 pm. Maximum shift Δλmax = 2h/mₑc ≈ 4.85 pm (at 180°)."
+  },
+  {
+   "ch": 1,
+   "q": "Calculate the de Broglie wavelength of an electron accelerated through 10 kV and compare it with that of a proton accelerated through the same potential (mₑ = 9.109 × 10⁻³¹ kg, mₚ = 1.673 × 10⁻²⁷ kg).",
+   "a": "λ = h/√(2m e V). Electron: λₑ ≈ 12.3 pm. Proton: λₚ ≈ 0.286 pm. Ratio λₑ/λₚ = √(mₚ/mₑ) ≈ 42.9."
+  },
+  {
+   "ch": 1,
+   "q": "What is a blackbody? Draw blackbody spectra for three different temperatures.",
+   "a": "An idealised object that absorbs all incident radiation and re-emits thermal radiation depending only on T. Sketch: three curves rising from zero, peaking and falling; the hotter the curve, the higher it lies and the further left (shorter λ) its peak."
+  },
+  {
+   "ch": 1,
+   "q": "What is the ultraviolet catastrophe? Discuss how Planck resolved it.",
+   "a": "The classical Rayleigh–Jeans law predicts radiance growing without bound at short wavelengths, unlike experiment. Planck quantized oscillator energy (E = nhν), producing a law that fits all wavelengths and decays at short λ."
+  },
+  {
+   "ch": 1,
+   "q": "How did the double-slit experiment with electrons illustrate the wave nature of particles? What happens if electrons are replaced by macroscopic particles? Explain with diagrams for both cases.",
+   "a": "Electrons give interference fringes (P₁₂ ≠ P₁ + P₂) even one at a time, so they behave as waves with λ = h/p. Macroscopic particles have negligible de Broglie wavelength, so no observable interference: they behave as classical particles and just form two clusters behind the slits (P₁ + P₂)."
+  },
+  {
+   "ch": 1,
+   "q": "In Compton scattering, a photon of wavelength 0.01 nm is scattered by an electron. What is the maximum energy the recoiling electron can acquire?",
+   "a": "Maximum at θ = 180°: Δλ = 2h/mₑc ≈ 4.85 pm. Electron KE = hc/λ − hc/λ′ ≈ 40.6 keV (editor's key)."
+  },
+  {
+   "ch": 1,
+   "q": "The wavefunction of a particle confined between x = 0 and x = 1 is ψ(x) = A(x + 3x²). Normalize it.",
+   "a": "∫₀¹ (x + 3x²)² dx = 1/3 + 3/2 + 9/5 = 109/30. So A² · 109/30 = 1 and A = √(30/109) ≈ 0.525. (The original question was cut off; normalization is the natural task.)"
+  },
+  {
+   "ch": 1,
+   "q": "Practice: light of wavelength 500 nm gives a first-order maximum (n = 1) at θ = 12°. Find the slit separation d.",
+   "a": "d = λ/sin θ ≈ 2.40 µm."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: slit spacing d = 0.25 mm, light of 650 nm. At what angle is the second-order maximum?",
+   "a": "sin θ = 2λ/d = 5.2 × 10⁻³, θ ≈ 0.30°."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: a first-order maximum occurs at θ = 8° with slit separation 0.30 mm. Find λ.",
+   "a": "λ = d sin θ ≈ 4.18 × 10⁻⁵ m (41.8 µm — unusually long for 'light'; the data may need checking)."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: a star has maximum emission at 480 nm. Find its surface temperature.",
+   "a": "T = b/λmax ≈ 6025 K (≈ 6040 K with b = 2.898 × 10⁻³ m K)."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: total power radiated per unit area by a blackbody at T = 1200 K.",
+   "a": "I = σT⁴ ≈ 1.18 × 10⁵ W m⁻²."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: using Planck's law, find the spectral radiance at λ = 1.0 µm for T = 3000 K.",
+   "a": "Bλ ≈ 4.1 × 10⁴ J m⁻⁴ (energy-density form of Eq. 1.7)."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: Compton shift for θ = 0°, 45°, 90°, 135°, 180°. Where is it maximum and minimum?",
+   "a": "Δλ = 0, 0.71, 2.43, 4.14, 4.85 pm respectively; minimum at 0°, maximum at 180°."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: an X-ray photon of 0.071 nm is scattered through 60° by a free electron. Find the shift, the scattered wavelength and the electron's kinetic energy.",
+   "a": "Δλ ≈ 1.21 pm; λ′ ≈ 0.0722 nm; electron KE ≈ 4.7 × 10⁻¹⁷ J ≈ 294 eV."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: the increase in wavelength in Compton scattering is 4.86 × 10⁻¹³ m. Find the scattering angle.",
+   "a": "cos θ = 1 − Δλ/λC with λC = h/mₑc ⇒ θ ≈ 36.9°."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: de Broglie wavelength of an electron accelerated through 150 V.",
+   "a": "λ = h/√(2mₑeV) ≈ 0.100 nm."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: de Broglie wavelength of a proton accelerated through 5 kV.",
+   "a": "λ ≈ 4.05 × 10⁻¹³ m."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: what accelerating potential gives an electron a de Broglie wavelength of 0.10 nm?",
+   "a": "V = h²/(2mₑeλ²) ≈ 151 V."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: electrons accelerated through 150 V hit slits with d = 100 µm. Find the angle of the first-order maximum.",
+   "a": "sin θ = λ/d ≈ 1.0 × 10⁻⁶, θ ≈ 5.7 × 10⁻⁵ degrees."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: electrons through 150 V, d = 100 µm, screen at 1.5 m. Find the separation between first-order maxima.",
+   "a": "Separation = λD/d ≈ 1.5 µm."
+  },
+  {
+   "ch": 1,
+   "q": "Practice: slit separation 2.0 µm, screen at 1.5 m, fringe width 0.75 mm. Find the electron wavelength.",
+   "a": "λ = βd/D = 1.0 nm."
+  },
+  {
+   "ch": 2,
+   "q": "Define a vector space. Give two examples of vector spaces that are not ℝⁿ.",
+   "a": "A set of vectors with scalars and rules for addition and scalar multiplication satisfying closure, commutativity, associativity, zero vector and inverse (addition) and closure, distributivity, scalar associativity, unit and zero scalar (multiplication). Examples: real 2 × 2 matrices; polynomials of degree ≤ 2; functions on [0, 1]; square-integrable wavefunctions."
+  },
+  {
+   "ch": 2,
+   "q": "List the axioms a set must satisfy to be a vector space.",
+   "a": "Addition: closure, commutativity, associativity, zero (neutral) vector, inverse vector. Scalar multiplication: closure, distributivity a(|ψ⟩ + |ϕ⟩) = a|ψ⟩ + a|ϕ⟩ and (a + b)|ψ⟩ = a|ψ⟩ + b|ψ⟩, associativity a(b|ψ⟩) = (ab)|ψ⟩, unit and zero scalar 1|ψ⟩ = |ψ⟩, 0|ψ⟩ = |0⟩."
+  },
+  {
+   "ch": 2,
+   "q": "Explain why the set of all polynomials of degree ≤ 3 forms a vector space.",
+   "a": "Same reasoning as the degree ≤ 2 worked example: adding two such polynomials or multiplying one by a real number gives a polynomial of degree ≤ 3 (closure); addition is commutative and associative; the zero polynomial is the identity and −p is the inverse; distributivity, scalar associativity and 1·p = p hold."
+  },
+  {
+   "ch": 2,
+   "q": "Is the set of all 2 × 2 matrices with determinant 1 a vector space? Justify.",
+   "a": "No. The zero matrix (the additive identity) has determinant 0, so it is not in the set — one counterexample suffices."
+  },
+  {
+   "ch": 2,
+   "q": "Let v = (1, 2, 3) and u = (4, −1, 2) in ℝ³. Verify that v + u and 3v satisfy the vector-space properties.",
+   "a": "v + u = (5, 1, 5) and 3v = (3, 6, 9) are again real 3-tuples (closure). Componentwise addition is commutative and associative, (0, 0, 0) is the zero vector, and scaling obeys distributivity and scalar associativity, as in the ℝ³ example."
+  },
+  {
+   "ch": 2,
+   "q": "Show that functions f(x) = ax + b (a, b ∈ ℝ) form a vector space under function addition and scalar multiplication.",
+   "a": "(a₁x + b₁) + (a₂x + b₂) = (a₁ + a₂)x + (b₁ + b₂) and c(ax + b) = (ca)x + cb are again of this form (closure). The zero function (a = b = 0) is the identity and −ax − b the inverse; commutativity, associativity, distributivity and 1·f = f follow from real-number arithmetic."
+  },
+  {
+   "ch": 2,
+   "q": "Do the solutions of x + y = 0 in ℝ² form a vector space?",
+   "a": "Yes. (0, 0) is a solution; if (x₁, y₁) and (x₂, y₂) satisfy x + y = 0 so does their sum, and so does c(x, y). The remaining axioms are inherited from ℝ²."
+  },
+  {
+   "ch": 2,
+   "q": "Define dual vectors. How is a bra related to a ket?",
+   "a": "The dual space V* is the set of bras {⟨ψ|, ⟨ϕ|, …} — linear functionals mapping kets to scalars. For every ket |u⟩ there is a bra ⟨u| with ⟨u|v⟩ ∈ ℂ for any ket |v⟩. For column vectors the bra is the conjugate transpose: ⟨f| = (|f⟩)†."
+  },
+  {
+   "ch": 2,
+   "q": "Distinguish between the inner product and the outer product in Hilbert space.",
+   "a": "Inner product ⟨u|v⟩ combines two vectors into a (complex) number measuring their overlap. Outer product |u⟩⟨v| is a linear operator: (|u⟩⟨v|)|w⟩ = |u⟩⟨v|w⟩; in components (|u⟩⟨v|)ᵢⱼ = uᵢvⱼ*."
+  },
+  {
+   "ch": 2,
+   "q": "State two mathematical properties an inner product must satisfy.",
+   "a": "Conjugate symmetry ⟨u|v⟩ = ⟨v|u⟩*; linearity in the ket ⟨u|(a|v⟩ + b|w⟩) = a⟨u|v⟩ + b⟨u|w⟩; (also positivity ⟨v|v⟩ ≥ 0 with equality only for |0⟩)."
+  },
+  {
+   "ch": 2,
+   "q": "Briefly describe how the outer product acts as a linear operator.",
+   "a": "|u⟩⟨v| acting on |w⟩ first extracts the scalar ⟨v|w⟩ (component of |w⟩ along |v⟩) and then multiplies |u⟩ by it, so the result always points along |u⟩."
+  },
+  {
+   "ch": 2,
+   "q": "What is the dual space V* of a vector space V?",
+   "a": "The set of bras corresponding to the kets of V: linear functionals that map kets to scalars. V* is itself a vector space (bras can be added and scaled, there is a zero bra and inverses)."
+  },
+  {
+   "ch": 2,
+   "q": "Write a short note on the geometric meaning of the inner product.",
+   "a": "Like the dot product A·B = |A||B| cos θ, the inner product measures how much one vector points along another (their overlap); ⟨v|v⟩ gives the squared length (norm), and ⟨u|v⟩ = 0 means orthogonal."
+  },
+  {
+   "ch": 2,
+   "q": "How is an outer product represented in finite-dimensional vector spaces?",
+   "a": "As a matrix: |u⟩⟨v| = column (u₁ … uₙ)ᵀ times row (v₁* … vₙ*), so (|u⟩⟨v|)ᵢⱼ = uᵢvⱼ*. Example: |u⟩ = (1, 2)ᵀ, |v⟩ = (3, i)ᵀ gives [3 −i; 6 −2i]."
+  },
+  {
+   "ch": 2,
+   "q": "Why must the inner product in quantum mechanics satisfy linearity and conjugate symmetry? Relate this to normalization and probability amplitudes.",
+   "a": "Conjugate symmetry makes ⟨ψ|ψ⟩ real and non-negative, so it can represent a (normalized) total probability. Linearity means if |χ⟩ = a|v⟩ + b|w⟩ then ⟨u|χ⟩ = a⟨u|v⟩ + b⟨u|w⟩, so amplitudes of superpositions add — this allows interference; probabilities come from |⟨a|ψ⟩|²."
+  },
+  {
+   "ch": 2,
+   "q": "Describe how |f⟩⟨g| becomes an integral operator in L². Give its kernel and its action on a function.",
+   "a": "Kernel K(x, y) = f(x)g*(y). Acting on h(x): (|f⟩⟨g|h)(x) = f(x) ∫₀¹ g*(y)h(y) dy = ∫₀¹ K(x, y)h(y) dy."
+  },
+  {
+   "ch": 2,
+   "q": "Show that for normalized |ψ⟩, |ψ⟩⟨ψ| is a projection operator. Discuss its use in measurement theory.",
+   "a": "Hermitian: (|ψ⟩⟨ψ|)† = |ψ⟩⟨ψ|. Idempotent: (|ψ⟩⟨ψ|)² = |ψ⟩⟨ψ|ψ⟩⟨ψ| = |ψ⟩⟨ψ| since ⟨ψ|ψ⟩ = 1. Its expectation value in a state |ϕ⟩ is |⟨ψ|ϕ⟩|², the probability of that outcome; repeated measurement gives the same result."
+  },
+  {
+   "ch": 2,
+   "q": "Why are quantum states represented as vectors? What is a Hilbert space, and why is completeness important?",
+   "a": "States can be superposed (added and scaled) like vectors. A Hilbert space is a vector space with an inner product (to define probabilities) that is complete. Completeness guarantees that limits of infinite superpositions (e.g. expansions in energy eigenstates) are legitimate states inside the space."
+  },
+  {
+   "ch": 2,
+   "q": "Define an inner product. Explain its physical significance (normalization, orthogonality, probability).",
+   "a": "A map ⟨u|v⟩ to complex numbers that is conjugate-symmetric, linear in the ket and positive-definite. Normalization ⟨ψ|ψ⟩ = 1 fixes total probability; ⟨u|v⟩ = 0 means mutually exclusive (perfectly distinguishable) states; |⟨a|ψ⟩|² is the probability of outcome a (Born rule)."
+  },
+  {
+   "ch": 2,
+   "q": "What is a basis and an orthonormal basis? Expand an arbitrary state in an orthonormal basis using Dirac notation.",
+   "a": "Basis: linearly independent vectors spanning the space. Orthonormal: ⟨eᵢ|eⱼ⟩ = δᵢⱼ. Expansion |ψ⟩ = Σ aⱼ|eⱼ⟩ with aⱼ = ⟨eⱼ|ψ⟩; completeness Σ|eⱼ⟩⟨eⱼ| = I. Example: (2, 1)ᵀ/√5 = (2/√5)|↑⟩ + (1/√5)|↓⟩."
+  },
+  {
+   "ch": 2,
+   "q": "Distinguish between a vector space and a Hilbert space. Give finite- and infinite-dimensional examples.",
+   "a": "A Hilbert space is a vector space that additionally has an inner product and is complete. Finite: n-dimensional complex vectors with ⟨ψ|ϕ⟩ = Σψᵢ*ϕᵢ. Infinite: square-integrable functions L² with ⟨ψ|ϕ⟩ = ∫ψ*ϕ dx."
+  },
+  {
+   "ch": 2,
+   "q": "Explain the need for the tensor product. Write the general state of a composite system and construct the basis states for two spin-½ particles.",
+   "a": "Separate systems A and B have spaces H_A, H_B; the combined system needs H_A ⊗ H_B. General state |Ψ⟩ = c₁|ψ_A1⟩⊗|ψ_B1⟩ + c₂|ψ_A2⟩⊗|ψ_B2⟩ + … With |0⟩ = (1,0)ᵀ, |1⟩ = (0,1)ᵀ: |00⟩ = (1,0,0,0)ᵀ, |01⟩ = (0,1,0,0)ᵀ, |10⟩ = (0,0,1,0)ᵀ, |11⟩ = (0,0,0,1)ᵀ."
+  },
+  {
+   "ch": 2,
+   "q": "Explain Hermitian, unitary and projection operators: defining properties and physical meanings.",
+   "a": "Hermitian Â† = Â: represent observables (real expectation values and eigenvalues, orthogonal complete eigenvectors). Unitary Û†Û = I: reversible transformations such as time evolution; preserve norms so probability is conserved. Projection P̂† = P̂, P̂² = P̂: model measurement; ⟨ψ|P̂|ψ⟩ is a probability."
+  },
+  {
+   "ch": 2,
+   "q": "Show that |u⟩⟨u| is a projection operator if ⟨u|u⟩ = 1. Explain its role in measurement.",
+   "a": "(|u⟩⟨u|)† = |u⟩⟨u| (Hermitian); (|u⟩⟨u|)² = |u⟩⟨u|u⟩⟨u| = |u⟩⟨u| (idempotent). Probability of the outcome |u⟩ in state |ψ⟩: ⟨ψ|P̂|ψ⟩ = |⟨u|ψ⟩|²."
+  },
+  {
+   "ch": 2,
+   "q": "Define eigenvalues and eigenvectors. Explain their significance in measurement and show why eigenvectors of a Hermitian operator with distinct eigenvalues are orthogonal.",
+   "a": "Â|ψ⟩ = a|ψ⟩: a is the eigenvalue, |ψ⟩ the eigenvector; eigenvalues are the possible measurement outcomes. Proof: Â|ψ₁⟩ = λ₁|ψ₁⟩, Â|ψ₂⟩ = λ₂|ψ₂⟩. Then ⟨ψ₁|Â|ψ₂⟩ = λ₂⟨ψ₁|ψ₂⟩, and using Hermiticity and real eigenvalues also = λ₁⟨ψ₁|ψ₂⟩. Subtract: (λ₁ − λ₂)⟨ψ₁|ψ₂⟩ = 0, so ⟨ψ₁|ψ₂⟩ = 0 when λ₁ ≠ λ₂."
+  },
+  {
+   "ch": 2,
+   "q": "Write the Pauli matrices; show they are Hermitian and unitary; derive their commutation relations.",
+   "a": "σx = [0 1; 1 0], σy = [0 −i; i 0], σz = [1 0; 0 −1]. Conjugate-transposing each returns the same matrix (Hermitian); σᵢ² = I so σᵢ†σᵢ = I (unitary). Multiplying: σxσy − σyσx = 2iσz, and cyclically [σy, σz] = 2iσx, [σz, σx] = 2iσy."
+  },
+  {
+   "ch": 2,
+   "q": "Explain the role of the Pauli matrices for spin-½ systems. Find the eigenvalues and eigenvectors of σz.",
+   "a": "Ŝᵢ = (ħ/2)σᵢ: they are Hermitian with two eigenvalues and the right commutation relations, so they represent spin components. σz: det(σz − λI) = (1 − λ)(−1 − λ) = 0 ⇒ λ = ±1; +1 → (1, 0)ᵀ, −1 → (0, 1)ᵀ (spin ±ħ/2 along z)."
+  },
+  {
+   "ch": 2,
+   "q": "Worked example: test whether (1,0,1)ᵀ, (0,1,1)ᵀ, (1,1,2)ᵀ in ℝ³ are linearly independent.",
+   "a": "c₁ + c₃ = 0, c₂ + c₃ = 0 ⇒ c₁ = c₂ = c, c₃ = −c; the third equation gives 0 = 0. Non-trivial solutions exist, so the set is linearly dependent (|v₃⟩ = |v₁⟩ + |v₂⟩)."
+  },
+  {
+   "ch": 2,
+   "q": "Worked example: compute ⟨σz⟩ for |ψ⟩ = (1, 2)ᵀ/√5.",
+   "a": "σz|ψ⟩ = (1, −2)ᵀ/√5; ⟨ψ|σz|ψ⟩ = (1 − 4)/5 = −3/5."
+  },
+  {
+   "ch": 2,
+   "q": "Worked example: is U = (1/√2)[1 1; −1 1] unitary? Find ⟨U⟩ for |ψ⟩ = (1, 2)ᵀ/√5.",
+   "a": "U† = (1/√2)[1 −1; 1 1] and U†U = I, so unitary. U|ψ⟩ = (3, 1)ᵀ/√10, so ⟨ψ|U|ψ⟩ = (3 + 2)/√50 = 1/√2."
+  },
+  {
+   "ch": 3,
+   "q": "Show that the time-evolution operator U(t, t₀) = e^(−i(t − t₀)Ĥ/ħ) is unitary if Ĥ is Hermitian.",
+   "a": "U† = e^(+i(t − t₀)Ĥ†/ħ) = e^(+i(t − t₀)Ĥ/ħ) because Ĥ† = Ĥ. Then U†U = e^(+i…Ĥ/ħ)e^(−i…Ĥ/ħ) = e⁰ = I and likewise UU† = I (same argument as e^(iA) unitary for Hermitian A)."
+  },
+  {
+   "ch": 3,
+   "q": "Starting from iħ d|ψ(t)⟩/dt = Ĥ|ψ(t)⟩, derive the formal solution for |ψ(t)⟩ in terms of the time-evolution operator.",
+   "a": "Write |ψ(t)⟩ = Û(t, t₀)|ψ(t₀)⟩ with Û(t₀, t₀) = Î. Substituting gives iħ ∂Û/∂t = ĤÛ; for time-independent Ĥ, Û(t, t₀) = exp[−i(t − t₀)Ĥ/ħ], so |ψ(t)⟩ = exp[−i(t − t₀)Ĥ/ħ]|ψ(t₀)⟩."
+  },
+  {
+   "ch": 3,
+   "q": "If |ψ(0)⟩ = Σ cₙ|Eₙ⟩, derive |ψ(t)⟩ for a time-independent Hamiltonian.",
+   "a": "Put |ψ(t)⟩ = Σcₙ(t)|Eₙ⟩ into the Schrödinger equation: Σ iħ ċₙ|Eₙ⟩ = Σ cₙEₙ|Eₙ⟩. Comparing coefficients, iħ ċₙ = Eₙcₙ ⇒ cₙ(t) = cₙ e^(−iEₙt/ħ). So |ψ(t)⟩ = Σ cₙ e^(−iEₙt/ħ)|Eₙ⟩."
+  },
+  {
+   "ch": 3,
+   "q": "What is a stationary state? Show explicitly that its probability density does not depend on time.",
+   "a": "An energy eigenstate. Ψ(x,t) = Aψ(x)e^(−iEt/ħ), so |Ψ|² = Ψ*Ψ = |A|²|ψ(x)|² e^(+iEt/ħ)e^(−iEt/ħ) = |Aψ(x)|², independent of t. All expectation values are also time-independent."
+  },
+  {
+   "ch": 3,
+   "q": "A system is in |ψ₀⟩ = (1/√7)(|ϕ₁⟩ + √2|ϕ₂⟩ + √2|ϕ₃⟩ + √2|ϕ₄⟩) with Ĥ|ϕₙ⟩ = n²ε₀|ϕₙ⟩. (a) Possible energy results? (b) Probability of E₁ and E₂? (c) Do these depend on time? (d) ⟨H⟩? (e) |ψ(t)⟩?",
+   "a": "(a) ε₀, 4ε₀, 9ε₀, 16ε₀. (b) P(E₁) = 1/7, P(E₂) = 2/7. (c) No — only phases evolve. (d) ⟨H⟩ = (1 + 8 + 18 + 32)ε₀/7 = 59ε₀/7. (e) |ψ(t)⟩ = (1/√7) Σ cₙ′ e^(−in²ε₀t/ħ)|ϕₙ⟩ with cₙ′ = 1, √2, √2, √2."
+  },
+  {
+   "ch": 3,
+   "q": "Prove that for a time-independent Hamiltonian the expectation value of energy is constant in time.",
+   "a": "With |ψ(t)⟩ = Σcₙe^(−iEₙt/ħ)|ψₙ⟩, ⟨H⟩ = Σ|cₙe^(−iEₙt/ħ)|²Eₙ = Σ|cₙ|²Eₙ, because the phase factors have modulus 1. Hence ⟨H⟩ does not depend on t."
+  },
+  {
+   "ch": 3,
+   "q": "Derive the time-independent Schrödinger equation from the time-dependent one.",
+   "a": "Assume V = V(x) and Ψ(x,t) = T(t)ψ(x). Substituting and dividing by ψT: (iħ/T)dT/dt = (1/ψ)[−(ħ²/2m)ψ″ + Vψ]. Left depends only on t, right only on x, so both equal a constant E. Time part: T = Ae^(−iEt/ħ). Space part: −(ħ²/2m)d²ψ/dx² + V(x)ψ = Eψ (TISE)."
+  },
+  {
+   "ch": 3,
+   "q": "For H = E[0 i; −i −1]: (a) eigenvalues; (b) normalized eigenvectors; (c) for the given initial state, probabilities of each energy; (d) ⟨H⟩.",
+   "a": "(a) det gives λ² + Eλ − E² = 0 ⇒ E± = E(−1 ± √5)/2 ≈ 0.618E and −1.618E. (b) Solve (H − E±)v = 0 and normalize. (c), (d) The guide's key refers to Practice problem 2, with |ψ₀⟩ = (1 − i, 1)ᵀ/√3: P(0.618E) = (5 − √5)/10 ≈ 0.276, P(−1.618E) = (5 + √5)/10 ≈ 0.724, ⟨H⟩ = −E. Note: the exam question prints the state as (1 + i, 1)ᵀ/√3; with that state the same method gives P(0.618E) ≈ 0.873 and ⟨H⟩ = E/3 — check which state your paper uses."
+  },
+  {
+   "ch": 3,
+   "q": "Solve the time-dependent Schrödinger equation for a free particle in 1-D by separation of variables and obtain the plane-wave solution.",
+   "a": "V = 0: iħ ∂Ψ/∂t = −(ħ²/2m)∂²Ψ/∂x². Separate Ψ = ψ(x)T(t): T = e^(−iEt/ħ) and d²ψ/dx² + k²ψ = 0 with k² = 2mE/ħ². ψ = Ae^(ikx) + Be^(−ikx), so Ψ = (Ae^(ikx) + Be^(−ikx))e^(−iEt/ħ). For A = 1, B = 0: Ψ = e^(i(kx − ωt)), ω = E/ħ."
+  },
+  {
+   "ch": 3,
+   "q": "For a free particle with definite energy E, show that d²ϕ/dx² + k²ϕ = 0 and find k in terms of E.",
+   "a": "TISE with V = 0: −(ħ²/2m)ϕ″ = Eϕ ⇒ ϕ″ + (2mE/ħ²)ϕ = 0, i.e. d²ϕ/dx² + k²ϕ = 0 with k = √(2mE)/ħ."
+  },
+  {
+   "ch": 3,
+   "q": "Show that for a free particle of energy E the wavelength equals the de Broglie value λ = h/p with p = √(2mE).",
+   "a": "k = 2π/λ and k = √(2mE)/ħ ⇒ λ = 2πħ/√(2mE) = h/√(2mE) = h/p."
+  },
+  {
+   "ch": 3,
+   "q": "Explain how the plane-wave solution supports wave–particle duality.",
+   "a": "The free-particle solution of the Schrödinger equation is a wave e^(i(kx − ωt)) whose wavelength is exactly the de Broglie wavelength, with k and ω tied to the particle's momentum (k = p/ħ) and energy (ω = E/ħ). It is a theoretical justification of de Broglie's proposal."
+  },
+  {
+   "ch": 3,
+   "q": "Prove that eigenstates of a Hermitian Hamiltonian with different eigenvalues are orthogonal.",
+   "a": "Ĥ|ψ₁⟩ = E₁|ψ₁⟩, Ĥ|ψ₂⟩ = E₂|ψ₂⟩ with real E. ⟨ψ₁|Ĥ|ψ₂⟩ = E₂⟨ψ₁|ψ₂⟩, and by Hermiticity it also equals E₁⟨ψ₁|ψ₂⟩. Subtracting: (E₁ − E₂)⟨ψ₁|ψ₂⟩ = 0, so ⟨ψ₁|ψ₂⟩ = 0 when E₁ ≠ E₂."
+  },
+  {
+   "ch": 3,
+   "q": "For a time-independent Hamiltonian show d⟨H⟩/dt = 0. What does this imply about energy conservation?",
+   "a": "⟨H⟩ = Σ|cₙ|²Eₙ, which contains no time dependence because |e^(−iEₙt/ħ)| = 1. So d⟨H⟩/dt = 0: the average energy of a closed system with time-independent Ĥ is conserved."
+  },
+  {
+   "ch": 3,
+   "q": "Practice: |ψ₀⟩ = (A/√6)|ϕ₁⟩ + (1/√6)|ϕ₂⟩ + (1/√3)|ϕ₃⟩ + (1/2)|ϕ₄⟩ (A real, positive) in an orthonormal energy basis E₁…E₄. (a) Find A. (b) Probabilities of ϕ₃ and ϕ₄. (c) Average energy — time-dependent? (d) |ψ(t)⟩.",
+   "a": "(a) A²/6 + 1/6 + 1/3 + 1/4 = 1 ⇒ A = √(3/2). (b) P₃ = 1/3, P₄ = 1/4 (also P₁ = 1/4, P₂ = 1/6). (c) ⟨E⟩ = E₁/4 + E₂/6 + E₃/3 + E₄/4, time-independent. (d) |ψ(t)⟩ = Σ cₙ e^(−iEₙt/ħ)|ϕₙ⟩."
+  },
+  {
+   "ch": 3,
+   "q": "Practice: |ψ(0)⟩ = (1/5)(3, 0, 4)ᵀ, H = [3 0 0; 0 0 5; 0 5 0]. (a) Possible energies and probabilities? (b) |ψ(t)⟩? (c) Average energy at t = 0 and later?",
+   "a": "(a) Eigenvalues 3, 5, −5 with eigenvectors (1,0,0)ᵀ, (0,1,1)ᵀ/√2, (0,1,−1)ᵀ/√2; P = 9/25, 8/25, 8/25. (b) |ψ(t)⟩ = (3/5)e^(−3it/ħ)|e₁⟩ + (2√2/5)(e^(−5it/ħ)|E₅⟩ − e^(5it/ħ)|E₋₅⟩). (c) ⟨H⟩ = 27/25 at all times."
+  },
+  {
+   "ch": 3,
+   "q": "Worked example: electrons in |ψ⟩ = (1/√3)|↑x⟩ + √(2/3)|↓x⟩ pass through SGx. Find the outcome probabilities.",
+   "a": "Sx eigenvalues ±ħ/2. P(+ħ/2) = |⟨↑x|ψ⟩|² = 1/3, P(−ħ/2) = 2/3: the beam splits with relative intensities 1/3 and 2/3."
+  },
+  {
+   "ch": 3,
+   "q": "Worked example: |ψ₀⟩ = (1/√7)[√2|ϕ₁⟩ + √3|ϕ₂⟩ + |ϕ₃⟩ + |ϕ₄⟩] with Ĥ|ϕₙ⟩ = nε₀|ϕₙ⟩. Find the probabilities and ⟨H⟩.",
+   "a": "P₁ = 2/7, P₂ = 3/7, P₃ = 1/7, P₄ = 1/7 (time-independent). ⟨H⟩ = (2 + 6 + 3 + 4)ε₀/7 = 15ε₀/7."
+  },
+  {
+   "ch": 3,
+   "q": "Worked example: H = E[0 1; 1 0], |ψ₀⟩ = (1, 0)ᵀ. Find the energy probabilities, ⟨H⟩ and |ψ(t)⟩.",
+   "a": "Eigenvalues ±E with |E±⟩ = (1, ±1)ᵀ/√2. P₊ = P₋ = ½, ⟨H⟩ = 0. |ψ(t)⟩ = (1/√2)(e^(−iEt/ħ)|E₊⟩ + e^(iEt/ħ)|E₋⟩)."
+  },
+  {
+   "ch": 4,
+   "q": "Explain the particle in a 1-D infinite well. Derive the allowed energy levels and discuss the significance of energy quantization.",
+   "a": "U = 0 inside 0 < x < L, ∞ outside (ψ = 0 there). TISE: ψ″ = −k²ψ, k² = 2mE/ħ²; ψ = A sin kx + B cos kx. ψ(0) = 0 ⇒ B = 0; ψ(L) = 0 ⇒ kL = nπ. So Eₙ = n²π²ħ²/2mL² = n²h²/8mL². Significance: only certain wavelengths fit the box, so energy is discrete — explains spectral lines; E ∝ n², ∝ 1/L², ∝ 1/m; lowest energy is non-zero."
+  },
+  {
+   "ch": 4,
+   "q": "Obtain the normalized wave function for a particle in a 1-D box and explain the physical meaning of normalization.",
+   "a": "∫₀ᴸ A² sin²(kx) dx = (A²/2)[L − sin(2kL)/2k] = A²L/2 since sin(2nπ) = 0. Setting this to 1 gives A = √(2/L), ψₙ = √(2/L) sin(nπx/L). Normalization means the total probability of finding the particle inside the box is 1."
+  },
+  {
+   "ch": 4,
+   "q": "Describe degeneracy in a 3-D infinite well with examples for a cubic box.",
+   "a": "E = (h²/8mL²)(nx² + ny² + nz²). Degeneracy: different (nx, ny, nz) with the same energy. (1,1,1): 3 units, non-degenerate; (2,1,1), (1,2,1), (1,1,2): 6 units, 3-fold; (2,2,1) perms: 9 units, 3-fold; (3,1,1) perms: 11, 3-fold; (2,2,2): 12, non-degenerate; (1,2,3) perms: 14, 6-fold. It comes from the symmetry of the cube."
+  },
+  {
+   "ch": 4,
+   "q": "Explain quantum tunnelling using a finite barrier. Derive the tunnelling probability and discuss its dependence on barrier width and height.",
+   "a": "Barrier U for 0 < x < L, E < U. Region I: Ae^(ikx) + Be^(−ikx); II: Ce^(αx) + De^(−αx); III: Fe^(ikx), with k = √(2mE)/ħ, α = √(2m(U − E))/ħ. T = |F|²/|A|²; continuity of ψ and ψ′ at x = 0 and L gives T ≈ e^(−2αL). T falls exponentially with width L and rapidly with U − E (larger α)."
+  },
+  {
+   "ch": 4,
+   "q": "Show that the energy of a particle in an infinite well is quantized; derive the normalized wave functions.",
+   "a": "Boundary conditions ψ(0) = ψ(L) = 0 on ψ = A sin kx + B cos kx give B = 0 and kL = nπ, so k is discrete and Eₙ = ħ²k²/2m = n²h²/8mL². Normalizing: A = √(2/L), ψₙ = √(2/L) sin(nπx/L)."
+  },
+  {
+   "ch": 4,
+   "q": "An electron is in a 1-D well of width L = 2 nm. (a) Ground-state energy. (b) Second-excited-state energy. (c) Their difference in eV.",
+   "a": "(a) E₁ ≈ 0.094 eV. (b) E₃ = 9E₁ ≈ 0.847 eV. (c) ≈ 0.753 eV."
+  },
+  {
+   "ch": 4,
+   "q": "A particle in a 1-D box is in Ψ(x, 0) = (1/√3)ψ₁ + √(2/3)ψ₂. (a) Probabilities of E₁, E₂. (b) ⟨E⟩ in terms of E₁.",
+   "a": "(a) P₁ = 1/3, P₂ = 2/3. (b) ⟨E⟩ = (1/3)E₁ + (2/3)(4E₁) = 3E₁."
+  },
+  {
+   "ch": 4,
+   "q": "A particle is in a 1-D well of length L = 1 nm. (a) Wavelength of the ground state. (b) Momentum in the first excited state.",
+   "a": "(a) λ₁ = 2L = 2 nm. (b) λ₂ = L, p₂ = h/λ₂ = h/L ≈ 6.63 × 10⁻²⁵ kg m/s."
+  },
+  {
+   "ch": 4,
+   "q": "An electron is in a cubic box of side 1 nm. (a) Ground-state energy. (b) Energy of (2,1,1). (c) Degeneracy of the first excited state.",
+   "a": "(a) E₁₁₁ ≈ 1.13 eV. (b) E₂₁₁ ≈ 2.26 eV. (c) 3."
+  },
+  {
+   "ch": 4,
+   "q": "An electron in a cubic box of side 1 nm goes from (2,2,1) to (1,1,1). (a) Energy difference. (b) Wavelength of the emitted photon.",
+   "a": "(a) ΔE = (9 − 3)h²/8mL² = 6h²/8mL² ≈ 3.62 × 10⁻¹⁹ J ≈ 2.26 eV. (b) λ = hc/ΔE ≈ 550 nm."
+  },
+  {
+   "ch": 4,
+   "q": "In a 1-D box the ground-state energy is E₁ = 2 eV. (a) Energies of the first and second excited states. (b) Frequency of radiation for n = 3 → n = 1.",
+   "a": "(a) E₂ = 8 eV, E₃ = 18 eV. (b) f = (E₃ − E₁)/h = 16 eV/h ≈ 3.87 × 10¹⁵ Hz."
+  },
+  {
+   "ch": 4,
+   "q": "A particle is in a 1-D box of length 1 nm. (a) ⟨x⟩ for the ground state. (b) Does ⟨x⟩ depend on n?",
+   "a": "(a) ⟨x⟩ = L/2 = 0.5 nm. (b) No — every |ψₙ|² is symmetric about L/2."
+  },
+  {
+   "ch": 4,
+   "q": "A particle is in Ψ(x, 0) = (1/√2)(ψ₂ + ψ₃). (a) Write Ψ(x,t). (b) Expectation value of energy.",
+   "a": "(a) Ψ(x,t) = (1/√2)(ψ₂e^(−iE₂t/ħ) + ψ₃e^(−iE₃t/ħ)). (b) ⟨E⟩ = (4E₁ + 9E₁)/2 = 13E₁/2."
+  },
+  {
+   "ch": 4,
+   "q": "Can quantum tunnelling be observed in the macroscopic domain? Justify.",
+   "a": "Practically no. T ≈ e^(−2αL) with α = √(2m(U − E))/ħ; the large mass of macroscopic objects makes α huge and T negligibly small, which is why a stone never exceeds its classical maximum height and a pendulum never swings past its turning angle. For electrons T is significant."
+  },
+  {
+   "ch": 4,
+   "q": "Compute the probability for an electron with E = 7.5 eV to tunnel through a barrier of height U = 8 eV.",
+   "a": "The barrier width is not given in the notes. α = √(2m(0.5 eV))/ħ ≈ 3.62 × 10⁹ m⁻¹, so T ≈ e^(−7.24 × 10⁹ L) with L in metres; e.g. L = 1 nm gives T ≈ 7 × 10⁻⁴."
+  },
+  {
+   "ch": 4,
+   "q": "What is quantum tunnelling? Describe the wave function in each region of a barrier and explain its form.",
+   "a": "Passing through a barrier with E < U. Region I (x < 0): Ae^(ikx) + Be^(−ikx) — oscillatory incident + reflected waves. Region II (barrier): Ce^(αx) + De^(−αx) — exponential because U > E. Region III (x > L): Fe^(ikx) — oscillatory transmitted wave only (nothing incident from the right), smaller amplitude."
+  },
+  {
+   "ch": 4,
+   "q": "How does the tunnelling probability depend on particle energy, barrier height and barrier width? Explain.",
+   "a": "T ≈ e^(−2αL), α = √(2m(U − E))/ħ. Wider barrier → T falls exponentially. Higher barrier → larger U − E and α → T drops rapidly. Higher particle energy (E → U) → smaller α → T rises. Heavier mass → larger α → T becomes extremely small."
+  },
+  {
+   "ch": 4,
+   "q": "Briefly discuss how the particle-in-a-box model (1-D and 3-D) helps us understand physical systems, with an example.",
+   "a": "It shows how confinement plus boundary conditions gives discrete energy levels, modelling electrons confined in atoms or molecules and explaining spectral lines. The 3-D box shows degeneracy from symmetry, analogous to hydrogen where 2s and 2p share the same energy (Eₙ = −13.6/n² eV)."
+  },
+  {
+   "ch": 4,
+   "q": "Practice: ground-state and third-excited-state energies of an electron in a 1-D well of width 2 nm.",
+   "a": "E₁ ≈ 1.51 × 10⁻²⁰ J ≈ 0.094 eV; third excited (n = 4): 16E₁ ≈ 1.51 eV."
+  },
+  {
+   "ch": 4,
+   "q": "Practice: a 1 mg object moves between rigid walls 1 cm apart. Find its minimum speed. If its speed is 3 cm/s, find n.",
+   "a": "vmin = h/2mL ≈ 3.3 × 10⁻²⁶ m/s; n = v/vmin ≈ 9.0 × 10²³."
+  },
+  {
+   "ch": 4,
+   "q": "Practice: Ψ(x, 0) = (1/√3)ψ₁ + √(2/3)ψ₃. (a) Probabilities of E₁ and E₃. (b) ⟨H⟩ in terms of E₁.",
+   "a": "(a) P₁ = 1/3, P₃ = 2/3. (b) ⟨H⟩ = (1/3)E₁ + (2/3)(9E₁) = 19E₁/3."
+  },
+  {
+   "ch": 4,
+   "q": "Practice: Ψ(x, 0) = (1/√6)ψ₁ + (1/√3)ψ₂ + (1/√2)ψ₃. (a) Verify normalization. (b) Probabilities. (c) ⟨H⟩.",
+   "a": "(a) 1/6 + 1/3 + 1/2 = 1 ✓. (b) P = 1/6, 1/3, 1/2. (c) ⟨H⟩ = (1/6 + 4/3 + 9/2)E₁ = 6E₁."
+  },
+  {
+   "ch": 4,
+   "q": "Practice: in a box of L = 1 nm, Ψ(x, 0) = (1/√2)(ψ₂ + ψ₃). (a) Ψ(x,t). (b) ⟨H⟩. (c) ⟨H⟩ in eV for an electron.",
+   "a": "(a) Ψ = (1/√2)(ψ₂e^(−iE₂t/ħ) + ψ₃e^(−iE₃t/ħ)). (b) ⟨H⟩ = 13E₁/2. (c) E₁ ≈ 0.376 eV ⇒ ⟨H⟩ ≈ 2.45 eV."
+  },
+  {
+   "ch": 4,
+   "q": "Practice: for the ground state of the infinite well, compute ⟨x̂p̂⟩ and ⟨p̂x̂⟩, and hence ⟨[x̂, p̂]⟩.",
+   "a": "⟨x̂p̂⟩ = iħ/2, ⟨p̂x̂⟩ = −iħ/2, so ⟨[x̂, p̂]⟩ = iħ."
+  },
+  {
+   "ch": 4,
+   "q": "Practice: an electron in a cubic box of side 0.5 nm goes from (2,2,1) to (1,1,1). (a) Energies of both states. (b) Photon energy. (c) Wavelength.",
+   "a": "(a) E₁₁₁ ≈ 4.52 eV, E₂₂₁ ≈ 13.55 eV. (b) ≈ 9.04 eV. (c) λ ≈ 137 nm."
+  },
+  {
+   "ch": 4,
+   "q": "Practice: an electron is in a 3-D cubic box of side L. (a) Ratio of ground to first-excited energies. (b) Effect of doubling L on the ground energy. (c) Number of states with energy ≤ that of (2,2,2).",
+   "a": "(a) E₁₁₁ : E₁₁₂ = 3 : 6 = 1 : 2. (b) E ∝ 1/L², so it falls to ¼. (c) Sums ≤ 12: 1 + 3 + 3 + 3 + 1 = 11 states."
+  },
+  {
+   "ch": 4,
+   "q": "Practice: a proton with energy 10 eV meets a barrier of height 15 eV and width 1.0 nm. Find the tunnelling probability.",
+   "a": "α ≈ 4.9 × 10¹¹ m⁻¹, 2αL ≈ 981, T ≈ e^(−981) ~ 10⁻⁴²⁶ (effectively zero)."
+  },
+  {
+   "ch": 4,
+   "q": "Practice: an electron of energy 6 eV meets a barrier of height 10 eV. If T = 2.0 × 10⁻⁵, find the barrier width.",
+   "a": "L = ln(5 × 10⁴)/2α ≈ 0.53 nm (α ≈ 1.02 × 10¹⁰ m⁻¹)."
+  },
+  {
+   "ch": 4,
+   "q": "Practice: an electron of energy 5 eV meets a barrier of width 0.5 nm. If T = 1.0 × 10⁻⁶, find the barrier height.",
+   "a": "α = 13.82/(2 × 0.5 nm) ≈ 1.38 × 10¹⁰ m⁻¹ ⇒ U − E ≈ 7.3 eV ⇒ U ≈ 12.3 eV."
+  },
+  {
+   "ch": 4,
+   "q": "Worked example: electron, U = 10 eV, E = 6 eV, L = 0.5 nm. Find T.",
+   "a": "U − E = 4 eV = 6.408 × 10⁻¹⁹ J; α ≈ 1.02 × 10¹⁰ m⁻¹; 2αL ≈ 10.2; T ≈ e^(−10.2) ≈ 3.7 × 10⁻⁵."
+  },
+  {
+   "ch": 4,
+   "q": "Worked example: photon energy for an electron's n = 3 → n = 1 transition in a 1-D box of L = 1 nm.",
+   "a": "ΔE = (9 − 1)h²/8mL² = h²/mL² ≈ 4.82 × 10⁻¹⁹ J ≈ 3.0 eV."
+  },
+  {
+   "ch": 5,
+   "q": "Explain the concept of a qubit and compare it with a classical bit, using the Bloch sphere.",
+   "a": "A qubit is a two-level quantum system: |ψ⟩ = α|0⟩ + β|1⟩, |α|² + |β|² = 1, or cos(θ/2)|0⟩ + e^(iϕ)sin(θ/2)|1⟩ — any point on the Bloch sphere (|0⟩ north pole, |1⟩ south pole, equal superpositions on the equator). A classical bit has only two states and is read without disturbance; a qubit has infinitely many states, but measurement gives one bit, probabilistically (P(0) = cos²(θ/2)), and collapses the state."
+  },
+  {
+   "ch": 5,
+   "q": "Describe the role of superposition in quantum computation. How does it differ from classical probabilistic mixtures?",
+   "a": "Gates act linearly on all basis states of a superposition at once (quantum parallelism over a 2ⁿ-dimensional space). Unlike a classical probabilistic mixture, the amplitudes carry phases that interfere; algorithms use interference to amplify correct answers and suppress wrong ones, since measurement gives only one outcome."
+  },
+  {
+   "ch": 5,
+   "q": "Distinguish between product and entangled states, with an example of each.",
+   "a": "Product (separable): can be written (a|0⟩ + b|1⟩) ⊗ (c|0⟩ + d|1⟩), e.g. |01⟩ or (|00⟩ + |10⟩)/√2 = |+⟩ ⊗ |0⟩. Entangled: cannot be factorized, e.g. (|00⟩ + |11⟩)/√2; it carries correlations with no classical counterpart."
+  },
+  {
+   "ch": 5,
+   "q": "What is the condition for a general two-qubit state to be entangled? Show that the Bell states satisfy it.",
+   "a": "|ψ⟩ = Σαᵢⱼ|ij⟩ is a product iff α₀₀α₁₁ = α₀₁α₁₀; entangled otherwise. Φ±: α₀₀α₁₁ = ±½ ≠ 0 = α₀₁α₁₀. Ψ±: α₀₀α₁₁ = 0 ≠ ±½ = α₀₁α₁₀. So all four Bell states are entangled."
+  },
+  {
+   "ch": 5,
+   "q": "What is quantum entanglement? Discuss its applications.",
+   "a": "A property of composite systems whose state cannot be decomposed into independent states of the parts; subsystems stay correlated regardless of distance. Applications: quantum teleportation (shared entangled pair + classical communication transfers an unknown state), quantum cryptography (eavesdropping introduces detectable errors; the rest forms a secret key), and quantum computation (entangling gates are needed for any advantage)."
+  },
+  {
+   "ch": 5,
+   "q": "What is meant by local operations and classical communication (LOCC)? Why can LOCC not create entanglement?",
+   "a": "LOCC: each party applies operations only to its own qubit (tensor-product gates U₁ ⊗ U₂) and may exchange classical messages. Since (U₁ ⊗ U₂)(|ψ₁⟩ ⊗ |ψ₂⟩) = U₁|ψ₁⟩ ⊗ U₂|ψ₂⟩, a product state stays a product state, so unentangled qubits cannot become entangled."
+  },
+  {
+   "ch": 5,
+   "q": "State and prove that local gates (tensor products of single-qubit gates) cannot generate entanglement.",
+   "a": "Theorem: local gates cannot produce entanglement. Proof: let U₁|ψ₁⟩ = |ϕ₁⟩, U₂|ψ₂⟩ = |ϕ₂⟩ and U = U₁ ⊗ U₂. Using (A ⊗ B)(C ⊗ D) = (AC) ⊗ (BD): U(|ψ₁⟩ ⊗ |ψ₂⟩) = U₁|ψ₁⟩ ⊗ U₂|ψ₂⟩ = |ϕ₁⟩ ⊗ |ϕ₂⟩, a product state. ∎"
+  },
+  {
+   "ch": 5,
+   "q": "Discuss the action of the Pauli X, Y and Z gates as rotations of the state vector on the Bloch sphere.",
+   "a": "X: 180° rotation about the x-axis — swaps the poles (|0⟩ ↔ |1⟩), bit flip. Y: 180° about the y-axis — bit flip with phase factors (Y|0⟩ = i|1⟩, Y|1⟩ = −i|0⟩). Z: 180° about the z-axis — poles stay, superpositions change relative phase (|1⟩ → −|1⟩)."
+  },
+  {
+   "ch": 5,
+   "q": "Show how the Hadamard gate can be constructed from Pauli gates, and prove H² = I.",
+   "a": "H = (X + Z)/√2 = (1/√2)[1 1; 1 −1]. H² = (X + Z)²/2 = (X² + XZ + ZX + Z²)/2. X² = Z² = I, and XZ + ZX = 0 (direct multiplication: XZ = [0 −1; 1 0], ZX = [0 1; −1 0]), so H² = 2I/2 = I."
+  },
+  {
+   "ch": 5,
+   "q": "Distinguish between local and non-local quantum gates. Why are non-local gates essential for quantum computation?",
+   "a": "Local: a 4 × 4 gate decomposable as U₁ ⊗ U₂ (e.g. H ⊗ I); acts on each qubit independently and cannot entangle. Non-local: cannot be decomposed (e.g. CNOT). Only non-local gates create entanglement, which lets qubits interact and explore the full multi-qubit Hilbert space, so a universal set needs at least one."
+  },
+  {
+   "ch": 5,
+   "q": "Explain the working of the CNOT gate. Show how it can generate entanglement from a separable input state.",
+   "a": "Control (first) qubit |1⟩ flips the target; |0⟩ leaves it: |a, b⟩ → |a, b ⊕ a⟩, i.e. |10⟩ ↔ |11⟩. Start with |00⟩, apply H to qubit 1: (|00⟩ + |10⟩)/√2 (separable). CNOT gives (|00⟩ + |11⟩)/√2 = |Φ⁺⟩, an entangled Bell state."
+  },
+  {
+   "ch": 5,
+   "q": "Discuss the significance of entangling gates in constructing universal quantum gate sets.",
+   "a": "A universal set needs arbitrary single-qubit gates plus at least one entangling two-qubit gate (e.g. CNOT). Single-qubit gates, even combined by tensor products, cannot generate entanglement; without it the system has no genuine quantum correlations and offers no advantage over classical computation (it can be simulated efficiently)."
+  },
+  {
+   "ch": 5,
+   "q": "Discuss the action of the Pauli-X gate and the Hadamard gate on a single qubit.",
+   "a": "X = [0 1; 1 0]: X|0⟩ = |1⟩, X|1⟩ = |0⟩, X(α|0⟩ + β|1⟩) = β|0⟩ + α|1⟩ — quantum NOT, 180° about x. H = (1/√2)[1 1; 1 −1]: H|0⟩ = |+⟩, H|1⟩ = |−⟩ — moves poles to the equator (superposition gate), π rotation about (X + Z)/√2, H² = I."
+  },
+  {
+   "ch": 5,
+   "q": "Explain how Bell states can be constructed from the computational basis states of two qubits.",
+   "a": "Apply H to the first qubit, then CNOT (first qubit control): |00⟩ → (|00⟩ + |11⟩)/√2 = Φ⁺; |01⟩ → (|01⟩ + |10⟩)/√2 = Ψ⁺; |10⟩ → (|00⟩ − |11⟩)/√2 = Φ⁻; |11⟩ → (|01⟩ − |10⟩)/√2 = Ψ⁻."
+  },
+  {
+   "ch": 5,
+   "q": "Practice: for |ψ⟩ = ½(|00⟩ + |01⟩ + |10⟩ + e^(iθ)|11⟩), θ ∈ [0, 2π], for which θ is it a product state?",
+   "a": "α₀₀α₁₁ = e^(iθ)/4 and α₀₁α₁₀ = 1/4, so product iff e^(iθ) = 1, i.e. θ = 0 (or 2π): then |ψ⟩ = |+⟩ ⊗ |+⟩. Entangled otherwise."
+  },
+  {
+   "ch": 5,
+   "q": "Practice: is (|00⟩ + |11⟩)/√2 separable or entangled?",
+   "a": "α₀₀α₁₁ = ½ ≠ 0 = α₀₁α₁₀ ⇒ entangled (Bell state Φ⁺)."
+  },
+  {
+   "ch": 5,
+   "q": "Practice: can (|000⟩ + |111⟩)/√2 be written as a product of single-qubit states?",
+   "a": "No — measuring the first qubit fixes the other two; assuming a product form forces a zero coefficient that contradicts |000⟩ or |111⟩ being present."
+  },
+  {
+   "ch": 5,
+   "q": "Practice: show with an example that a linear superposition of Bell states need not be entangled.",
+   "a": "(|Φ⁺⟩ + |Φ⁻⟩)/√2 = |00⟩, a product state."
+  },
+  {
+   "ch": 5,
+   "q": "Worked example: show (1/2)(|000⟩ + |001⟩ + |100⟩ + |101⟩) is a product state.",
+   "a": "Group: ½[|00⟩ ⊗ (|0⟩ + |1⟩) + |10⟩ ⊗ (|0⟩ + |1⟩)] = ½(|00⟩ + |10⟩) ⊗ (|0⟩ + |1⟩), and |00⟩ + |10⟩ = (|0⟩ + |1⟩) ⊗ |0⟩. So |ψ⟩ = [(|0⟩ + |1⟩)/√2] ⊗ |0⟩ ⊗ [(|0⟩ + |1⟩)/√2]."
+  },
+  {
+   "ch": 5,
+   "q": "Practice: explain the action of CNOT on α|00⟩ + β|01⟩ + γ|10⟩ + δ|11⟩.",
+   "a": "CNOT|ψ⟩ = α|00⟩ + β|01⟩ + δ|10⟩ + γ|11⟩ — the amplitudes of |10⟩ and |11⟩ swap."
+  },
+  {
+   "ch": 5,
+   "q": "Practice: which linear combinations aX + bY + cZ are valid single-qubit gates?",
+   "a": "Unitary iff |a|² + |b|² + |c|² = 1 and all cross terms a*b, b*c, c*a are real."
+  },
+  {
+   "ch": 5,
+   "q": "Practice: for U = aY + bZ (a, b ∈ ℂ), find the conditions for U to be a valid gate.",
+   "a": "U†U = (|a|² + |b|²)I + i(a*b − ab*)X, so we need |a|² + |b|² = 1 and a*b real."
+  },
+  {
+   "ch": 5,
+   "q": "Practice: for |Φ⁻⟩ = (|00⟩ − |11⟩)/√2, find gates that turn it into a product state and then into |10⟩. Repeat for Ψ±.",
+   "a": "CNOT|Φ⁻⟩ = (|0⟩ − |1⟩)/√2 ⊗ |0⟩ = |−⟩|0⟩; then (H ⊗ I) gives |10⟩. Similarly (H ⊗ I)CNOT|Ψ⁺⟩ = |01⟩ and (H ⊗ I)CNOT|Ψ⁻⟩ = |11⟩."
+  }
+ ]
+}

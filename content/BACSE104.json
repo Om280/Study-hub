@@ -1,0 +1,2585 @@
+{
+ "code": "BACSE104",
+ "name": "Structured and Object-Oriented Programming",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Programming Paradigms and C Fundamentals",
+   "items": [
+    "Software and programming paradigms",
+    "History and features of C",
+    "Elements of C: character set, keywords, identifiers",
+    "Data types",
+    "Constants, variables and escape sequences",
+    "Format specifiers",
+    "Implicit and explicit type conversion",
+    "Operators",
+    "Input/output functions",
+    "Control statements: conditional, loops, jumps",
+    "Functions and recursion",
+    "Maths functions",
+    "Storage classes",
+    "Arrays (1-D and 2-D)",
+    "Strings and string functions"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Pointers and Dynamic Memory Allocation",
+   "items": [
+    "Pointers: declaration, & and *",
+    "Pointer arithmetic",
+    "Pointers and functions: call by value and by reference",
+    "Array of pointers",
+    "Arrays and pointers",
+    "Static versus dynamic memory allocation",
+    "malloc, calloc, realloc and free"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Structures, Unions and File Handling",
+   "items": [
+    "Structures: declaration, initialisation and member access",
+    "Dot and arrow operators",
+    "Nested structures",
+    "Arrays of structures",
+    "Passing structures to functions",
+    "Structure padding",
+    "Unions",
+    "Structure versus union",
+    "File handling: file pointer and modes",
+    "Reading and writing files"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Introduction to Object Oriented Programming and C++ Basics",
+   "items": [
+    "Procedural versus object oriented programming",
+    "Object-based versus object-oriented languages",
+    "Basic concepts of OOP",
+    "Advantages and applications of OOP",
+    "History and features of C++",
+    "Structure of a C++ program",
+    "Basic elements of C++: data types, cin and cout",
+    "Enumerated types",
+    "Type conversion and casting",
+    "Control statements in C++",
+    "Functions: default arguments",
+    "Function overloading",
+    "Call by reference with &",
+    "Arrays and pointers in C++",
+    "Lambda expressions"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Classes and Objects: Constructors, Destructors, this and Friends",
+   "items": [
+    "Class, objects and access specifiers",
+    "Member functions inside and outside the class",
+    "Static data members and static member functions",
+    "Constant member functions",
+    "Data hiding",
+    "Inline member functions",
+    "Empty, nested and container classes",
+    "Array of objects",
+    "Constructors: rules and types",
+    "Copy constructor",
+    "Destructors",
+    "The this pointer",
+    "Friend functions",
+    "Friend classes"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Inheritance",
+   "items": [
+    "Concept and syntax of inheritance",
+    "Advantages of inheritance",
+    "Visibility modes and access control",
+    "Types of inheritance",
+    "Single inheritance",
+    "Multilevel inheritance",
+    "Multiple inheritance and ambiguity",
+    "Hierarchical inheritance",
+    "Hybrid inheritance",
+    "Multipath inheritance and the virtual base class",
+    "Constructors and destructors in inheritance",
+    "Inheriting constructors with using"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Polymorphism: Overloading, Overriding, Virtual Functions and Abstract Classes",
+   "items": [
+    "Compile-time and run-time polymorphism",
+    "Function overloading",
+    "Operator overloading: syntax and steps",
+    "Overloading unary operators (++)",
+    "Overloading binary operators",
+    "Subscript, comparison and assignment operators",
+    "Rules for operator overloading",
+    "Overloadable and non-overloadable operators",
+    "new and delete operators",
+    "Function overriding",
+    "Virtual functions and dynamic binding",
+    "Pure virtual functions and abstract classes"
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Exceptions, Templates, STL, Strings and Type Conversion",
+   "items": [
+    "Exceptions: types of errors, synchronous and asynchronous",
+    "try, throw and catch",
+    "Multiple catch blocks and catch-all",
+    "Rethrowing and standard exceptions",
+    "Function templates",
+    "Overloaded function templates",
+    "Class templates",
+    "STL: containers, iterators and algorithms",
+    "Vector, map and set",
+    "The string class and its operations",
+    "Type conversion: basic to class",
+    "Type conversion: class to basic",
+    "Type conversion: class to class",
+    "Enumerated types"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "ch": 1,
+   "title": "Programming paradigms, history of C and elements of C",
+   "body": "# Software\n- **System software** interacts directly with the computer system: operating system, compiler, interpreter.\n- **Application software** is every program a user writes or runs with the help of system software.\n\n# The four programming paradigms\n- **Monolithic**: only global data and sequential code. Languages: Assembly, BASIC.\n- **Procedural**: emphasis on algorithms; a large program is split into procedures that share global data; top-down design. Languages: FORTRAN, COBOL.\n- **Structured**: based on the algorithm; programs split into modules; user-defined data types introduced. Languages: Pascal, C.\n- **Object oriented**: data structures are bound to the operations that act on them; data is hidden; bottom-up design. Languages: C++, Smalltalk, Eiffel, Java, C#.\n\nIn procedural programs data moves openly from procedure to procedure. In object oriented programs the data is hidden inside objects and reached only through the object's own functions, so new data and functions can be added without disturbing the rest.\n\n# History and features of C\n- Developed by **Dennis Ritchie**; its interpreter-based predecessor **B** (1970) was written by Ken Thompson.\n- First edition 1978, second edition 1988; ANSI C standardised in 1988.\n- Features: system programming (C was written to implement UNIX), pointers for direct memory access (speed, embedded use), memory allocated by the programmer, recursion.\n\n# Elements of C\n- **Character set**: letters A–Z, a–z, digits 0–9, special characters (such as , . ; : ? ' \" ! | / \\ ~ _ $ % # & ^ - + < > ( ) [ ] { }) and white space.\n- **Keywords** are always lower case, e.g. `auto break case char const continue default do double else enum extern float for goto if int long register return short signed sizeof static struct switch typedef union unsigned void volatile while`.\n- **Identifiers** are user-defined names of variables, functions and arrays: letters and digits, starting with a letter or underscore.\n\n# Data types\n- Built-in integral: `char`, `short`, `int`, `long`. Built-in floating: `float`, `double`. Void: `void`.\n- Derived: array, function, pointer. User defined: `struct`, `union`, `enum`.\n- The slide range for int (+32767 to −32768) is the 16-bit Turbo C model. On GCC `int` is 4 bytes; the range depends on the compiler. The sign bit is 0 for positive and 1 for negative.",
+   "kp": [
+    "Paradigm order: monolithic → procedural → structured → object oriented.",
+    "C is a structured language (with Pascal); C++ is object oriented.",
+    "Procedural design is top-down; object oriented design is bottom-up.",
+    "C was developed by Dennis Ritchie and written to implement UNIX.",
+    "C keywords are always lower case.",
+    "struct, union and enum are user-defined types; array, function and pointer are derived types.",
+    "On GCC: int 4 bytes, char 1, float 4, double 8."
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Constants, format specifiers, type conversion and operators",
+   "body": "# Constants\n- **Decimal integer**: digits 0–9, e.g. `45`.\n- **Octal integer**: digits 0–7 with a leading 0: `045` = 37 in decimal.\n- **Hexadecimal**: digits 0–9, A–F with a leading `0x`: `0x2D` = 45.\n- **Floating point**: has a fractional part, e.g. `549.4545`.\n- **Character**: one character in single quotes: 'A' = 65, 'a' = 97, '&' = 38, ';' = 59.\n- **String**: characters in double quotes, ending with `\\0`, e.g. \"Hello!\".\n\nA **variable** is an identifier that represents a single data item. A declaration names the type; a definition also reserves storage.\n\n# Escape sequences\n`\\a` bell, `\\b` backspace, `\\t` horizontal tab, `\\v` vertical tab, `\\r` carriage return, `\\\"` double quote, `\\'` apostrophe, `\\\\` backslash, `\\n` new line, `\\0` null.\n\n# Format specifiers\n- `%d`/`%i` int, `%u` unsigned int, `%ld` long, `%lu` unsigned long, `%c` char, `%s` string.\n- `%o` octal, `%x` hexadecimal, `%f` float (also double in printf), `%lf` double in scanf.\n- `%f` prints 6 digits after the point; `%.nf` prints n digits, rounded. `float x = 2.54679074` prints `2.546791` with `%f` and `2.5` with `%.1f`.\n- `sizeof` gives a `size_t`, so print it with `%zu` (or `%lu`), not `%d`.\n\n# Type conversion\n- **Implicit**: done by the compiler on assignment: `float a = 6;` stores 6.0.\n- **Explicit (cast)**: written by the programmer. `(float) 9 / 5` gives 1.800000; without the cast `9/5` is integer division and gives 1. The cast binds tighter than `/`.\n- Characters are small integers: `(int)'A'` = 65 and `'Z'+'Y'` = 90 + 89 = 179.\n- Passing the int 6 to `%f` (`printf(\"%f\", 6)`) is undefined behaviour; use `float a = 6; printf(\"%f\", a);`.\n\n# Operators and I/O\n- Arithmetic `+ - * / %`, `++ --`; relational `< > <= >= == !=`; logical `&& || !`; assignment `= += -=`; conditional `?:`; `sizeof`; comma; address-of `&`; arrow `->`.\n- Formatted I/O: `printf`, `scanf`. Character I/O: `getchar`, `getch`, `getche`, `putchar`, `putch`. String I/O: `gets`, `puts`.\n- `getch`, `getche`, `putch` come from the non-standard `<conio.h>` and are not in GCC on Linux. `gets` was removed in C11; use `fgets`.\n\n**Octal example**: `a = 045; b = 035;` gives 37 + 29 = 66, printed as 66 (`%d`), 102 (`%o`) and 42 (`%x`). The slide's 80, 120, 50 are the results for decimal 45 and 35, not for the octal constants.",
+   "kp": [
+    "A leading 0 makes an octal constant (045 = 37); a leading 0x makes hex (0x2D = 45).",
+    "A string constant ends with \\0, so \"Hello\" needs 6 bytes.",
+    "%f prints 6 decimals; %.1f prints one, rounded.",
+    "Print sizeof with %zu, not %d.",
+    "(float)9/5 = 1.8 but 9/5 = 1 (integer division).",
+    "'Z'+'Y' = 179 because characters are small integers.",
+    "gets was removed in C11; getch/putch are non-standard (conio.h)."
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Control statements, functions and recursion",
+   "body": "# Control statements\n- **Conditional**: `if`, `if … else`, `switch … case`.\n- **Loops**: `for`, `while`, `do … while`.\n- **Jump**: `break`, `continue`, `goto`.\n\n```c\nswitch (expression) {\n    case constant_1: statement; break;\n    case constant_2: statement; break;\n    default:         statement; break;\n}\nfor (init; condition; update) body;\nwhile (condition) body;          /* test first   */\ndo body while (condition);       /* body runs at least once */\n```\n\n- `while` tests before the body, so it may run zero times; `do … while` tests after, so it runs at least once.\n- `break` leaves the nearest loop or switch; `continue` skips to the next iteration; `goto label;` jumps to a label in the same function.\n\nReversing digits with the slide's do-while:\n\n```c\n/* reverse the digits (the slide's do-while), compiled and run */\nint n = 1234, r;\ndo { r = n % 10; n = n / 10; printf(\"%d\", r); } while (n != 0);   /* 4321 */\n```\n\nDigit extraction: `n % 10` gives the last digit, `n / 10` removes it. The digit sum of 1234 is 10; repeated digit sums reduce 9875 → 29 → 11 → 2; 5! = 120; 1 + 2 + … + 100 = 5050.\n\n# Functions\n- A function groups statements into a named unit. It has a **declaration (prototype)**, a **definition** and a **call**.\n- Arguments in the call are **actual** arguments; those in the definition are **formal** arguments. Variables are **local** (inside a function) or **global** (outside).\n- Advantages: a small function is easy to write correctly, read, debug and maintain; it can be called any number of times with different parameters; it reduces program size.\n- Types (slides): type 1 no arguments, no return value; type 2 arguments, no return value; type 3 arguments and a return value.\n- `return;` leaves without a value; `return (expression);` gives a value to the caller.\n\n# Recursion\nA recursive function calls itself directly or indirectly.\n\n```c\nint sum(int n){ return n==0 ? 0 : n + sum(n-1); }\n```\n\n`sum(5)` = 5 + 4 + 3 + 2 + 1 + 0 = 15. For factorial, `fact(n) = n==0 ? 1 : n*fact(n-1)` gives `fact(4)` = 24. The slide's `n= = 0` (with a space) is a syntax error.\n\n# Maths functions\nInclude `<math.h>` and link with `-lm`: `sqrt(16)` = 4.0, `ceil(1.4)` = 2.0, `floor(1.4)` = 1.0, `pow(4,3)` = 64.0, `trunc(2.7)` = 2.0, `round(2.5)` = 3.0, and `sin(x)` takes x in radians.",
+   "kp": [
+    "while may run zero times; do … while runs at least once.",
+    "break leaves the nearest loop or switch; continue skips to the next iteration.",
+    "Actual arguments are in the call; formal arguments are in the definition.",
+    "A function must be declared (prototype) before use.",
+    "Recursion needs a base case: sum(0) = 0, fact(0) = 1.",
+    "math.h functions need -lm when linking; sin takes radians.",
+    "= assigns; == compares."
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Storage classes, arrays and strings",
+   "body": "# Storage classes\n- **auto**: RAM, garbage default, local (block) scope, lives within the function. Every local variable is auto by default.\n- **extern**: RAM, default zero, global scope, lives until the end of the program.\n- **static**: RAM, default zero, local (or file) scope, lives for the whole program and keeps its value between calls.\n- **register**: CPU register, garbage default, local scope, lives within the function.\n\nRules:\n- A register variable cannot have its address taken with `&`; a static variable cannot also be register.\n- `extern int a;` only declares that `a` is defined elsewhere (no memory). If it is never defined the linker reports `undefined reference to 'a'`. An extern variable cannot be initialised inside a block.\n- A function `counter()` with `static int c = 0;` that returns `++c` gives 1, 2, 3 on three separate calls.\n- Inside one `printf(\"%d %d %d\", counter(), counter(), counter())` the order of evaluation is unspecified (GCC printed 3 2 1). Never rely on argument evaluation order.\n\n# Arrays\n- An array is a collection of identical data items stored in consecutive memory locations under one name.\n- Declaration: `storage_class data_type name[size];`. Initialisation: `int a[7] = {11,12,13,14,15,16,17};`.\n- Single-dimensional and multi-dimensional (`float v[10][10]`).\n- Array length: `sizeof(array) / sizeof(array[0])`. For `int myNumbers[] = {10,25,50,75,100};` sizeof is 20 bytes and the length is 5.\n- `scanf` needs `&a[i]` for an element (the slide's `scanf(\"%d\", a[i])` is a slip).\n- The slide's sort compares every pair (i, j) and swaps whenever `a[i] < a[j]`; it sorts correctly but does n² comparisons. {9, 3, 7, 1, 8, 2} becomes 1 2 3 7 8 9.\n- Largest element: set `larg = a[0]`, then update whenever `a[i] > larg`.\n\n# Strings\n- A string is a character array ending with `'\\0'`. `char a[] = \"Hello\";` occupies 6 bytes. Header: `<string.h>`.\n- `strlen(s)`: characters before `\\0`. `strcpy(d, s)`: copy s into d. `strcat(d, s)`: append s to d. `strcmp(a, b)`: 0 if equal, < 0 if a < b, > 0 if a > b. `strrev(s)`: reverse (non-standard, Turbo C only).\n- With `char a[20]=\"Hello\", b[]=\"welcome\";`: `strlen(a)` = 5; after `strcat(a,b)` a is \"Hellowelcome\" of length 12. `strcmp(\"Hi\",\"Hello\")` is positive because 'i' (105) > 'e' (101).\n- **Pitfall**: the slide declares `char a[] = \"Hello\";` (6 bytes) and then appends \"welcome\". The result needs 13 bytes, so it overflows the array (undefined behaviour). Always make the destination large enough.",
+   "kp": [
+    "auto and register default to garbage; static and extern default to zero.",
+    "static locals keep their value between calls; auto locals do not.",
+    "register variables have no address; extern only declares.",
+    "Array length = sizeof(a)/sizeof(a[0]).",
+    "scanf needs & for scalars and elements, not for a character array name.",
+    "strcmp returns 0 when the strings are equal.",
+    "The destination of strcpy/strcat must be large enough (length + 1 for \\0).",
+    "Arguments of one call are evaluated in unspecified order."
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Pointers: declaration, & and *",
+   "body": "# What a pointer is\nA **pointer** is a variable whose value is the address of another variable.\n\n- Declaration: `data_type *name;`\n- The **address operator** `&` gives the address of a variable.\n- The **indirection (dereference) operator** `*` gives the value stored at the address.\n\nIf `p` holds the address of `x`, then `*p` reaches the value stored in `x`.\n\n# Char pointer example (slide program)\n`char x,y; char *p; x='c'; p=&x; y=*p;` then `printf(\"%d\", x)` and `printf(\"%d\", y)`.\n\n- `p` points to `x`, so `y = *p = 'c'`.\n- With `%d` both print the ASCII code: `Value of x=99 pointer value=99`. With `%c` both print `c`.\n\n# y = *p + 1\n`int x=10, y; int *p=&x; y=*p+1;` gives `x=10`, `*p=10`, `y=11`. Only `y` changes.\n\n# Size of a pointer\nThe size of a pointer does not depend on what it points to: on a 64-bit system `sizeof(int*)` = `sizeof(char*)` = 8 bytes (4 on a 32-bit system). The pointed-to type matters for how many bytes are read through `*p` and for pointer arithmetic.\n\n# Symbols\n- `&` address-of; `*` declares a pointer or dereferences it.\n- `NULL` is the null pointer; `%p` prints a pointer (addresses differ between runs, so they are never fixed output).\n- `size_t` is the unsigned type returned by `sizeof`.\n\n# Pitfalls from the slides\n- The swap programs used `#include<iostream.h>` (an obsolete C++ header) with `printf`, and `void main()`, which is non-standard.\n- Printing a char with `%d` prints its ASCII code (99), not the character.",
+   "kp": [
+    "A pointer stores the address of another variable.",
+    "& gives an address; * gives the value at an address.",
+    "Declaration: T *p; assignment: p = &x;",
+    "A pointer's own size is 8 bytes on 64-bit, whatever it points to.",
+    "%p prints an address; it changes from run to run.",
+    "y = *p + 1 changes only y, not x."
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Pointer arithmetic, arrays and arrays of pointers",
+   "body": "# Pointer arithmetic\nThe operators `+ - ++ --` can be applied to a pointer. Adding k to a pointer to type T moves it by k × sizeof(T) bytes, that is, by k elements. The difference `p2 - p1` is counted in elements (byte difference divided by sizeof(*p)).\n\n# Worked example\n`int arr[5]={10,20,30,40,50}; int *r=arr;`\n- `*r` = 10, `*(r+1)` = 20, `*(r+4)` = 50.\n- `*r+1` means `(*r) + 1` because `*` binds tighter than `+`: 10 + 1 = 11.\n- After `r++`, r points to `arr[1]`, so `*r` = 20.\n- `&arr[3]-&arr[0]` = 3 elements (a 12-byte gap with 4-byte int).\n\n**Pitfall**: `*r+1` adds 1 to the value; `*(r+1)` reads the next element. Pointer arithmetic is meaningful only inside one array (or one past its end); `p1 - p2` is defined only for pointers into the same array.\n\nAnother case: with `int *p=arr+1;` p points to arr[1], so `*p`=20, `*(p+2)`=40, `p[1]`=30, `*p+2`=22.\n\n# Arrays and pointers\n- The name of an array is the address of its first element: `arr` ≡ `&arr[0]`, so `arr[i]` ≡ `*(arr+i)`.\n- An array name is a constant pointer (it cannot be incremented); a pointer variable can.\n\n# Array of pointers\nAn array of pointers holds addresses:\n\n`int a=10,b=20,c=30; int *p[3]={&a,&b,&c};`\n\n- `p[i]` is an address; `*p[i]` is the value of the i-th variable.\n- Output: Value of variable1: 10, 2: 20, 3: 30.\n- Printing `p[i]` with `%p` gives three distinct addresses that vary from run to run, so they cannot be given as fixed output.",
+   "kp": [
+    "p + k moves k elements, i.e. k × sizeof(T) bytes.",
+    "p2 - p1 is measured in elements, and only within one array.",
+    "*p+1 is the value plus one; *(p+1) is the next element.",
+    "arr ≡ &arr[0] and arr[i] ≡ *(arr+i).",
+    "An array name is a constant pointer: arr++ is not allowed.",
+    "In int *p[3], p[i] is an address and *p[i] its value."
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Pointers and functions: call by value vs call by reference",
+   "body": "# Two ways to pass arguments\n**Call by value**\n- Copies the values of the actual arguments into the formal arguments.\n- The function works on copies; the caller's variables do not change.\n- `swap(x, y)` with `void swap(int x,int y)`.\n\n**Call by reference**\n- Copies the addresses of the actual arguments into pointer formal arguments.\n- The function works on the originals through `*`.\n- `swap(&x, &y)` with `void swap(int *x,int *y)`.\n\n# Swap example\nx = 100, y = 200.\n- By-value body: `t=x; x=y; y=t;` exchanges only the local copies, so the originals stay 100 and 200.\n- By-reference body: `t=*x; *x=*y; *y=t;` gives t = 100, *x = 200, *y = 100, so x = 200 and y = 100.\n- Output: after by-value 100 200; after by-reference 200 100.\n\n# Notes\n- Call by reference in C is **simulated** by passing addresses and changing the values through `*`.\n- C++ adds true reference parameters, e.g. `void swap(int &a, int &b)` (Chapter 4).\n- An array argument is passed as a pointer to its first element, so a function can change the caller's array.",
+   "kp": [
+    "Call by value copies values; the caller's variables do not change.",
+    "Call by reference (in C) passes addresses and changes values through *.",
+    "By-value swap of 100, 200 leaves 100 200; by-reference gives 200 100.",
+    "Reference swap: void swap(int *x, int *y) called as swap(&x, &y).",
+    "C++ adds true references: void swap(int &a, int &b)."
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Dynamic memory allocation: malloc, calloc, realloc, free",
+   "body": "# Definition\n**Dynamic memory allocation** lets a C program obtain memory at run time from the **heap**, using the four functions of `<stdlib.h>`: `malloc()`, `calloc()`, `realloc()` and `free()`.\n\n# Static vs dynamic allocation\n- Static: memory allocated at compile time; cannot be increased while the program runs; used in arrays.\n- Dynamic: memory allocated at run time; can be increased (or released) while the program runs; used in linked lists.\n\n# The four functions\n- `malloc`: allocates one block of the requested bytes; contents are garbage. `ptr = (type*) malloc(byte_size);`\n- `calloc`: allocates multiple blocks; all bytes are zero. `ptr = (type*) calloc(number, byte_size);`\n- `realloc`: changes the size of a block obtained from malloc/calloc; old data kept. `ptr = realloc(ptr, new_size);`\n- `free`: releases the block. `free(ptr);`\n- `malloc` and `calloc` return `NULL` if memory is not sufficient.\n\n```c\nint *m = (int*)malloc(n * sizeof(int));      /* garbage-filled */\nif (m == NULL) { printf(\"unable to allocate\"); exit(0); }\nint *c = (int*)calloc(n, sizeof(int));       /* zero-filled */\nm = realloc(m, 6 * sizeof(int));             /* grow to 6 ints */\nfree(m); free(c);                            /* release the heap */\n```\n\n**Worked example**: with n = 4, store 5, 6, 7, 8 in the malloc block: Sum = 26. The calloc block prints 0 0 0 0. After realloc to 6 elements and adding 9 and 10, the sum is 45. Input in the slides uses `scanf(\"%d\", ptr+i)` and `sum+=*(ptr+i)`.\n\n# Rules (editor-added standard material)\n- Always test the returned pointer for `NULL`.\n- Pair every successful allocation with one `free`; otherwise the memory is lost until the program ends (a **memory leak**).\n- Never use a pointer after `free` (a **dangling pointer**) and never free the same block twice; a double free is undefined behaviour (usually a crash or heap corruption).\n- `realloc` may move the block, so assign its result to a pointer and use that.",
+   "kp": [
+    "Dynamic memory comes from the heap at run time; header <stdlib.h>.",
+    "malloc: one block, garbage contents; calloc: n blocks, all zero.",
+    "malloc(n*sizeof(T)) vs calloc(n, sizeof(T)).",
+    "realloc keeps the old data but may move the block.",
+    "Test every malloc/calloc result for NULL.",
+    "Every allocation needs exactly one free; a double free is undefined behaviour.",
+    "Static allocation: compile time, arrays; dynamic: run time, linked lists."
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Structures: declaration, initialisation and access",
+   "body": "# Definition\nA **structure** is a collection of variables (members) under a single name; the members can be of different types. It groups related information, such as the id, name and marks of a student. The structure is the direct ancestor of the C++ class.\n\n```c\nstruct struct_name {\n    data_type member1;\n    data_type member2;\n    ...\n};                                /* note the semicolon */\nstruct struct_name var;           /* declare a variable */\nvar.member = value;               /* dot operator */\nptr->member = value;              /* arrow operator (ptr is a pointer to the structure) */\n```\n\n- Variables can be declared with the structure: `struct student { ... } student1, student2;`.\n- Initialisation is in member order: `struct student s = {1, \"Raj\", 90.5};`.\n- The **dot** operator accesses a member of a structure variable; the **arrow** `->` accesses a member through a pointer: `p->num` ≡ `(*p).num`.\n\n# Worked example: pointer member\n`struct Data { int num; int *ptr; };` with `d.num = 10; d.ptr = &d.num; *d.ptr = 20; p1 = &d; p1->num = 25;`\n- `*d.ptr = 20` writes 20 into `d.num`.\n- `p1->num = 25` writes 25 into the same member, so `*d.ptr` is also 25.\n- Printing `&p1->num` with `%p` prints an address, not the value; to print the value use `p1->num`.\n\n# Worked example: variables declared with the structure\n`struct student { int id; char *name; float percentage; } student1, student2, student3;` declared at file scope, so unset members start at zero / NULL. Setting `student1.id = 1`, `student2.name = \"Angelina\"`, `student3.percentage = 90.5` prints `Id is: 1`, `Name is: Angelina`, `Percentage is: 90.500000`.\n\n**Remember**: end a struct declaration with `;`.",
+   "kp": [
+    "A structure groups members of different types under one name.",
+    "Always end a struct declaration with a semicolon.",
+    "Initialise in member order: struct student s = {1, \"Raj\", 90.5};",
+    "Use . with a structure variable and -> with a pointer.",
+    "p->m is the same as (*p).m.",
+    "Printing &p1->num prints an address, not the value."
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Nested structures, arrays of structures and passing to functions",
+   "body": "# Nested structures\nA structure may contain another structure as a member (**nesting**). Inner members are reached by chaining the dot operator: `outer.inner.member`.\n\nExample: `struct Student { char name[50]; int age; struct Address { char city[50]; int zip; } address; };`\n- `strcpy(s1.name,\"Alice\"); s1.age=20; strcpy(s1.address.city,\"New York\"); s1.address.zip=10001;`\n- Output: `Name: Alice, Age: 20, City: New York, ZIP Code: 10001`.\n- Character arrays are filled with `strcpy`, not `=`.\n\n**Pitfall**: `struct Test { int a; float b; struct Sample { int c; }; };` declares the inner structure with no member name. GCC warns \"declaration does not declare anything\"; it works in C but is an error in C++ (Sample becomes Test::Sample). Give the nested structure a member name (`} s;`).\n\n# Arrays of structures\nAn array of structures holds many records: `struct inventory table[4];` is an array of four elements, and `table[i].cost` is the cost of the i-th element.\n\nExample: `struct Student students[3]` holding Alice 20 85.5, Bob 22 90.2, Charlie 21 78.9, printed in a loop with `printf(\"Name: %s, Age: %d, Marks: %.2f\\n\", ...)`, gives `Name: Alice, Age: 20, Marks: 85.50` and so on.\n\n# Passing structures to functions\n- **By value**: the function receives a copy; the original is unchanged. `displayStudent(struct Student s)` prints `s.name`, `s.age`, `s.marks`.\n- **By address**: pass a pointer; the function can modify the original through `->`. Example: `void raise(struct student *s) { s->marks += 5; }` called as `raise(&st);`.\n- Passing a large structure by value copies every byte, so pass a pointer for efficiency or when the function must change the caller's structure.\n\n# Padding (editor-added)\nThe compiler may insert unused padding bytes between members for alignment. `struct {char name[50]; int age; float marks;}` is 60 bytes, not 58, and `struct {char c; int i; double d;}` is 16, not 13. Do not assume a structure's size is the sum of its members.",
+   "kp": [
+    "Nested members use chained dots: s1.address.city.",
+    "Fill char array members with strcpy.",
+    "Array of structures: struct tag arr[n]; then arr[i].m.",
+    "Pass by value copies the structure; pass a pointer to modify it.",
+    "Inside a function taking struct student *s, write s->marks.",
+    "sizeof(struct) ≥ sum of member sizes because of padding."
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Unions and structure versus union",
+   "body": "# Definition\nA **union** is like a structure in which all members are stored at the **same address**. Members can be accessed only one at a time; storing into one member overwrites the others. The size of a union is the size of its largest member (plus any alignment padding).\n\n# Worked example (slide programs)\n`union Test { int a; float b; };`\n- `t1.a = 10; printf(\"%d\", t1.a);` prints 10.\n- `t1.b = 20; printf(\"%f\", t1.b);` prints 20.000000; the float is stored in the same four bytes.\n- `printf(\"%p %p %p\", &t1, &t1.a, &t1.b);` prints three identical addresses (their actual value changes between runs; only their equality matters).\n- `sizeof(union Test)` = max(4, 4) = 4.\n- Reading `a` after storing 20.0f gives the integer whose bit pattern is that of 20.0f (1101004800 on the verification machine); it is not 10 or 20.\n\nThe slide's `union test {double PI; int B;}` with `numbers.PI = 3.14; numbers.B = 50;` shows overwriting: after the second assignment PI no longer holds 3.14.\n\nVerified sizes (GCC, 64-bit): `union{int;float}` = 4; `union{double;int;char[10]}` = 16; and `union u { int i; char c; double d; }` is 8 bytes (the largest member, double).\n\n# Structure versus union\n- Structure: all members can be accessed at any time. Union: only one member at a time.\n- Structure: memory for all members (sum, plus padding). Union: memory equals the largest member.\n- Keyword `struct` vs keyword `union`.\n- Structure: each member has its own address. Union: all members share one address.\n- Example: `struct item_mst { int rno; char nm[50]; } it;` vs `union item_mst { int rno; char nm[50]; } it;`\n\n**Rule**: a union can be read meaningfully only through the member last written.",
+   "kp": [
+    "All union members share one address.",
+    "Union size = largest member (+ padding); structure size = sum of members + padding.",
+    "Storing into one union member overwrites the others.",
+    "Only the last stored union member is valid.",
+    "union{int a; float b;} has size 4.",
+    "After t.a=10; t.b=20; reading t.a gives the bit pattern of 20.0f, not 10 or 20."
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "File handling in C",
+   "body": "# Definition\n**File handling** lets a program store data permanently and read it back. Files are **text files** (data stored as characters) or **binary files** (data stored in binary form). A file pointer `FILE *fp;` is used to access a file; `FILE` is a structure defined in `<stdio.h>`.\n\nAdvantages (slides): data persistence, storing large data, sharing data between programs.\n\n```c\nFILE *fp;\nfp = fopen(\"filename\", \"mode\");                         /* returns NULL if it fails */\nfprintf(fp, \"...\"); fputs(\"...\", fp); fputc(ch, fp);    /* write */\nfscanf(fp, \"...\", &x); fgets(buf, n, fp); ch = fgetc(fp); /* read */\nfclose(fp);                                             /* close, release resources */\n```\n\n# File opening modes\n- `r`: read (file must exist).\n- `w`: write (creates the file or erases it).\n- `a`: append (writes at the end).\n- `r+`: read and write. `w+`: read and write (overwrite). `a+`: read and append.\n\n# Functions\n- `fprintf` / `fscanf` for formatted data.\n- `fgets` / `fputs` for lines.\n- `fgetc` / `fputc` for characters; reading stops at `EOF` (end-of-file marker).\n\n# Worked example\nWrite `Hello File` to data.txt, read it back, append `\\nLine2`, then count characters.\n\n```c\nFILE *fp = fopen(\"data.txt\", \"w\");      /* slide program */\nfprintf(fp, \"Hello File\");\nfclose(fp);\n```\n\n- Read back with `fgets`: `Hello File`.\n- \"Hello File\" is 10 characters; appending \"\\nLine2\" adds 6; total 16 (counted with `fgetc` until EOF).\n- Opening a non-existent file for reading returns `NULL`.\n\n# Rules\n- Always test `fp == NULL` after `fopen`.\n- Always `fclose` the file, otherwise buffered data may not reach the disk.\n- Mode `\"w\"` destroys any existing content; mode `\"a\"` appends.\n\n**Write and read five integers**: open with \"w\", `fprintf(fp,\"%d \",x)` five times, close, reopen with \"r\", `fscanf(fp,\"%d\",&x)` five times.",
+   "kp": [
+    "FILE is a structure in <stdio.h>; use FILE *fp.",
+    "fopen returns NULL on failure; always test it.",
+    "w creates or erases; a appends; r needs the file to exist.",
+    "fprintf/fscanf formatted, fgets/fputs lines, fgetc/fputc characters.",
+    "Always fclose, or buffered data may not reach the disk.",
+    "Text files store characters; binary files store raw bytes."
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "POP versus OOP and the basic concepts of OOP",
+   "body": "# Procedural (POP) vs object oriented (OOP)\n- POP emphasises doing things (algorithms); OOP emphasises data rather than algorithm.\n- POP divides large programs into procedures (functions); OOP divides programs into objects.\n- In POP most procedures share global data; in OOP data is hidden and cannot be accessed by external functions.\n- In POP data moves openly from procedure to procedure; in OOP objects communicate through member functions (message passing).\n- POP uses top-down design; OOP uses bottom-up design.\n- In POP adding new data or functions disturbs existing code; in OOP new data and functions are easily added.\n- Examples: POP — FORTRAN, COBOL, Pascal, C. OOP — C++, Smalltalk, Eiffel, Java, C#.\n\n# Object-based vs object-oriented\n- **Object-based language** = encapsulation + object identity (e.g. Ada).\n- **Object-oriented language** = object-based language + inheritance + polymorphism (e.g. C++).\n\n# Basic concepts of OOP\n- **Object**: a run-time entity that bundles data and the functions that operate on it.\n- **Class**: a user-defined data type; a blueprint from which objects are created.\n- **Data abstraction**: representing essential features without the background details.\n- **Encapsulation**: wrapping data and functions into one unit (the class) and hiding the data.\n- **Inheritance**: a new class acquires the properties of an existing class (code reuse).\n- **Polymorphism**: one name, many forms (function and operator overloading, virtual functions).\n- **Message passing**: invoking an operation on an object, e.g. `ob.add(50);`.\n\n# Advantages of OOP (slides)\nInheritance removes redundant code and extends existing classes; data hiding helps security; multiple objects can exist at once; work is easy to partition by object; systems upgrade easily from small to large; message passing supports communication between objects; code is reusable.\n\n# Applications (slides)\nReal-time systems, simulation and modelling, object-oriented databases, hypertext and hypermedia, AI and expert systems, neural networks and parallel programming, office automation, CIM/CAM/CAD systems.",
+   "kp": [
+    "POP: algorithms, global data, top-down. OOP: data, hidden data, bottom-up.",
+    "OOP = object-based + inheritance + polymorphism.",
+    "Ada is object-based; C++ is object-oriented.",
+    "Encapsulation: wrap data and functions in a class and hide the data.",
+    "Abstraction: essential features without background details.",
+    "Polymorphism: one name, many forms.",
+    "Message passing: ob.add(50);"
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "History of C++, program structure and basic elements",
+   "body": "# History and features of C++\n- C++ is an expanded version of C, invented by **Bjarne Stroustrup** in **1980** at AT&T Bell Laboratories; first called \"C with Classes\". The name C++ was coined in **1983** (by Rick Mascitti).\n- Borrowed features: `//` comments from BCPL; classes, derived classes and virtual functions from Simula 67; operator overloading from Algol 68; templates and inline functions from Ada.\n- Standards: C++11, C++14, C++17, C++20, C++23.\n- Advantages listed: data abstraction, data hiding, data encapsulation, inheritance, polymorphism.\n\n# Structure of a C++ program\nFour parts: include files, class declaration, member function definitions, main function.\n\n```cpp\n// hello.cpp: displaying Hello World message\n#include <iostream>                 // preprocessor directive\nusing namespace std;\nint main()                          // function declarator\n{                                   // function block opens\n    cout << \"Welcome to C++\";       // output statement\n    return 0;\n}                                   // function block closes\n```\n\n- Comments: `//` or `/* … */`. `#include <iostream>` pulls in the stream declarations; `using namespace std;` makes `cout` and `cin` available without `std::`.\n- Compile with `g++ filename.cpp -o filename`, then run `./filename`.\n- Use `<iostream>` (not `iostream.h`, which is pre-standard and absent in GCC) and `int main()` (not `void main()`).\n\n# Basic elements\n- Keywords, identifiers, constants, escape sequences and variables are as in C.\n- Data types: built-in (char, short, int, long, float, double, void), derived (array, function, pointer), user defined (structure, union, class, enumeration).\n- Output: `cout << x << endl;` (insertion operator `<<`; `endl` = new line and flush). Input: `cin >> x;` (extraction operator `>>`). Chain them: `cin >> a >> b;`. No format specifiers are needed, and `cin >> a[i]` needs no `&`.\n\n# Control statements\nC++ has the same statements as C: if, if-else, switch, for, while, do-while, break, continue, goto. Only the I/O changes. Example: the sum of 4, 5, 6 with a for loop is 15 and the average is 5; the switch for day = 3 prints Wednesday.",
+   "kp": [
+    "C++: Bjarne Stroustrup, 1980, AT&T Bell Labs; named C++ in 1983.",
+    "First called \"C with Classes\".",
+    "Four parts: include files, class declaration, member function definitions, main.",
+    "<< is insertion (cout), >> is extraction (cin).",
+    "endl gives a new line and flushes.",
+    "Compile with g++ file.cpp -o file.",
+    "Use <iostream> and int main(), not iostream.h or void main()."
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Enumerations and type conversion",
+   "body": "# Enumerated types\nAn **enumeration** (`enum`) is a user-defined type that attaches names to numbers. Enumerators are numbered 0, 1, 2, … unless values are given. In C++ the enum name itself is a type: `day d1;`.\n\n**Worked example**: `enum day{sun,mon,tue,wed,thu,fri,sat}; day d1=mon, d2=fri; int diff = d2 - d1;`\n- sun = 0, mon = 1, …, fri = 5, sat = 6.\n- An enumerator converts to int implicitly, so diff = 5 − 1 = 4, and d1 < d2 is true.\n- Output: days between = 4, then day1 comes before day2.\n\nOther points:\n- `enum year{Jan,…,Dec}` with `for(i=Jan;i<=Dec;i++) cout<<i<<\" \"` prints 0 1 2 3 4 5 6 7 8 9 10 11.\n- Enumerators continue from the last value: in `enum e{a,b=5,c};` c = 6.\n- The slide writes `d2 – d1` with an en dash; it must be the minus sign `-`.\n\n# Type conversion\n- **Implicit** conversion happens on assignment.\n- **Explicit** conversion by casting: `(cast_type) expression` (C style) or `cast_type (expression)` (C++ function style).\n- `char ch='A'; int x = (int)ch;` gives x = 65; `char(x+1)` gives 'B'.",
+   "kp": [
+    "Enumerators count 0, 1, 2, … unless set.",
+    "After an explicit value, counting continues: enum e{a,b=5,c}; gives c = 6.",
+    "In C++ the enum name is itself a type: day d1;",
+    "Enumerators convert to int implicitly: fri - mon = 4.",
+    "C-style cast (T)e and C++ function-style cast T(e).",
+    "(int)'A' = 65 and char(65+1) = 'B'."
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Functions in C++: default arguments, overloading, references, arrays",
+   "body": "# Default arguments\nA **default argument** is a value given in the declaration that is used when the caller omits that argument. Defaults must be the **rightmost** parameters: `void sum(int a, int b, int c=6, int d=10);`.\n\n`void sum(int a1,int a2,int a3=6,int a4=10)` prints a1 + a2 + a3 + a4:\n- `sum(1,2)` → 1 + 2 + 6 + 10 = 19\n- `sum(1,2,3)` → 1 + 2 + 3 + 10 = 16\n- `sum(1,2,3,4)` → 10\n\n# Function overloading\nSeveral functions with the same name but different parameter lists (number, types or order of parameters). The compiler chooses at **compile time** by matching the arguments. A different return type alone is not enough. Overloading is also called compile-time (static) polymorphism.\n\nWith `int add(int,int)`, `int add(int,int,int)`, `double add(double,double)`, `double add(int,double)`, `double add(double,int)`:\n- `add(5,10)` → (int,int) = 15\n- `add(15,10.0)` → (int,double) = 25\n- `add(12.5,7.5)` → (double,double) = 20\n- `add(5.10,15)` → (double,int) = 20.1\n- `add(0.75,5)` → (double,int) = 5.75\n\nWith `int volume(int)` (cube), `double volume(double,int)` (cylinder, using the slide's 3.14519 × r × r × h) and `long volume(long,int,int)` (box): `volume(10)` = 1000, `volume(2.5,8)` prints 157.26, `volume(100L,75,15)` = 112500. (The slide's long version wrongly reads `return (1*b*h);`; it must be `l*b*h`.)\n\nOverloaded `area`: `int area(int s){return s*s;}` and `int area(int l,int b){return l*b;}` give `area(4)` = 16 and `area(4,5)` = 20.\n\n# Call by reference with & (editor-added)\n`void swapr(int &a, int &b)` makes a and b aliases of the caller's variables, so no pointer syntax is needed: `swapr(u,v);`. A by-value swap leaves u, v unchanged; the reference version exchanges them.\n\n# Recursion and arrays\n- Recursive `sum(5)` = 15 and `maximum(3.5,9.25,5)` = 9.25, as in C.\n- Arrays, `&`, `*`, pointer arithmetic and call by value/reference are as in C. `int sumarray(int x[], int max)` on {1,2,3,4,5} returns 15. An array argument is passed as a pointer to its first element, so the function can change the caller's array.",
+   "kp": [
+    "Default arguments must be the rightmost parameters.",
+    "sum(1,2) with defaults 6 and 10 gives 19.",
+    "Overloads differ in number, types or order of parameters.",
+    "Return type alone cannot overload a function.",
+    "Overload resolution happens at compile time (static polymorphism).",
+    "void swapr(int &a, int &b) swaps without pointers.",
+    "An array argument is passed as a pointer to its first element."
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Lambda expressions",
+   "body": "# Definition\nA **lambda expression** (C++11) is an unnamed function object defined where it is used:\n\n`[capture] (parameters) -> return_type { body }`\n\nThe return type is optional.\n\n# Parts of a lambda\n- **Capture clause `[ ]`**: which outside variables the lambda may use. `[=]` all by value; `[&]` all by reference; `[x]` only x by value; `[&x]` x by reference.\n- **Parameters `( )`**: like normal function parameters, e.g. `[](int x,int y){ return x+y; }`.\n- **Return type `->`**: optional, e.g. `[](int a,int b)->double{ return (double)a/b; }`.\n- **mutable**: allows a by-value capture to be modified inside the lambda (the original is unchanged), e.g. `[x]() mutable { x++; }`.\n\n# Worked example (slide programs)\n- `greet()` prints `Hello, Lambda!`.\n- A lambda capturing `[a]` with a = 10 prints 10.\n- `add(3,4)` gives 7.\n- `divide(7,2)` with `-> double` gives 3.5 (because of the double cast).\n- A mutable lambda over x = 5 returns 6 while the outer x stays 5.\n- A by-reference lambda that sets x = 10 changes the outer x to 10.\n- `square(4)` gives 16.\n\n# Rules to remember\n- By value copies; by reference aliases.\n- A by-value capture is read-only unless the lambda is `mutable`.\n- Example form: `[=](int x){ return x*x; }`.",
+   "kp": [
+    "Lambda form: [capture](params) -> ret { body }; the return type is optional.",
+    "[=] captures all by value; [&] captures all by reference.",
+    "[x] captures x by value; [&x] captures x by reference.",
+    "A by-value capture is read-only unless the lambda is mutable.",
+    "mutable changes the copy, not the original (5 stays 5, lambda returns 6).",
+    "Lambdas were introduced in C++11."
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Classes, access specifiers and member functions",
+   "body": "# Class and object\nA **class** is a user-defined data type that binds data members and member functions together. An **object** is a variable of the class type (an instance).\n\n```cpp\nclass class_name {\n     private:      // visible only inside the class (default for class)\n         data members and functions;\n     protected:    // visible in the class and in derived classes\n         ...;\n     public:       // visible everywhere\n         ...;\n};                 // semicolon\nclass_name obj;    // object\nobj.data_member;   obj.function(arguments);   // member access\n```\n\n# Access specifiers\n- **private**: member functions (and friends) of the same class only.\n- **protected**: the same class, friends and derived classes.\n- **public**: any function.\n- In a class the default is private; in a struct it is public.\n\n# Worked example: student class\n`class student{ int a,b; public: void setdata(int x,int y){a=x;b=y;} void outdata(){...} };`\n- `s1.setdata(10,20); s1.outdata();` prints `A =10` and `B= 20`.\n- Calling `object.function(arguments)` is a message to the object.\n- `sizeof(student)` = 2 × 4 = 8 bytes: functions are not stored in each object.\n\n# Member functions\nClass members are data members and member functions. A member function can be defined:\n- **inside** the class (implicitly inline), or\n- **outside** with the scope resolution operator `::`:\n\n`returntype classname::function(arguments) { body }`\n\nExample: `void student::outdata() { … }` defines outdata outside, while the declaration `void outdata();` stays inside the class. This keeps the class declaration short and readable.\n\n# Data hiding\n**Data hiding** means data is hidden inside the class by declaring it private; it can be changed only through the class's public member functions. It is the basis of encapsulation.\n\nExample: class part with private `modelnum, partnum, cost` and public `setpart(mn,pn,c)` and `showpart()`. `p1.modelnum` is not accessible from main; `p1.setpart(1996,23,1250.55)` stores the values and showpart prints `Model:1996, Number:23, Cost:1250.55`.",
+   "kp": [
+    "A class binds data members and member functions; an object is an instance.",
+    "Class members default to private; struct members to public.",
+    "private: class and friends; protected: also derived classes; public: everyone.",
+    "Define outside with ret Class::f(args){…}.",
+    "Functions defined inside the class are implicitly inline.",
+    "Functions are not stored in each object: sizeof(student) = 8 for two ints.",
+    "Data hiding = private data changed only through public functions."
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Static members, const and inline functions, special classes, arrays of objects",
+   "body": "# Static class members\n- A **static data member** is common to all objects of the class: only one copy exists and is shared. It is visible only inside the class but its lifetime is the entire program.\n- It must be defined outside the class: `int sample::a = 5;`. It is not counted in `sizeof(object)`.\n- A **static member function** can access only other static members (not non-static members or `this`) and can be called with the class name: `class_name::function();`.\n\n**Worked example**: `class sample{ static int a; public: sample(){++a;} static void display(){ cout<<\"Value=\"<<a<<endl; } }; int sample::a=5;`\n- `sample::display();` prints `Value=5`.\n- Creating s1, s2, s3 adds 3, so the next display prints `Value=8`.\n- `sizeof(sample)` = 1 because there is no non-static data.\n\n# Constant member functions\nA member function that does not change any data of the class can be declared const: `void display() const;`. The qualifier goes on both the declaration and the definition. The compiler reports an error if a const function tries to change a data member, e.g. `int x; void show() const { x=5; }` fails (\"assignment of member in read-only object\"). The slide's version only shows a local `const int a=2;` (prints a=2), which is a local constant, not what a const member function guards.\n\n# Inline member functions\n`inline` asks the compiler to replace a call by the function body, saving call overhead (good for small functions). A member function defined inside the class is inline automatically; outside it needs the keyword: `inline void sample::getdata() { … }`. The compiler may ignore the request.\n\n# Empty, nested and container classes\n- **Empty class**: no data and no code, `class test { };`. Its size is 1 byte so that every object has a distinct address.\n- **Nested class**: declared within the scope of another class, e.g. `class outer{ public: class inner{ public: int v; }; inner in; };` then `outer::inner z;` creates an inner object.\n- **Container class**: contains an object of another class as a member (a has-a relationship). Example: class member has a `Date dob` and a name; member Asha born 5/7/2004 prints `Member name Asha born 5/7/2004`.\n- Nested = class declared inside a class; container = object as a member. They are different ideas.\n\n# Array of objects\n`employee ob[3];` creates three employee objects, each used as `ob[i].getdata();`. With (Ravi,30), (Meena,31), (Kiran,32), `ob[i].putdata()` prints `Name:Ravi Age:30`, `Name:Meena Age:31`, `Name:Kiran Age:32`.",
+   "kp": [
+    "A static data member has one shared copy and must be defined outside: int Class::s = 5;",
+    "Static members are not counted in sizeof(object).",
+    "A static member function uses only static members; call it as Class::f();",
+    "const after a member function forbids changing data members.",
+    "inline is a request; the compiler may ignore it.",
+    "Empty class (or only static members): sizeof = 1.",
+    "Nested: class inside a class. Container: object of another class as a member (has-a)."
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Constructors and the copy constructor",
+   "body": "# Definition\nA **constructor** is a special member function for automatic initialisation of an object. Whenever an object is created the constructor runs automatically.\n\n# Rules (slides)\n1. Its name is the same as the class name.\n2. It has no return type (not even void).\n3. It cannot be declared const, but it can be invoked with const objects.\n4. It may not be static.\n5. It may not be virtual.\n6. It should have public or protected access.\n\n# Types\n- **Default**: `test()` initialises the data members with no arguments.\n- **Parameterised**: `test(int x,int y)`, used as `test t(7,8);`.\n- **Copy**: `test(const test &p)`, creates an object from another object of the same class.\n\n# Worked example: Fibonacci\n`class test{ unsigned long f0,f1,fib; public: test(){f0=0;f1=1;fib=f0+f1;} void increment(){f0=f1;f1=fib;fib=f0+f1;} void display(){cout<<fib<<'\\t';} };`\nEleven rounds of `display(); increment();` print `1 2 3 5 8 13 21 34 55 89 144`.\n\n# Copy constructor\nForm: `classname(classname &p)`. It is invoked:\n1. when an object is initialised from another object: `test t2 = t1;` or `test t2(t1);`\n2. when an object is passed by value to a function (editor-added);\n3. when a function returns an object by value (editor-added).\n\nThe parameter must be a reference; otherwise copying would be infinite.\n\n# Copy construction vs assignment\n`T x = y;` at the declaration calls the copy constructor; `x = y;` later is assignment.\n\nExample: a class whose constructors print messages. `a1;` → default ctor; `a2(7,8);` → param ctor; `a3=a1;` (at declaration) → copy ctor, so a3 has a=2, b=4; `a4;` → default ctor; `a4=a2;` → plain member-wise assignment, no constructor, so a4 becomes a=7, b=8.\n\n**Slide slip**: the slide writes `test t2; t2=t1;` as a copy-constructor demo. t2 is created by the default constructor and then assigned; the copy constructor is not called.",
+   "kp": [
+    "A constructor has the class name and no return type, not even void.",
+    "Constructors cannot be static, virtual or const.",
+    "Three types: default, parameterised, copy.",
+    "Copy constructor: Class(const Class &o); the parameter must be a reference.",
+    "Copy constructor runs on initialisation from an object, pass by value, return by value.",
+    "T x = y; copies; x = y; after declaration assigns."
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Destructors, the this pointer and friends",
+   "body": "# Destructors\nA **destructor** executes automatically when an object is destroyed (goes out of scope or is deleted).\n- Name: `~classname()`; no arguments and no return type; a class has only one.\n- Objects are destroyed in the **reverse order** of construction. With `D d1(1); D d2(2); D d3(3);` in a block the output is construct 1, construct 2, construct 3, leaving block, destroy 3, destroy 2, destroy 1.\n- Use a destructor to release resources acquired in the constructor, e.g. `delete[]` memory obtained with `new[]`.\n\n# The this pointer\n`this` is a hidden pointer available inside every non-static member function; it holds the address of the object that called the function. Members can be reached as `this->x`. A member function returning `*this` allows chained calls.\n\nExample: `class th{ int x; public: void set(int v){this->x=v;} th& add(int v){x+=v; return *this;} int get(){return x;} void* addr(){return this;} };`\n`h.set(4); h.add(3).add(2);` gives `h.get()` = 9, and `h.addr() == &h` is true (1). Printing `this` for different objects gives different addresses that change on every run.\n\n# Friend functions\nA normal member function can access private data; a non-member cannot, and making data public would break data hiding. **Friend** lets selected non-member functions (or classes) access private data.\n1. Declared inside the class with the keyword friend: `friend returntype functionname(parameters);`\n2. May be declared or defined inside the class; the keyword tells the compiler it is not a member.\n3. Called like an ordinary function (`display(ob);`, not `ob.display()`); it receives the object as an argument and accesses members as `s.x`.\n4. The declaration can be in any section; friendship is not inherited and not mutual (editor-added).\n\n# Friend classes and common friends\n- If class first declares `friend class second;`, member functions of second may access first's private data, but first cannot access second's private members. Friendship is one-way.\n- A function needing private members of two classes is declared friend in each; the second class needs a forward declaration (`class second;`) before the first.\n- Examples: `friend void display(sample)` prints `Entered number:42`; class second's `disp(first)` prints `entered number is = 77`; `friend int sum(first,second)` returns 3 + 4 = 7 (`x+y=7`).",
+   "kp": [
+    "Destructor: ~Class(), no arguments, no return type, only one per class.",
+    "Objects are destroyed in reverse order of construction.",
+    "this holds the address of the calling object; inside h.f(), this == &h.",
+    "Returning *this allows chained calls: h.add(3).add(2).",
+    "A friend is not a member: call it as f(obj), not obj.f().",
+    "Friendship is granted, one-way and not inherited.",
+    "A common friend of two classes needs a forward declaration: class second;"
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "Inheritance: concept, syntax and visibility modes",
+   "body": "# Definition\n**Inheritance** is the process of creating a new class from an existing class. The existing class is the **base** (parent) class; the new class is the **derived** (child) class. The derived class gets the base class's methods and properties plus its own. It does not change the base class; it extends it.\n\n```cpp\nclass <derived_classname> : <visibility_mode> <base_classname> {\n    // members of the derived class\n};\n```\n\n# Advantages (slides)\nCode reusability (saves time), improved program reliability (tested code is reused), code sharing, and software can be updated by extending it (software update / reuse, e.g. successive versions of Windows).\n\n# Visibility modes\nThe visibility mode is `public`, `protected` or `private` (the default for a class is private; for a struct, public). It decides the access of inherited members in the derived class and for its users.\n\nFor `class B : mode A`:\n- Base **public** member → public in B (public inheritance), protected in B (protected inheritance), private in B (private inheritance).\n- Base **protected** member → protected, protected, private.\n- Base **private** member → not accessible in any mode.\n\nPrivate base members exist in the derived object but can never be named in the derived class. Protected members are accessible in the derived class but not from outside; this is why protected exists. An inheritance mode can only narrow access, never widen it.\n\n# Access control to class members\n- Member of the same class: private Yes, protected Yes, public Yes.\n- Member of a derived class: private No, protected Yes, public Yes.\n- Friend function / friend class: Yes, Yes, Yes.\n- Other (non-member, outside): No, No, Yes.\n\n# What the compiler allows\n`class P{ int pv; protected: int pr; public: int pu; };`\n- In `class D : public P`, a D function returning `pv` is an error: `'int P::pv' is private within this context`.\n- `main` using `p.pr` is an error: `'int P::pr' is protected within this context`.\n- With `class Dpriv : private P` or `class Dprot : protected P`, main cannot use `a.pu`: `'int P::pu' is inaccessible within this context`.\n- For `class B : private A` with A having public f(), protected g(), private h(): f and g become private in B, h is not accessible.",
+   "kp": [
+    "Syntax: class D : mode B { … };",
+    "Private base members are never accessible in a derived class.",
+    "Protected members: accessible in derived classes, not from outside.",
+    "Public inheritance keeps public/protected as they are.",
+    "Private inheritance makes inherited public and protected members private.",
+    "Default inheritance mode: private for class, public for struct.",
+    "Inheritance mode can only narrow access, never widen it."
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "Types of inheritance: single, multilevel, multiple, hierarchical, hybrid",
+   "body": "# The five types\n- **Single**: a class is derived from one base class.\n- **Multilevel**: a class derived from a class that is itself derived (a chain A → B → C).\n- **Multiple**: a class derived from two or more base classes.\n- **Hierarchical**: several classes derived from one base class.\n- **Hybrid**: a combination of the above (e.g. multilevel and multiple).\n\n# Single inheritance\n`class super_{ int sup_a; public: sup_input(x); sup_show(); };` and `class sub_ : public super_{ int sub_b; public: sub_input(y); sub_show(); };`\n`s.sup_input(5); s.sub_input(9);` then showing both prints `sup_a=5, sub_b=9`. The base function may set the private sup_a; a derived function may not name it.\n\n# Multilevel inheritance\npublication (title, price) → book (adds pages) → ebook (adds mb), with protected members. `ebook::pute()` calls putdata (publication) and putb (book) and prints its own mb: `OOP in C++ Rs.450.5, 320 pages, 12 MB`.\n\n# Multiple inheritance and ambiguity\n`class C : public A, public B { … };`\n\nIf `base1` and `base2` both have `int i` and `void disp()`, and `class deri : public base1, public base2 {};`, then `d.i = 10; d.disp();` gives `request for member 'i' is ambiguous`. Fix by qualifying with the scope resolution operator:\n\n`d.base1::i = 10; d.base2::i = 20; d.base1::disp(); d.base2::disp();`\n\nwhich prints `base1 value 10` and `base2 value 20`. In general, call each version as `obj.A::show(); obj.B::show();`.\n\nTwo base classes: `M3 : public M1, public M2` with protected m1 = 3 and m2 = 4; `total()` returns 7.\n\n# Hierarchical inheritance\nSeveral classes derive from one base, and they may in turn become bases for others. Base Shape holds w and h; Tri and Rect derive from it. For w = 10, h = 20: triangle area w × h / 2 = 100; rectangle area w × h = 200.\n\n# Hybrid inheritance\nThe combination of multilevel and multiple inheritance. The slide's diagram (Lecturer, Marks, Department, Student) shows a multilevel chain joined with multiple inheritance. When two paths lead to the same base, the diamond problem appears.",
+   "kp": [
+    "Single: one base. Multilevel: chain A → B → C. Multiple: two or more bases.",
+    "Hierarchical: many classes from one base. Hybrid: a combination.",
+    "Multiple syntax: class C : public A, public B { … };",
+    "Same member name in two bases → \"request for member is ambiguous\".",
+    "Resolve ambiguity with ::, e.g. d.base1::i or obj.A::show().",
+    "Hybrid = multilevel + multiple, and can lead to the diamond problem."
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "Multipath inheritance and the virtual base class",
+   "body": "# The diamond problem\n**Multipath inheritance**: class A is inherited by B and C, and both are inherited by D. The members of A are inherited **twice** into D (once through B, once through C), so an access such as `obj.display()` is ambiguous.\n\n# Virtual base class\nDeclaring A as a **virtual base class** makes D hold one shared copy of A.\n\n```cpp\nclass A { public: void display() { cout << \"Class A\"; } };\nclass B : virtual public A { };\nclass C : virtual public A { };\nclass D : public B, public C { };   // one shared A inside D\n```\n\n# Worked example\nA has an `int v` and `display()`.\n- Without virtual (`class B : public A`, `class C : public A`, `class D : public B, public C`): D has two A subobjects, `obj.display()` is ambiguous, and `sizeof(D)` = 2 × 4 = 8 bytes.\n- With `virtual public A` in B and C: one copy, no ambiguity, `obj.display()` prints `Class A`.\n- Because of the extra virtual-base bookkeeping (a hidden pointer in each of B and C) the virtual version is larger (24 bytes on 64-bit GCC) but contains only one A.\n\n# Real-world use (editor-added)\nVirtual inheritance is used when the common base should exist only once, as with `ios` in the C++ stream classes: `istream` and `ostream` both derive virtually from `ios`, and `iostream` derives from both.\n\n# Do not confuse\nThe keyword `virtual` has two uses: a **virtual base** class (one shared subobject in inheritance) and a **virtual function** (late binding, Chapter 7).",
+   "kp": [
+    "Multipath (diamond): A → B and C → D gives D two copies of A.",
+    "Without virtual, obj.display() in D is ambiguous.",
+    "Fix: class B : virtual public A and class C : virtual public A.",
+    "A virtual base means one shared subobject in the most derived class.",
+    "Two-copy diamond with an int in A: sizeof(D) = 8.",
+    "istream and ostream derive virtually from ios."
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "Constructors and destructors in inheritance",
+   "body": "# Rules (slides)\n1. When constructors exist in both classes, the **base** class constructor is called first, then the derived class constructor.\n2. If no explicit call is made, the base class default constructor is called automatically.\n3. If the base class has only parameterised constructors, the derived constructor must call one explicitly through the initializer list: `Derived(int a,int b) : Base(a) {…}`.\n4. Destructors run in **reverse** order: derived first, then base.\n5. Constructors of the bases of a multiple-inheritance class run in the order in which the bases are inherited (the order in the class header), not the order in the initializer list.\n\nA constructor's job is to initialise the object; memory is already allocated when it runs (the slide's claim that it allocates memory is a slip).\n\n# Worked example (slide program)\nBase has `Base()` and `Base(int a)`; `Derived : public Base` has `Derived()` and `Derived(int a,int b) : Base(a)`. Create `Derived o1;` then `Derived o2(10,20);` in a block:\n- Base Default Constructor Called, Derived Default Constructor Called\n- Base Parameterized Constructor Called: x = 10, Derived Parameterized Constructor Called: y = 20\n- then Derived Destructor Called, Base Destructor Called twice (o2 first, then o1).\n\n# Virtual base order\nVirtual base classes are constructed first, then the other bases in declaration order, then the derived class. With `class S : public A1, virtual A2` and `S() : A1(), A2()` where A1 prints the sum of 20 and 35, A2 the difference of 50 and 42 and S the product of 40 and 8, the output is `Difference is:8`, `Sum is:55`, `Product is:320`.\n\nFor `class XY : public X2, public X1` with `XY() : X1(), X2()`, the constructors still run X2 then X1 and the compiler warns \"will be initialized after\" (-Wreorder); the output is X2 X1 XY.\n\nFor `class C : public A, public B` with each constructor printing its letter: construction prints A B C; destruction ~C ~B ~A.\n\n# Inheriting constructors with using\n- Constructors are not inherited, but a derived class can call a base constructor through its initializer list.\n- Since C++11, `using` inherits the base constructors: `class UD : public UB { public: using UB::UB; };` makes `UD u(5);` call `UB(int)` (prints UB(5)).\n- If the base has no default constructor, the derived class must call a matching base constructor.\n- Constructors cannot be overridden; they can be delegated (C++11) with the initializer list.",
+   "kp": [
+    "Base constructor runs first; derived destructor runs first.",
+    "A parameterised-only base needs an explicit call: D(int a,int b) : B(a) {…}",
+    "Order: virtual bases → ordinary bases in declaration order → derived.",
+    "Initializer-list order is ignored; the class header order rules.",
+    "Destruction is the exact reverse of construction.",
+    "Constructors are not inherited, except through using Base::Base; (C++11)."
+   ]
+  },
+  {
+   "ch": 7,
+   "title": "Compile-time vs run-time polymorphism and function overloading",
+   "body": "# Polymorphism\n**Polymorphism** is the ability to take more than one form.\n- **Compile-time polymorphism**: overloaded functions and operators are selected by matching the type and number of arguments; known at compile time (static binding / early binding).\n- **Run-time polymorphism**: the function is selected at run time according to the type of the object, by overriding and virtual functions (dynamic binding / late binding).\n\n# Comparison\n- Achieved by: compile-time — function overloading, operator overloading; run-time — function overriding with virtual functions.\n- Binding: static / early vs dynamic / late.\n- Decided: by the compiler from the argument types vs at run time from the object's actual class.\n- Needs inheritance? Compile-time no; run-time yes (base pointer or reference).\n\n# Function overloading\nCreating several functions with the same name that perform different tasks. They must differ in the number or the types of arguments.\n- The compiler first looks for an **exact match**; if there is none it uses **integral promotion** or **conversion**.\n- The return type does not take part in choosing the function.\n\n# Worked example\n`void show(int); void show(float); void show(int,int);`\n- `show(x1)` with int 10 → `show(int) 10`\n- `show(y)` with float 23.45 → `show(float) 23.45`\n- `show(x1,x2)` → `show(int,int) 10 20`\n- `show('A')` has no char overload, so char is promoted to int → `show(int) 65`\n- `show(3.5f)` → `show(float) 3.5`\n\n(The overloaded add and volume examples are in Chapter 4.)\n\n# Overloading vs overriding\n- Overloading: same name, different parameters, same scope, compile time.\n- Overriding: same name and parameters in base and derived classes, run time with virtual.",
+   "kp": [
+    "Compile-time: overloading, static/early binding, decided from argument types.",
+    "Run-time: overriding + virtual functions, dynamic/late binding, needs a base pointer or reference.",
+    "Overloads differ in number or types of arguments.",
+    "Matching order: exact match → promotion → conversion.",
+    "show('A') with no char overload calls show(int) with 65.",
+    "Return type alone cannot overload a function."
+   ]
+  },
+  {
+   "ch": 7,
+   "title": "Operator overloading: syntax, unary and binary operators",
+   "body": "# Definition\n**Operator overloading** gives the standard operators (+ - * / > < <= >= …) an additional meaning for user-defined types, so objects can be used like built-in types: `c3 = c1 + c2;`.\n\n```cpp\n<return_type> operator <operator_symbol> ( <arguments> ) { ... }\n```\n\nSteps: (1) create the class that defines the data type; (2) declare the operator function as a member or a friend; (3) define it inside or outside the class; (4) use the operator in main().\n\n# Unary operator ++\n- As a member, a unary operator needs no argument (the object itself is the operand).\n- Pre-increment is `operator++()` (++t); post-increment has a dummy int: `operator++(int)` (t++).\n- As a friend, the object is passed by reference: `friend void operator++(Time &t);`.\n- Clock example with `minutes++; if (minutes>=60){hours++; minutes-=60;}`: member version 6:30 → 6:31 → 6:32; friend version from 6:59 → 7:0 → 7:1.\n\n# Binary operators\n- A **member** binary operator takes one argument (the right operand; the left operand is `*this`).\n- A **friend** binary operator takes two arguments.\n- Complex example: c1 = 3 + 4i, c2 = 1 + 2i. Member `+` and `-` return a new object; friend `*`. Results: 4 + 6i, 2 + 2i, -5+10i.\n\n# Slide-style operators\n- `void operator+(demo x){ num = num + x.num; }` and `void operator+(int x)`: d1=5, d2=7 → `d1+d2` gives `the num is 12`, then `d1+10` gives `the num is 22`. `d1+d2` calls `d1.operator+(d2)`. Because it returns nothing, `d3 = d1 + d2;` would not compile.\n- `void operator>(emp t)` for salaries 12545 and 13458 prints `Second employee's salary is higher`.\n- `void operator=(A t)`: obj1(10), obj2(20), `obj1 = obj2;` gives `X = 20`.\n\n# Conventional forms (editor-added)\n- `Complex operator+(const Complex &c) const` returns a new object, so `c3 = c1 + c2` works and neither operand changes.\n- `bool operator>(const emp &e) const` returns a bool.\n- `A& operator=(const A &o)` returns `*this` so `a = b = c` works.\n- Output uses a friend: `friend ostream& operator<<(ostream &o, const Complex &c);` (cout << p printed -5+10i).\n\n# Subscript, comparison, compound assignment\n- Slide `int operator[](int i){ return i; }` just returns the index (1 2 3 4 5).\n- Conventional `int& operator[](int i){ return d[i]; }` returns a reference, so `v[1]=42` assigns into the array (v prints 0 42 0).\n- With Cmp a(3), b(5): `a<b` is 1, `b<a` is 0, and `a+=b` gives 8.",
+   "kp": [
+    "Form: ret operator@(args) { … }",
+    "Member unary operator: no argument; friend unary: object by reference.",
+    "Pre ++ is operator++(); post ++ is operator++(int) with a dummy int.",
+    "Member binary: one argument (left operand is *this); friend binary: two.",
+    "d1 + d2 calls d1.operator+(d2).",
+    "Return a new object from + so that c3 = c1 + c2 works.",
+    "Return T& from [] so that v[1] = 42 assigns."
+   ]
+  },
+  {
+   "ch": 7,
+   "title": "Operator overloading rules, operator lists, new and delete",
+   "body": "# Rules (slides)\n- Only built-in operators can be overloaded; new operators cannot be created.\n- The arity (number of operands), precedence and associativity cannot be changed.\n- A unary operator function takes one operand, a binary one two, a ternary one three.\n- Overloaded operators cannot have default arguments, except the function-call operator `()`.\n- At least one operand must be a user-defined type (you cannot redefine int + int).\n- `=`, `[]`, `()` and `->` must be member functions (no friend).\n- All other operators may be members or non-members (friends); operator functions should be public.\n- `=`, `&` (address-of) and `,` are already overloaded by default.\n\nWhen the left operand is a stream (`cout << obj`), the function cannot be a member of your class, so `<<` and `>>` are written as friends or free functions.\n\n# Can be overloaded\nArithmetic `+ - * / %`; unary `++ -- !`; relational `== != >= <=`; logical `&& ||`; assignment `= += *= /= -= %=`; subscript `[]`; bitwise `& | << >> ^ ~`.\n\n# Cannot be overloaded\nConditional `?:`, `sizeof`, scope resolution `::`, member selector `.`, pointer-to-member `.*`, `typeid`.\n\n# new and delete\n- `new` requests memory from the free store (heap), initialises it if asked, and returns its address: `int *p = new int; int *p = new int(25); float *q = new float(75.25); int *a = new int[10];`\n- `delete` releases it: `delete p;` and, for an array, `delete[] a;`.\n- malloc/free are the C functions; `new` also calls the constructor and `delete` calls the destructor.\n- They can be overloaded for a class as `void* operator new(size_t s)` and `void operator delete(void* p)`; the slide's versions simply call malloc and free.\n\n**Worked example**: a class with `int x;` (sizeof 4) overloading new and delete with messages. `NA *na = new NA; delete na;` prints `custom new(4)` then `custom delete`. `new NA` calls `NA::operator new(sizeof(NA))`, then the constructor.",
+   "kp": [
+    "New operators cannot be created; arity, precedence and associativity never change.",
+    "At least one operand must be a user-defined type.",
+    "=, [], () and -> must be member functions.",
+    "Cannot overload: ?: sizeof :: . .* typeid.",
+    "=, & and , are overloaded by default.",
+    "new calls the constructor; delete calls the destructor.",
+    "Release arrays with delete[]."
+   ]
+  },
+  {
+   "ch": 7,
+   "title": "Function overriding and virtual functions",
+   "body": "# Function overriding\n**Function overriding** occurs when a derived class defines a function with the same name, parameters and return type as a function of its base class. A call through a derived object runs the derived version; the base version is hidden.\n\nWays to reach the base version:\n- qualify: `derived2.Base::print();`\n- call `Base::print();` inside the derived function\n- use a base pointer (with virtual, see below).\n\n**Worked example**: Base::print() prints \"Base Function\"; Derived::print() prints \"Derived Function\".\n- `derived1.print();` → Derived Function\n- `derived2.Base::print();` → Base Function\n- a Derived print whose body is `cout<<\"Derived Function\"; Base::print();` → Derived Function then Base Function.\n\n**Base pointer without virtual**: `Base *bp = &derived1; bp->print();` prints Base Function, because the call is bound at compile time to the type of the pointer.\n\n# Virtual functions\nA **virtual function** is a member function declared with the keyword `virtual` in the base class and redefined in derived classes. When it is called through a base class pointer (or reference), the function executed is the one belonging to the actual object, chosen at run time (**dynamic or late binding**). Each object of such a class carries a hidden pointer (vptr) to its class's table of virtual functions (vtable); this hidden pointer makes the object larger (8 bytes on 64-bit).\n\n**Worked example**: `class shape{ double base,height; virtual void area(){ cout<<\"base class area\"; } }` with triangle(10,20) and rectangle(10,20). A pointer `shape *s` set first to the triangle, then to the rectangle, with `s->area()` each time prints `area of triangle 100` and `area of rectangle 200`.\n\nAnother check: `class B{public: void f(){cout<<\"B\";}}; class D:public B{public: void f(){cout<<\"D\";}}; B *p = new D; p->f();` prints B. Adding `virtual` before `void f()` in B makes it print D.\n\n# Good practice (editor-added)\n- Write `override` (C++11) in the derived class (`void area() override`) so the compiler reports a mismatch.\n- Make the base destructor virtual if objects are deleted through a base pointer. With `Base *h = new Derived; delete h;` and a virtual base destructor the output is ~Derived then ~Base; without virtual the derived destructor is skipped (undefined behaviour).\n- Virtual dispatch needs a base pointer or reference, not an object copy.",
+   "kp": [
+    "Overriding: same name, parameters and return type in base and derived.",
+    "obj.Base::f() calls the hidden base version.",
+    "Without virtual, a base pointer calls the base version (bound by pointer type).",
+    "With virtual, the actual object's version runs (late binding).",
+    "Virtual dispatch uses a hidden vptr to a vtable.",
+    "Use override to let the compiler check; make the base destructor virtual."
+   ]
+  },
+  {
+   "ch": 7,
+   "title": "Pure virtual functions and abstract classes",
+   "body": "# Definitions\n- A **pure virtual function** has no body in the base class and ends with `= 0`: `virtual void area() = 0;` (the `= 0` is just the syntax; it does not assign 0).\n- A class that contains at least one pure virtual function is an **abstract class**.\n- No objects of an abstract class can be created, but pointers to it can, and classes can be derived from it.\n- A derived class must define the pure virtual function, otherwise it is abstract too.\n- An abstract class may still have constructors and data; they run when a derived object is built.\n\nReasons to use them (slides): extendability, reusable base classes, a blueprint for derived classes.\n\n# Worked example: abstract ashape\n`ashape` has `get(a,b)` and `virtual void area()=0;`; `atri` and `arect` define area. Using a base pointer:\n- `get(10,15)` on a triangle then `area()` → area of triangle 75 (10 × 15 / 2).\n- `get(10,10)` on a rectangle then `area()` → area of rectangle 100.\n- `ashape s;` is an error: `cannot declare variable 's' to be of abstract type 'ashape'`.\n\n# \"Try Yourself\" tasks (editor-written solutions)\n- Abstract `MathSymbol` with pure virtual `doOperation(a,b)`: `Plus` returns a + b and `Minus` returns a − b. For a = 9, b = 4 through base pointers: 13 and 5.\n- Abstract `Employee` with pure virtual `salary()`: `Fixed(25000)` returns 25000; `Hourly(150,40)` returns rate × hours = 6000. The derived classes must implement salary(), which is exactly the point of the pure virtual function.",
+   "kp": [
+    "Pure virtual: virtual ret f(args) = 0; with no body.",
+    "A class with at least one pure virtual function is abstract.",
+    "You cannot create an object of an abstract class, but you can have pointers to it.",
+    "A derived class that does not define the pure virtual function is also abstract.",
+    "Abstract classes can have constructors and data members.",
+    "ashape s; → cannot declare variable 's' to be of abstract type."
+   ]
+  },
+  {
+   "ch": 8,
+   "title": "Exception handling: try, throw and catch",
+   "body": "# Definitions\nAn **exception** is a run-time error (such as division by zero or an out-of-range index) that the program can detect and handle.\n- Errors are logic errors, syntactic errors and run-time errors.\n- Exceptions are **synchronous** (e.g. \"out-of-range index\", \"overflow\") or **asynchronous** (e.g. a keyboard interrupt). C++ exception handling is designed for synchronous exceptions only.\n\nSteps: (1) find the problem (hit the exception); (2) inform that an error has occurred (throw); (3) receive the error information (catch); (4) take corrective action (handle).\n\n```cpp\ntry {                        // block that may detect and throw an exception\n    ...\n    throw exception;         // throw(exception);  or  throw;  (rethrow)\n}\ncatch (type1 arg) { ... }    // block that catches and handles it\ncatch (type2 arg) { ... }\ncatch (...)       { ... }    // catch-all\n```\n\nA throw inside the try block jumps to the matching catch, and the rest of the try block is skipped; if nothing is thrown the catch blocks are skipped.\n\n# Worked example: division\nRead a and b, set x = a − b. If x ≠ 0 print a/x, otherwise `throw(x)`; `catch(int i)` prints the exception.\n- a = 10, b = 5: x = 5, prints `Result(a/x)=2`, then `End`.\n- a = 10, b = 10: x = 0 → throw(0) → `Exception caught: x=0`, then `End`.\n\n# Multiple catch blocks and catch-all\n- A try block can be followed by several catch blocks; the one whose parameter type matches the thrown value's type runs (no implicit conversion is applied to the thrown type).\n- `catch(...)` handles any exception and should be placed **last**; otherwise later handlers would never run.\n\n`test(x)` throws an int if x = 1, a char 'x' if x = 0, a double 1.0 if x = −1, nothing otherwise, with handlers catch(char), catch(int), catch(double):\n- test(1) → catch an integer; test(0) → Catch a character; test(-1) → catch a double; test(2) → End of try block. Each is followed by End of try-catch system.\n\n# Editor-added points\n- `throw;` with no operand re-throws the current exception to the outer handler.\n- If no handler matches, `std::terminate` ends the program.\n- Standard exceptions (`<exception>`, `<stdexcept>`): `std::exception` (with `what()`), `out_of_range`, `runtime_error`, `bad_alloc`. Catch them by reference: `catch(const exception &e)`. `vector<int> v(3); v.at(5);` throws out_of_range; `runtime_error(\"boom\")` gives `e.what()` = boom.",
+   "kp": [
+    "An exception is a run-time error the program can detect and handle.",
+    "C++ handles only synchronous exceptions.",
+    "try detects and throws; catch receives and handles.",
+    "The handler whose parameter type matches the thrown type runs; no conversion.",
+    "catch(...) catches everything and goes last.",
+    "throw; rethrows the current exception.",
+    "Catch standard exceptions by const reference and use what()."
+   ]
+  },
+  {
+   "ch": 8,
+   "title": "Templates: function templates and class templates",
+   "body": "# Definition\nA **template** is a method for writing a single function or class for a family of similar functions or classes in a generic manner. Two types: **function templates** and **class templates**. At least one formal argument of a function template is of a generic type T; the compiler creates a version for each type that is used.\n\n```cpp\ntemplate <class T>              // (or: template <typename T>)\nT functionname(T formal_arguments) {\n    ...\n    return value_of_type_T;\n}\n```\n\n# Worked example: function templates\n- `template<class T> T maxi(T x,T y){ return (x>y)?x:y; }` gives 19 for (17,19), 6.7 for (1.5,6.7) and B for ('A','B').\n- `template<class T1,class T2> void good(T1 x,T2 y)` with (456,\"hello\") prints `456 hello` (T1 = int, T2 = const char*).\n- A swap template exchanges two ints (1, 2 → 2, 1) and two floats (1.5, 2.5 → 2.5, 1.5).\n- The compiler deduces T from the arguments; type deduction needs consistent argument types (`maxi(1, 2.5)` fails to deduce).\n\n**Name clash**: the slide names the templates `max` and `swap` with `using namespace std;`. With GCC 13 the calls are ambiguous with `std::max` and `std::swap` (\"call of overloaded 'max(int, int)' is ambiguous\"). Use other names (maxi, swp) or drop `using namespace std;`. The slide's swap also returns T and ends with `return(0);`; declare it void.\n\n# Overloaded function templates\nTemplates can be overloaded: `display(T a)` and `display(T a,int x)` (print a x times). `display(1); display(1.5); display(120,2); display(\"hello\",3);` prints 1, 1.5, 120, 120, hello, hello, hello. (The slide's listed output misses the first 1 and capitalises Hello.)\n\n# Class templates\n```cpp\ntemplate <class T>\nclass userdefinedname {\n    T a, b;                       // members of generic type\n    public:\n      ...\n};\nuserdefinedname<int>   ob1;       // instantiate for int\nuserdefinedname<float> ob2;       // instantiate for float\n```\n\nMember functions defined outside need the prefix `template<class T> ret classname<T>::function(…) {…}`.\n\n**Example**: `template<class T> class samp{ T b,c; public: samp(T x,T y); void sum(); };` — `samp<int>(3,4)` prints Sum=7 and `samp<float>(1.5,2.25)` prints Sum=3.75. (The slide's name `sample` clashes with `std::sample` in C++17.)",
+   "kp": [
+    "A template writes one function or class for a family of types.",
+    "Syntax: template<class T> (or template<typename T>).",
+    "The compiler instantiates a version for each type used.",
+    "Deduction needs consistent types: maxi(1, 2.5) fails.",
+    "Don't name templates max, swap or sample with using namespace std.",
+    "Class template use: C<int> o;",
+    "Outside definition: template<class T> ret C<T>::f(…){…}"
+   ]
+  },
+  {
+   "ch": 8,
+   "title": "Standard Template Library (STL)",
+   "body": "# Definition\nThe **STL** provides programming tools to implement algorithms and data structures (vectors, lists, queues, …) using general-purpose classes and functions. Its three components:\n- **Containers**: store data in a specific way (e.g. vectors in sequence, maps as key–value pairs).\n- **Iterators**: objects that point to elements and move through a container (generalised pointers). `.begin()` is the first element and `.end()` one past the last.\n- **Algorithms**: general functions (sort, count, max_element, …) that work on a range of iterators.\n\n# Container classification (slides)\n- **Sequence containers**: array, vector, queue, deque, forward_list, list (strictly, queue is a container adaptor).\n- **Associative containers**: set, multiset, map, multimap.\n- **Unordered associative containers**: unordered_set, unordered_multiset, unordered_map, unordered_multimap.\n\n# Vector\nA **vector** is a resizable array: it stores data of the same type in sequence and can change size at run time. Header `<vector>`. An array has a fixed size; a vector can grow and shrink at run time.\n\n# Worked example\n`vector<int> numbers{1,2,3,4,5};` then `push_back(6)`:\n- size = 6; first element 1; last element (`back()`) 6.\n- Traversing with an iterator: 1 2 3 4 5 6.\n- `sort(begin, end, greater<int>())` gives 6 5 4 3 2 1.\n- `count` of 3 is 1; `max_element` gives 6.\n- A `map<string,int>` with one=1, two=2, three=3 keeps keys sorted: one=1 three=3 two=2.\n- A `set<int>{5,1,5,3,1}` keeps unique sorted values: 1 3 5, size 3.\n\nCommon headers: `<vector>`, `<string>`, `<algorithm>`. Example algorithms: sort, count, max_element, reverse, find.",
+   "kp": [
+    "STL = containers + iterators + algorithms.",
+    "Iterators are generalised pointers; begin() is the first, end() one past the last.",
+    "Sequence: array, vector, deque, list, forward_list (queue).",
+    "Associative: set, multiset, map, multimap; plus unordered versions.",
+    "A vector is a resizable array; an array has fixed size.",
+    "map keeps keys sorted; set keeps unique sorted values.",
+    "sort(v.begin(), v.end(), greater<int>()) sorts in descending order."
+   ]
+  },
+  {
+   "ch": 8,
+   "title": "The string class",
+   "body": "# Definition\nThe standard **string** class (header `<string>`) represents a sequence of characters as an object. It replaces char arrays: it grows automatically and supports `=`, `+`, comparison and many member functions.\n\n# Operations\n- Create: `string s1; string s2(\"welcome\");`\n- Assign / copy: `s1 = s2;`\n- Concatenate: `s3 = s2 + \" to VIT\";`\n- Read: `cin >> s1;` (one word); `getline(cin, s1);` (whole line)\n- Size: `s.size()`, `s.length()`, `s.capacity()`, `s.max_size()`\n- Character: `s.at(i)`\n- Copy to a char array: `s.copy(ch, n, pos)` (does not add `'\\0'`)\n- Swap: `s1.swap(s2)`\n- Insert / erase / replace: `s.insert(pos, str)`, `s.erase(pos, len)`, `s.replace(pos, len, str)`\n- Search: `s.find(\"TWO\")`, `s.find_first_of('T')`, `s.find_last_of('R')`\n- Substring: `s.substr(pos, len)`\n- Compare: `s1.compare(s2)` (0 when equal), `<`, `==`\n\nPositions count from 0. `replace(pos,len,str)` removes len characters at pos and inserts str.\n\n# Worked example\n- \"Hello\" + \"World\" = HelloWorld, size 10.\n- Copying \"New\" to a char array gives New; after swapping \"New\" and \"Delhi\": Delhi New.\n- s1 = \"12345\", s2 = \"abcde\": `s1.insert(4,s2)` → 1234abcde5; `s1.erase(4,5)` → 12345; `s2.replace(1,3,s1)` → a12345e.\n- s = \"ONE TWO THREE FOUR\": `find(\"TWO\")` = 4; `find_first_of('T')` = 4; `find_last_of('R')` = 17; `substr(4,3)` = TWO.\n- For s = \"ONE TWO THREE\": find(\"TWO\") = 4, substr(4,3) = TWO, size() = 13.\n\n# Notes\n- For an empty string GCC reports size 0, length 0, capacity 15; capacity and max_size() are implementation dependent.\n- With input good / work, `cin >> str1` then `cin.get(str,100,'\\n')` prints \"Entered string is: good\" and \"Entered char array is: work\".\n- `str1.copy(ch,13,0)` does not append '\\0'; add `ch[k]='\\0'` yourself before printing.",
+   "kp": [
+    "string lives in <string> and grows automatically.",
+    "cin >> s reads one word; getline(cin, s) reads a whole line.",
+    "Positions are 0-based; find returns the position.",
+    "insert(pos,str), erase(pos,len), replace(pos,len,str), substr(pos,len).",
+    "s1.compare(s2) returns 0 when equal.",
+    "copy does not add '\\0'.",
+    "Empty string: size 0; capacity is implementation dependent (15 on GCC)."
+   ]
+  },
+  {
+   "ch": 8,
+   "title": "Type conversion for classes and enumerated types",
+   "body": "# Type conversion\nThe compiler does not convert user-defined types automatically; the programmer writes the conversion. Three situations:\n- **Basic → class**: a constructor with one argument of the basic type, defined in the class.\n- **Class → basic**: an overloaded casting operator `operator typename()` (no return type, no argument), defined in the class.\n- **Class → class**: a conversion operator in the source class, or an assignment/constructor in the destination class.\n\n# Worked example: basic to class and class to basic\n`class data{ int x; float f; data(){x=0;f=0;} data(float m){x=2;f=m;} operator int(){return x;} operator float(){return f;} };`\n- `data z; z=1; z.show();` → `z = data(1.0f)` → x= 2 f= 1. Then `z=2.5; z.show();` → x= 2 f= 2.5.\n- `data a; a=5.5; int j=a; float f=a;` → `int j=a;` calls `operator int()` and `float f=a;` calls `operator float()`: j= 2 f= 5.5.\n\nAnother example: for `class Distance{int feet;}`, the conversion to int is `operator int(){ return feet; }`.\n\n# Worked example: class to class (minutes to hours)\n`minutes` holds m = 240 with `getmin()`; `hours` has `void operator=(minutes x){ h = x.getmin()/60; }`. After `hr = min;` the output is Minutes = 240, Hours = 4.\n\n# Enumerated types\n- An enumeration attaches names to numbers. The values count 0, 1, 2, … or can be set: `enum Gender { Male, Female };`.\n- Variables may be declared with the type definition (`enum Gender {Male,Female} g;`) or separately (`Gender gender = Male;`).\n- Slide programs: a `switch (gender)` printing \"Gender is Male\", and a loop over `enum year{Jan,…,Dec}` printing 0 1 2 3 4 5 6 7 8 9 10 11.\n- In C++ an enumerator converts implicitly to int, but an int does not convert implicitly back: `day d = 3;` is an error; use `day d = (day)3;`.\n- C++11 adds scoped enumerations: `enum class Color {Red, Green};` (editor-added).",
+   "kp": [
+    "User-defined conversions must be written by the programmer.",
+    "Basic → class: a one-argument constructor.",
+    "Class → basic: operator type() with no return type and no argument.",
+    "Class → class: conversion operator in the source or constructor/assignment in the destination.",
+    "int j = a; calls operator int().",
+    "An int does not convert implicitly to an enum: use (day)3.",
+    "Enum values start at 0 unless set."
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "ch": 1,
+   "f": "Name the four programming paradigms in order.",
+   "b": "Monolithic, procedural, structured, object oriented."
+  },
+  {
+   "ch": 1,
+   "f": "Which paradigm uses top-down design, and which bottom-up?",
+   "b": "Procedural is top-down; object oriented is bottom-up."
+  },
+  {
+   "ch": 1,
+   "f": "Who developed C, and what was it written to implement?",
+   "b": "Dennis Ritchie; it was written to implement UNIX."
+  },
+  {
+   "ch": 1,
+   "f": "What decimal value does the octal constant 045 hold?",
+   "b": "37 (4 × 8 + 5)."
+  },
+  {
+   "ch": 1,
+   "f": "Output of printf(\"%d\", 'Z'+'Y');",
+   "b": "179 (90 + 89)."
+  },
+  {
+   "ch": 1,
+   "f": "Output of printf(\"%f\", (float)9/5); and of 9/5 as an int?",
+   "b": "1.800000 and 1 (integer division)."
+  },
+  {
+   "ch": 1,
+   "f": "Output of printf(\"%.1f\", 2.54679074f) and with %f?",
+   "b": "2.5 and 2.546791."
+  },
+  {
+   "ch": 1,
+   "f": "Correct format specifier for sizeof?",
+   "b": "%zu (or %lu), because sizeof yields size_t."
+  },
+  {
+   "ch": 1,
+   "f": "while vs do … while",
+   "b": "while tests first and may run zero times; do … while tests after and runs at least once."
+  },
+  {
+   "ch": 1,
+   "f": "Default value and lifetime of a static local variable?",
+   "b": "Zero; it lives for the whole program and keeps its value between calls."
+  },
+  {
+   "ch": 1,
+   "f": "What does extern int a; do?",
+   "b": "Only declares that a is defined elsewhere; it reserves no memory."
+  },
+  {
+   "ch": 1,
+   "f": "Can you take the address of a register variable?",
+   "b": "No. register variables cannot be used with &."
+  },
+  {
+   "ch": 1,
+   "f": "How do you find the number of elements in an array?",
+   "b": "sizeof(array) / sizeof(array[0])."
+  },
+  {
+   "ch": 1,
+   "f": "What does strcmp(a, b) return?",
+   "b": "0 if equal, a negative value if a < b, a positive value if a > b."
+  },
+  {
+   "ch": 2,
+   "f": "Define a pointer.",
+   "b": "A variable whose value is the address of another variable."
+  },
+  {
+   "ch": 2,
+   "f": "What do & and * do with pointers?",
+   "b": "& gives the address of a variable; * gives the value stored at an address (and declares a pointer)."
+  },
+  {
+   "ch": 2,
+   "f": "Output: char x='c'; char *p=&x; printf(\"%d\", *p);",
+   "b": "99 (the ASCII code of 'c')."
+  },
+  {
+   "ch": 2,
+   "f": "sizeof(int*) and sizeof(char*) on a 64-bit system?",
+   "b": "Both 8 bytes."
+  },
+  {
+   "ch": 2,
+   "f": "int arr[5]={10,20,30,40,50}; int *r=arr; value of *r+1 and *(r+1)?",
+   "b": "11 and 20."
+  },
+  {
+   "ch": 2,
+   "f": "By how many bytes does p+k move for a pointer to T?",
+   "b": "k × sizeof(T) bytes (k elements)."
+  },
+  {
+   "ch": 2,
+   "f": "arr[i] is equivalent to which pointer expression?",
+   "b": "*(arr+i)."
+  },
+  {
+   "ch": 2,
+   "f": "Why can't you write arr++ for an array name?",
+   "b": "An array name is a constant pointer; only a pointer variable can be incremented."
+  },
+  {
+   "ch": 2,
+   "f": "Call by value vs call by reference",
+   "b": "By value copies values (originals unchanged); by reference passes addresses and changes originals through *."
+  },
+  {
+   "ch": 2,
+   "f": "x=100, y=200: result of a by-value swap and of a by-reference swap?",
+   "b": "By value: 100 200. By reference: 200 100."
+  },
+  {
+   "ch": 2,
+   "f": "malloc vs calloc",
+   "b": "malloc: one block, garbage contents; calloc: number blocks of size bytes, all zero."
+  },
+  {
+   "ch": 2,
+   "f": "What do malloc and calloc return when memory is not sufficient?",
+   "b": "NULL."
+  },
+  {
+   "ch": 2,
+   "f": "What is a memory leak?",
+   "b": "Allocated memory that is never freed, so it is lost until the program ends."
+  },
+  {
+   "ch": 2,
+   "f": "What is a dangling pointer?",
+   "b": "A pointer used after the block it points to has been freed."
+  },
+  {
+   "ch": 3,
+   "f": "Define a structure.",
+   "b": "A collection of variables (members), possibly of different types, under a single name."
+  },
+  {
+   "ch": 3,
+   "f": "Dot vs arrow operator",
+   "b": ". accesses a member of a structure variable; -> accesses a member through a pointer (p->m ≡ (*p).m)."
+  },
+  {
+   "ch": 3,
+   "f": "How do you reach a nested member?",
+   "b": "Chain the dot operator: outer.inner.member (e.g. s1.address.zip)."
+  },
+  {
+   "ch": 3,
+   "f": "Why can sizeof(struct) be larger than the sum of its members?",
+   "b": "The compiler inserts padding bytes for alignment."
+  },
+  {
+   "ch": 3,
+   "f": "sizeof(struct {char c; int i; double d;}) on the verification machine?",
+   "b": "16 bytes (not 13)."
+  },
+  {
+   "ch": 3,
+   "f": "Define a union.",
+   "b": "Like a structure, but all members are stored at the same address; only one member can be used at a time."
+  },
+  {
+   "ch": 3,
+   "f": "Size of a union?",
+   "b": "The size of its largest member (plus any alignment padding)."
+  },
+  {
+   "ch": 3,
+   "f": "Size of union u { int i; char c; double d; } with 8-byte double?",
+   "b": "8 bytes."
+  },
+  {
+   "ch": 3,
+   "f": "union Test {int a; float b;} t; t.a=10; t.b=20; printf(\"%d\", t.a); prints?",
+   "b": "Neither 10 nor 20: the bit pattern of 20.0f read as an int (1101004800 here)."
+  },
+  {
+   "ch": 3,
+   "f": "Structure vs union: memory and addresses",
+   "b": "Structure: memory for all members, each its own address. Union: memory of the largest member, all share one address."
+  },
+  {
+   "ch": 3,
+   "f": "What does fopen return if it fails?",
+   "b": "NULL."
+  },
+  {
+   "ch": 3,
+   "f": "File mode w vs a",
+   "b": "w creates the file or erases it; a appends at the end."
+  },
+  {
+   "ch": 3,
+   "f": "Which functions read and write lines in a file?",
+   "b": "fgets reads a line; fputs writes a string."
+  },
+  {
+   "ch": 3,
+   "f": "Why must a file be closed with fclose?",
+   "b": "Otherwise buffered data may not reach the disk; fclose releases resources."
+  },
+  {
+   "ch": 4,
+   "f": "POP vs OOP: design direction",
+   "b": "POP is top-down; OOP is bottom-up."
+  },
+  {
+   "ch": 4,
+   "f": "Object-based vs object-oriented language",
+   "b": "Object-based = encapsulation + object identity (Ada). Object-oriented = object-based + inheritance + polymorphism (C++)."
+  },
+  {
+   "ch": 4,
+   "f": "Define encapsulation.",
+   "b": "Wrapping data and the functions that operate on it into a single unit (a class), with the data hidden from outside access."
+  },
+  {
+   "ch": 4,
+   "f": "Define data abstraction.",
+   "b": "Representing essential features without the background details."
+  },
+  {
+   "ch": 4,
+   "f": "Define polymorphism.",
+   "b": "The ability of one name (function or operator) to behave differently depending on its arguments or on the object: one name, many forms."
+  },
+  {
+   "ch": 4,
+   "f": "Who invented C++, when and where?",
+   "b": "Bjarne Stroustrup, 1980, AT&T Bell Laboratories; the name C++ was coined in 1983."
+  },
+  {
+   "ch": 4,
+   "f": "Four parts of a C++ program",
+   "b": "Include files, class declaration, member function definitions, main function."
+  },
+  {
+   "ch": 4,
+   "f": "Names of << and >> with cout and cin",
+   "b": "<< is the insertion operator; >> is the extraction operator."
+  },
+  {
+   "ch": 4,
+   "f": "Output of enum e{a,b=5,c}; cout<<c;",
+   "b": "6 (enumerators continue from the last value)."
+  },
+  {
+   "ch": 4,
+   "f": "void sum(int a1,int a2,int a3=6,int a4=10): what does sum(1,2) print?",
+   "b": "sum=19."
+  },
+  {
+   "ch": 4,
+   "f": "Where must default arguments be placed?",
+   "b": "They must be the rightmost parameters."
+  },
+  {
+   "ch": 4,
+   "f": "Can two functions be overloaded by return type alone?",
+   "b": "No; they must differ in the number, types or order of parameters."
+  },
+  {
+   "ch": 4,
+   "f": "Lambda capture [=] vs [&]",
+   "b": "[=] captures all outside variables by value; [&] captures all by reference."
+  },
+  {
+   "ch": 4,
+   "f": "What does mutable do in a lambda?",
+   "b": "Lets a by-value capture be modified inside the lambda; the original stays unchanged."
+  },
+  {
+   "ch": 5,
+   "f": "Define a class.",
+   "b": "A user-defined data type that binds data members and member functions together; an object is an instance of it."
+  },
+  {
+   "ch": 5,
+   "f": "Default access in a class vs a struct",
+   "b": "class: private; struct: public."
+  },
+  {
+   "ch": 5,
+   "f": "Syntax to define a member function outside the class",
+   "b": "returntype classname::function(arguments) { body }"
+  },
+  {
+   "ch": 5,
+   "f": "Where must a static data member be defined?",
+   "b": "Outside the class, e.g. int sample::a = 5;"
+  },
+  {
+   "ch": 5,
+   "f": "static int a = 5; constructor does ++a; three objects created. Value of a?",
+   "b": "8."
+  },
+  {
+   "ch": 5,
+   "f": "What can a static member function access?",
+   "b": "Only other static members; it has no this pointer. Call it as Class::f();"
+  },
+  {
+   "ch": 5,
+   "f": "sizeof an empty class, and why?",
+   "b": "1 byte, so that every object has a distinct address."
+  },
+  {
+   "ch": 5,
+   "f": "Nested class vs container class",
+   "b": "Nested: a class declared inside another class's scope. Container: a class that has an object of another class as a data member (has-a)."
+  },
+  {
+   "ch": 5,
+   "f": "Six rules for a constructor",
+   "b": "Same name as class; no return type; not const; not static; not virtual; public or protected access."
+  },
+  {
+   "ch": 5,
+   "f": "When is the copy constructor called?",
+   "b": "When an object is initialised from another, passed by value, or returned by value."
+  },
+  {
+   "ch": 5,
+   "f": "test t2; t2 = t1; — is the copy constructor called?",
+   "b": "No. t2 is default-constructed and then assigned."
+  },
+  {
+   "ch": 5,
+   "f": "Objects A, B, C are created in that order. Order of destruction?",
+   "b": "C, B, A."
+  },
+  {
+   "ch": 5,
+   "f": "What is the this pointer?",
+   "b": "A hidden pointer in every non-static member function holding the address of the calling object."
+  },
+  {
+   "ch": 5,
+   "f": "Is friendship mutual or inherited?",
+   "b": "Neither: it is one-way and not inherited."
+  },
+  {
+   "ch": 6,
+   "f": "Define inheritance.",
+   "b": "Creating a new (derived) class from an existing (base) class; the derived class gets the base's members plus its own."
+  },
+  {
+   "ch": 6,
+   "f": "Syntax of inheritance",
+   "b": "class derived : visibility_mode base { … };"
+  },
+  {
+   "ch": 6,
+   "f": "Base public member under protected inheritance becomes…",
+   "b": "Protected in the derived class."
+  },
+  {
+   "ch": 6,
+   "f": "Are private base members accessible in a derived class?",
+   "b": "No, never, in any inheritance mode."
+  },
+  {
+   "ch": 6,
+   "f": "class B : private A; A has public f(), protected g(), private h(). Access in B?",
+   "b": "f private, g private, h not accessible."
+  },
+  {
+   "ch": 6,
+   "f": "Default inheritance mode for class and struct",
+   "b": "private for class; public for struct."
+  },
+  {
+   "ch": 6,
+   "f": "Name the five types of inheritance.",
+   "b": "Single, multilevel, multiple, hierarchical, hybrid."
+  },
+  {
+   "ch": 6,
+   "f": "Hybrid inheritance is a combination of…",
+   "b": "Multilevel and multiple inheritance."
+  },
+  {
+   "ch": 6,
+   "f": "How do you resolve ambiguity in multiple inheritance?",
+   "b": "Qualify with the scope resolution operator: obj.A::show(); obj.B::show();"
+  },
+  {
+   "ch": 6,
+   "f": "What is the diamond (multipath) problem?",
+   "b": "D inherits A twice (through B and C), so A's members are ambiguous in D."
+  },
+  {
+   "ch": 6,
+   "f": "How does a virtual base class solve the diamond problem?",
+   "b": "class B : virtual public A and class C : virtual public A give D one shared copy of A."
+  },
+  {
+   "ch": 6,
+   "f": "Order of constructors and destructors in single inheritance",
+   "b": "Base constructor, derived constructor; then derived destructor, base destructor."
+  },
+  {
+   "ch": 6,
+   "f": "class C : public A, public B — output of C obj; and its destruction?",
+   "b": "A B C; then ~C ~B ~A."
+  },
+  {
+   "ch": 6,
+   "f": "What does using UB::UB; do in a derived class?",
+   "b": "Inherits the base class constructors (C++11)."
+  },
+  {
+   "ch": 7,
+   "f": "Two kinds of polymorphism in C++",
+   "b": "Compile-time (overloading, early binding) and run-time (overriding with virtual functions, late binding)."
+  },
+  {
+   "ch": 7,
+   "f": "How does the compiler choose an overloaded function?",
+   "b": "Exact match first, then integral promotion, then conversion."
+  },
+  {
+   "ch": 7,
+   "f": "void show(int); void show(float); — which runs for show('A') and what prints?",
+   "b": "show(int), printing 65 (char promoted to int)."
+  },
+  {
+   "ch": 7,
+   "f": "How are pre- and post-increment overloads told apart?",
+   "b": "Pre: operator++(); post: operator++(int) with a dummy int."
+  },
+  {
+   "ch": 7,
+   "f": "Arguments of a binary operator as a member vs as a friend",
+   "b": "Member: one argument (left operand is *this). Friend: two arguments."
+  },
+  {
+   "ch": 7,
+   "f": "Which operators must be overloaded as member functions?",
+   "b": "=, [], () and ->."
+  },
+  {
+   "ch": 7,
+   "f": "Name the operators that cannot be overloaded.",
+   "b": "?:, sizeof, ::, ., .*, typeid."
+  },
+  {
+   "ch": 7,
+   "f": "Which operators are overloaded by default?",
+   "b": "=, & (address-of) and , (comma)."
+  },
+  {
+   "ch": 7,
+   "f": "new/delete vs malloc/free",
+   "b": "new also calls the constructor and delete calls the destructor; malloc/free do not."
+  },
+  {
+   "ch": 7,
+   "f": "Define function overriding.",
+   "b": "A derived class defines a function with the same name, parameters and return type as a base class function."
+  },
+  {
+   "ch": 7,
+   "f": "B *p = new D; p->f(); with non-virtual f in B and D. Output?",
+   "b": "B. Adding virtual to B::f makes it print D."
+  },
+  {
+   "ch": 7,
+   "f": "Define a virtual function.",
+   "b": "A base class member declared virtual and redefined in derived classes; a call through a base pointer runs the actual object's version at run time."
+  },
+  {
+   "ch": 7,
+   "f": "What is an abstract class?",
+   "b": "A class with at least one pure virtual function (virtual void f() = 0;); it cannot be instantiated."
+  },
+  {
+   "ch": 7,
+   "f": "Overloading vs overriding",
+   "b": "Overloading: same name, different parameters, same scope, compile time. Overriding: same signature in base and derived, run time with virtual."
+  },
+  {
+   "ch": 8,
+   "f": "Define an exception.",
+   "b": "A run-time error (e.g. division by zero, out-of-range index) that the program can detect and handle."
+  },
+  {
+   "ch": 8,
+   "f": "Synchronous vs asynchronous exceptions",
+   "b": "Synchronous: out-of-range index, overflow. Asynchronous: keyboard interrupt. C++ handles only synchronous ones."
+  },
+  {
+   "ch": 8,
+   "f": "Four steps of exception handling",
+   "b": "Hit the exception, throw it, catch it, handle it."
+  },
+  {
+   "ch": 8,
+   "f": "Where should catch(...) be placed and why?",
+   "b": "Last, because it matches everything; handlers after it would never run."
+  },
+  {
+   "ch": 8,
+   "f": "What does throw; with no operand do?",
+   "b": "Re-throws the current exception to the outer handler."
+  },
+  {
+   "ch": 8,
+   "f": "Define a template.",
+   "b": "A method for writing a single function or class for a family of similar functions or classes in a generic manner."
+  },
+  {
+   "ch": 8,
+   "f": "Output of maxi(17,19), maxi(1.5,6.7), maxi('A','B') with return (x>y)?x:y",
+   "b": "19, 6.7, B."
+  },
+  {
+   "ch": 8,
+   "f": "Why does a template named max fail with using namespace std;?",
+   "b": "The call is ambiguous with std::max (same for swap and std::swap)."
+  },
+  {
+   "ch": 8,
+   "f": "Three components of the STL",
+   "b": "Containers, iterators, algorithms."
+  },
+  {
+   "ch": 8,
+   "f": "Vector vs array",
+   "b": "A vector can grow and shrink at run time; an array has a fixed size."
+  },
+  {
+   "ch": 8,
+   "f": "set<int>{5,1,5,3,1} contains…",
+   "b": "1 3 5 (unique, sorted), size 3."
+  },
+  {
+   "ch": 8,
+   "f": "string s=\"ONE TWO THREE\"; s.find(\"TWO\"), s.substr(4,3), s.size()",
+   "b": "4, TWO, 13."
+  },
+  {
+   "ch": 8,
+   "f": "How is a class converted to a basic type?",
+   "b": "With a casting operator: operator typename() { … } (no return type, no argument)."
+  },
+  {
+   "ch": 8,
+   "f": "Is day d = 3; valid for an enum day?",
+   "b": "No; an int does not convert implicitly to an enum. Use day d = (day)3;"
+  }
+ ],
+ "quiz": [
+  {
+   "ch": 1,
+   "q": "What does printf(\"%d\", 'Z'+'Y'); print?",
+   "o": [
+    "179",
+    "ZY",
+    "178",
+    "It is a compile error"
+   ],
+   "c": 0,
+   "e": "Characters are small integers: 'Z' = 90 and 'Y' = 89, so the sum is 179."
+  },
+  {
+   "ch": 1,
+   "q": "What is printed by printf(\"%f\", (float)9/5);?",
+   "o": [
+    "1.800000",
+    "1.000000",
+    "1",
+    "2.000000"
+   ],
+   "c": 0,
+   "e": "The cast makes 9 a float before division, so 9.0/5 = 1.8, printed with six decimals."
+  },
+  {
+   "ch": 1,
+   "q": "With int a = 045, b = 035; what does printf(\"%d\", a+b); print?",
+   "o": [
+    "80",
+    "102",
+    "42",
+    "66"
+   ],
+   "c": 3,
+   "e": "045 and 035 are octal (37 and 29), so the sum is 66 in decimal."
+  },
+  {
+   "ch": 1,
+   "q": "Which storage class has a default value of zero and keeps its value between function calls?",
+   "o": [
+    "static",
+    "auto",
+    "register",
+    "extern used inside a block"
+   ],
+   "c": 0,
+   "e": "A static local is created once, defaults to zero and keeps its value for the whole program."
+  },
+  {
+   "ch": 1,
+   "q": "Which loop is guaranteed to run its body at least once?",
+   "o": [
+    "for",
+    "while",
+    "do … while",
+    "None of them"
+   ],
+   "c": 2,
+   "e": "do … while tests the condition after the body."
+  },
+  {
+   "ch": 1,
+   "q": "Which input function was removed in C11 because it cannot limit input?",
+   "o": [
+    "fgets",
+    "getchar",
+    "gets",
+    "scanf"
+   ],
+   "c": 2,
+   "e": "gets was removed in C11; fgets should be used instead."
+  },
+  {
+   "ch": 1,
+   "q": "What is the sign of strcmp(\"Hi\", \"Hello\")?",
+   "o": [
+    "Positive",
+    "Zero",
+    "Negative",
+    "Undefined"
+   ],
+   "c": 0,
+   "e": "The first characters match, then 'i' (105) > 'e' (101), so the result is positive."
+  },
+  {
+   "ch": 1,
+   "q": "For int myNumbers[] = {10,25,50,75,100}; with 4-byte int, what is sizeof(myNumbers)/sizeof(myNumbers[0])?",
+   "o": [
+    "20",
+    "4",
+    "100",
+    "5"
+   ],
+   "c": 3,
+   "e": "sizeof(myNumbers) is 20 bytes and each element is 4 bytes, so there are 5 elements."
+  },
+  {
+   "ch": 1,
+   "q": "Which statement about register variables is true?",
+   "o": [
+    "They are stored in RAM",
+    "They default to zero",
+    "Their address cannot be taken with &",
+    "They can also be declared static"
+   ],
+   "c": 2,
+   "e": "A register variable lives in a CPU register, so & cannot be applied; its default is garbage."
+  },
+  {
+   "ch": 2,
+   "q": "Given int arr[5]={10,20,30,40,50}; int *r=arr; what is *r+1?",
+   "o": [
+    "20",
+    "10",
+    "11",
+    "An address"
+   ],
+   "c": 2,
+   "e": "* binds tighter than +, so *r+1 is (*r)+1 = 10 + 1 = 11."
+  },
+  {
+   "ch": 2,
+   "q": "Given int arr[5]={10,20,30,40,50}; int *p=arr+1; what is *(p+2)?",
+   "o": [
+    "30",
+    "50",
+    "40",
+    "22"
+   ],
+   "c": 2,
+   "e": "p points to arr[1], so p+2 points to arr[3], which is 40."
+  },
+  {
+   "ch": 2,
+   "q": "What is &arr[3] - &arr[0] for an int array?",
+   "o": [
+    "12",
+    "It is undefined",
+    "4",
+    "3"
+   ],
+   "c": 3,
+   "e": "Pointer subtraction counts elements, so the result is 3 (a 12-byte gap)."
+  },
+  {
+   "ch": 2,
+   "q": "x = 100, y = 200 and swap(x, y) is called with void swap(int x, int y). What are x and y afterwards?",
+   "o": [
+    "100 200",
+    "200 100",
+    "200 200",
+    "100 100"
+   ],
+   "c": 0,
+   "e": "Call by value swaps only the copies; the caller's variables are unchanged."
+  },
+  {
+   "ch": 2,
+   "q": "Which function allocates memory and sets all bytes to zero?",
+   "o": [
+    "malloc",
+    "realloc",
+    "calloc",
+    "free"
+   ],
+   "c": 2,
+   "e": "calloc allocates number blocks of byte_size and zeroes them; malloc leaves garbage."
+  },
+  {
+   "ch": 2,
+   "q": "What do malloc and calloc return if memory is not sufficient?",
+   "o": [
+    "0 bytes of memory",
+    "A random address",
+    "-1",
+    "NULL"
+   ],
+   "c": 3,
+   "e": "Both return NULL, so the result must always be tested."
+  },
+  {
+   "ch": 2,
+   "q": "Which statement about realloc is correct?",
+   "o": [
+    "It frees the block",
+    "It always zeroes the new memory",
+    "It may move the block, so its result must be assigned and used",
+    "It works only on static arrays"
+   ],
+   "c": 2,
+   "e": "realloc keeps the old data but may move the block to a new address."
+  },
+  {
+   "ch": 2,
+   "q": "Static memory allocation is typically used in ___ while dynamic allocation is used in ___.",
+   "o": [
+    "arrays; linked lists",
+    "linked lists; arrays",
+    "functions; arrays",
+    "structures; unions"
+   ],
+   "c": 0,
+   "e": "The slides' table: static allocation is used in arrays, dynamic in linked lists."
+  },
+  {
+   "ch": 2,
+   "q": "What is the size of a char* on a 64-bit GCC system?",
+   "o": [
+    "1 byte",
+    "4 bytes",
+    "8 bytes",
+    "It depends on the string"
+   ],
+   "c": 2,
+   "e": "A pointer's size does not depend on its type; on 64-bit it is 8 bytes."
+  },
+  {
+   "ch": 3,
+   "q": "If p is a pointer to a structure, p->num is equivalent to:",
+   "o": [
+    "*p.num",
+    "(*p).num",
+    "&p.num",
+    "p.num"
+   ],
+   "c": 1,
+   "e": "The arrow operator dereferences the pointer, then selects the member: (*p).num."
+  },
+  {
+   "ch": 3,
+   "q": "What is the size of union u { int i; char c; double d; } where double is 8 bytes?",
+   "o": [
+    "8",
+    "16",
+    "13",
+    "4"
+   ],
+   "c": 0,
+   "e": "A union is as big as its largest member, here the 8-byte double."
+  },
+  {
+   "ch": 3,
+   "q": "Which statement about a union is true?",
+   "o": [
+    "Each member has its own address",
+    "All members share one address",
+    "All members can hold values at the same time",
+    "Its size is the sum of its members"
+   ],
+   "c": 1,
+   "e": "Every member of a union starts at the same address, so storing one overwrites the others."
+  },
+  {
+   "ch": 3,
+   "q": "In struct Data { int num; int *ptr; } d; with d.ptr=&d.num; *d.ptr=20; p1=&d; p1->num=25; what is *d.ptr at the end?",
+   "o": [
+    "An address",
+    "20",
+    "10",
+    "25"
+   ],
+   "c": 3,
+   "e": "d.ptr points to d.num, and p1->num = 25 writes into that same member."
+  },
+  {
+   "ch": 3,
+   "q": "Which file mode erases an existing file's contents?",
+   "o": [
+    "a",
+    "r",
+    "a+",
+    "w"
+   ],
+   "c": 3,
+   "e": "Mode w creates the file or erases it; a appends at the end."
+  },
+  {
+   "ch": 3,
+   "q": "What does fopen return when it cannot open a file?",
+   "o": [
+    "EOF",
+    "0 bytes",
+    "-1",
+    "NULL"
+   ],
+   "c": 3,
+   "e": "fopen returns NULL on failure, so always test fp == NULL."
+  },
+  {
+   "ch": 3,
+   "q": "You write \"Hello File\" to a file and then append \"\\nLine2\". How many characters does the file contain?",
+   "o": [
+    "16",
+    "15",
+    "11",
+    "17"
+   ],
+   "c": 0,
+   "e": "10 characters plus 1 for the newline and 5 for Line2 gives 16."
+  },
+  {
+   "ch": 3,
+   "q": "Why is it better to pass a large structure to a function by pointer?",
+   "o": [
+    "Passing by value is not allowed in C",
+    "It avoids copying every byte and lets the function modify the original",
+    "Pointers make the structure smaller",
+    "It removes padding"
+   ],
+   "c": 1,
+   "e": "Passing by value copies the whole structure; a pointer avoids the copy and allows changes through ->."
+  },
+  {
+   "ch": 3,
+   "q": "For struct Student { char name[50]; int age; struct Address { char city[50]; int zip; } address; } s1; how do you set the ZIP code?",
+   "o": [
+    "s1.zip = 10001;",
+    "s1.address.zip = 10001;",
+    "s1->address->zip = 10001;",
+    "address.s1.zip = 10001;"
+   ],
+   "c": 1,
+   "e": "Nested members are reached by chaining dots from the outer variable."
+  },
+  {
+   "ch": 4,
+   "q": "Which design approach does object oriented programming follow?",
+   "o": [
+    "Top-down",
+    "Bottom-up",
+    "Monolithic",
+    "Sequential"
+   ],
+   "c": 1,
+   "e": "OOP uses bottom-up design; procedural programming is top-down."
+  },
+  {
+   "ch": 4,
+   "q": "An object-oriented language is an object-based language plus:",
+   "o": [
+    "inheritance and polymorphism",
+    "encapsulation and object identity",
+    "pointers and recursion",
+    "templates and exceptions"
+   ],
+   "c": 0,
+   "e": "Object-based = encapsulation + object identity; object-oriented adds inheritance and polymorphism."
+  },
+  {
+   "ch": 4,
+   "q": "What is printed by enum e{a,b=5,c}; cout<<c;?",
+   "o": [
+    "2",
+    "6",
+    "0",
+    "5"
+   ],
+   "c": 1,
+   "e": "After b = 5 the counting continues, so c = 6."
+  },
+  {
+   "ch": 4,
+   "q": "With void sum(int a1,int a2,int a3=6,int a4=10) printing the total, what does sum(1,2,3) print?",
+   "o": [
+    "sum=6",
+    "sum=19",
+    "sum=10",
+    "sum=16"
+   ],
+   "c": 3,
+   "e": "a4 takes its default 10: 1 + 2 + 3 + 10 = 16."
+  },
+  {
+   "ch": 4,
+   "q": "Which declaration of default arguments is valid?",
+   "o": [
+    "void f(int a=5, int b);",
+    "void f(int=5 a, int b);",
+    "void f(int a=5, int b, int c=2);",
+    "void f(int a, int b=5);"
+   ],
+   "c": 3,
+   "e": "Default arguments must be the rightmost parameters."
+  },
+  {
+   "ch": 4,
+   "q": "With overloads double add(int,double) and double add(double,int), which is chosen for add(5.10,15) and what is the result?",
+   "o": [
+    "(double,double), 20",
+    "(int,double), 20.1",
+    "(double,int), 20.1",
+    "(int,int), 20"
+   ],
+   "c": 2,
+   "e": "The argument types double, int match add(double,int) exactly, giving 20.1."
+  },
+  {
+   "ch": 4,
+   "q": "Who invented C++?",
+   "o": [
+    "Dennis Ritchie",
+    "Ken Thompson",
+    "Bjarne Stroustrup",
+    "Rick Mascitti"
+   ],
+   "c": 2,
+   "e": "Bjarne Stroustrup invented C++ in 1980 at AT&T Bell Laboratories."
+  },
+  {
+   "ch": 4,
+   "q": "With int x = 5; a lambda [x]() mutable { x++; return x; } is called once. What are the lambda's result and the outer x?",
+   "o": [
+    "6 and 6",
+    "6 and 5",
+    "5 and 6",
+    "Compile error"
+   ],
+   "c": 1,
+   "e": "mutable lets the lambda change its own copy (6) while the outer x stays 5."
+  },
+  {
+   "ch": 4,
+   "q": "Which lambda capture makes all outside variables available by reference?",
+   "o": [
+    "[]",
+    "[=]",
+    "[x]",
+    "[&]"
+   ],
+   "c": 3,
+   "e": "[&] captures everything by reference; [=] captures everything by value."
+  },
+  {
+   "ch": 5,
+   "q": "What is the default access specifier for members of a class?",
+   "o": [
+    "public",
+    "private",
+    "protected",
+    "friend"
+   ],
+   "c": 1,
+   "e": "Class members default to private; struct members default to public."
+  },
+  {
+   "ch": 5,
+   "q": "A class has static int count = 10; and its constructor does ++count. After creating three objects, count is:",
+   "o": [
+    "11",
+    "10",
+    "3",
+    "13"
+   ],
+   "c": 3,
+   "e": "One shared copy is incremented by each of the three constructor calls: 10 + 3 = 13."
+  },
+  {
+   "ch": 5,
+   "q": "What does sizeof return for an empty class?",
+   "o": [
+    "0",
+    "4",
+    "1",
+    "8"
+   ],
+   "c": 2,
+   "e": "An empty class has size 1 so that every object has a distinct address."
+  },
+  {
+   "ch": 5,
+   "q": "Which of these is NOT a rule for constructors?",
+   "o": [
+    "It can be declared virtual",
+    "It has the same name as the class",
+    "It has no return type",
+    "It may not be static"
+   ],
+   "c": 0,
+   "e": "Constructors may not be virtual (or static or const)."
+  },
+  {
+   "ch": 5,
+   "q": "Which statement calls the copy constructor?",
+   "o": [
+    "test t2; t2 = t1;",
+    "test t2 = t1;",
+    "t2 = t1; (after both are declared)",
+    "test t2;"
+   ],
+   "c": 1,
+   "e": "T x = y; at the declaration uses the copy constructor; a later x = y; is assignment."
+  },
+  {
+   "ch": 5,
+   "q": "Objects d1, d2, d3 are created in that order in a block. In what order are their destructors called?",
+   "o": [
+    "d3, d2, d1",
+    "d1, d2, d3",
+    "d2, d1, d3",
+    "Unspecified"
+   ],
+   "c": 0,
+   "e": "Objects are destroyed in the reverse order of construction."
+  },
+  {
+   "ch": 5,
+   "q": "With h.set(4); h.add(3).add(2); where add does x+=v; return *this;, what is h.get()?",
+   "o": [
+    "4",
+    "7",
+    "9",
+    "6"
+   ],
+   "c": 2,
+   "e": "add returns a reference to the same object, so both additions apply: 4 + 3 + 2 = 9."
+  },
+  {
+   "ch": 5,
+   "q": "How is a friend function display of class sample called?",
+   "o": [
+    "ob.display();",
+    "sample::display();",
+    "this->display();",
+    "display(ob);"
+   ],
+   "c": 3,
+   "e": "A friend is not a member, so it is called like an ordinary function with the object as an argument."
+  },
+  {
+   "ch": 5,
+   "q": "Which is true about a static member function?",
+   "o": [
+    "It can access only static members",
+    "It can use this",
+    "It must be virtual",
+    "It is stored in every object"
+   ],
+   "c": 0,
+   "e": "A static member function cannot use non-static members or this."
+  },
+  {
+   "ch": 6,
+   "q": "Under private inheritance, a public member of the base class becomes:",
+   "o": [
+    "public in the derived class",
+    "protected in the derived class",
+    "private in the derived class",
+    "not accessible"
+   ],
+   "c": 2,
+   "e": "Private inheritance makes inherited public and protected members private."
+  },
+  {
+   "ch": 6,
+   "q": "Which members of a base class are never accessible in a derived class?",
+   "o": [
+    "static",
+    "protected",
+    "public",
+    "private"
+   ],
+   "c": 3,
+   "e": "Private base members exist in the object but cannot be named in the derived class in any mode."
+  },
+  {
+   "ch": 6,
+   "q": "A class derived from two or more base classes is an example of:",
+   "o": [
+    "multiple inheritance",
+    "hierarchical inheritance",
+    "single inheritance",
+    "multilevel inheritance"
+   ],
+   "c": 0,
+   "e": "Multiple inheritance means one class with two or more bases."
+  },
+  {
+   "ch": 6,
+   "q": "Two base classes both define int i. For deri d; the statement d.i = 10; gives:",
+   "o": [
+    "d.base1::i = 10 automatically",
+    "both copies set to 10",
+    "an ambiguity error",
+    "a run-time error"
+   ],
+   "c": 2,
+   "e": "The compiler reports \"request for member 'i' is ambiguous\"; qualify it with base1:: or base2::."
+  },
+  {
+   "ch": 6,
+   "q": "In the diamond A → B, C → D, how is the duplicate copy of A avoided?",
+   "o": [
+    "Make A an abstract class",
+    "Declare B and C with virtual public A",
+    "Declare B and C as friends of A",
+    "Use private inheritance in D"
+   ],
+   "c": 1,
+   "e": "A virtual base class gives D a single shared A subobject."
+  },
+  {
+   "ch": 6,
+   "q": "For class C : public A, public B where each constructor prints its name, what does C obj; print?",
+   "o": [
+    "C B A",
+    "A B C",
+    "C A B",
+    "B A C"
+   ],
+   "c": 1,
+   "e": "Bases are constructed in the order they are listed in the class header, then the derived class."
+  },
+  {
+   "ch": 6,
+   "q": "A base class has only Base(int). What must the derived constructor do?",
+   "o": [
+    "Call it in the initializer list, e.g. Derived(int a) : Base(a) {…}",
+    "Nothing; the compiler creates Base()",
+    "Declare Base(int) as virtual",
+    "Use a friend function"
+   ],
+   "c": 0,
+   "e": "If the base has only parameterised constructors, the derived constructor must call one explicitly."
+  },
+  {
+   "ch": 6,
+   "q": "With class S : public A1, virtual A2 and S() : A1(), A2(), which constructor runs first?",
+   "o": [
+    "A1",
+    "S",
+    "The order of the initializer list",
+    "A2"
+   ],
+   "c": 3,
+   "e": "Virtual base classes are constructed first, so A2 runs first (Difference is:8)."
+  },
+  {
+   "ch": 6,
+   "q": "Without virtual inheritance, if A holds one int, what is sizeof(D) in the diamond A → B, C → D on GCC?",
+   "o": [
+    "4",
+    "8",
+    "24",
+    "16"
+   ],
+   "c": 1,
+   "e": "D contains two A subobjects: 2 × 4 = 8 bytes."
+  },
+  {
+   "ch": 7,
+   "q": "Run-time polymorphism in C++ is achieved through:",
+   "o": [
+    "function overloading",
+    "operator overloading",
+    "templates",
+    "virtual functions with overriding"
+   ],
+   "c": 3,
+   "e": "Run-time (late) binding uses overriding with virtual functions through a base pointer or reference."
+  },
+  {
+   "ch": 7,
+   "q": "With void show(int); void show(float); void show(int,int); which function is called by show('A')?",
+   "o": [
+    "show(float)",
+    "Compile error",
+    "show(int,int)",
+    "show(int), printing 65"
+   ],
+   "c": 3,
+   "e": "There is no char overload, so char is promoted to int."
+  },
+  {
+   "ch": 7,
+   "q": "Which operator cannot be overloaded?",
+   "o": [
+    "::",
+    "==",
+    "+=",
+    "[]"
+   ],
+   "c": 0,
+   "e": "Scope resolution ::, along with ?:, sizeof, ., .* and typeid, cannot be overloaded."
+  },
+  {
+   "ch": 7,
+   "q": "Which operator must be overloaded as a member function, not a friend?",
+   "o": [
+    "+",
+    "=",
+    "<<",
+    "=="
+   ],
+   "c": 1,
+   "e": "=, [], () and -> must be members."
+  },
+  {
+   "ch": 7,
+   "q": "The post-increment form t++ is overloaded as a member with which signature?",
+   "o": [
+    "operator++(int)",
+    "operator++(Time &t)",
+    "operator++()",
+    "operator post++()"
+   ],
+   "c": 0,
+   "e": "The dummy int parameter marks the post-increment form."
+  },
+  {
+   "ch": 7,
+   "q": "class B{public: void f(){cout<<\"B\";}}; class D:public B{public: void f(){cout<<\"D\";}}; B *p = new D; p->f(); prints:",
+   "o": [
+    "D",
+    "BD",
+    "Compile error",
+    "B"
+   ],
+   "c": 3,
+   "e": "Without virtual the call is bound at compile time to the pointer type, so B::f runs."
+  },
+  {
+   "ch": 7,
+   "q": "What happens with ashape s; if ashape has virtual void area() = 0;?",
+   "o": [
+    "s is created and area() prints nothing",
+    "A compile error: cannot declare a variable of abstract type",
+    "area() returns 0",
+    "A run-time exception"
+   ],
+   "c": 1,
+   "e": "An abstract class cannot be instantiated."
+  },
+  {
+   "ch": 7,
+   "q": "Complex c1(3,4), c2(1,2); what is c1 * c2 with the usual complex product?",
+   "o": [
+    "3+8i",
+    "-5+10i",
+    "4+6i",
+    "2+2i"
+   ],
+   "c": 1,
+   "e": "(3·1 − 4·2) + (3·2 + 4·1)i = −5 + 10i."
+  },
+  {
+   "ch": 7,
+   "q": "A member binary operator function takes how many explicit arguments?",
+   "o": [
+    "Zero",
+    "Two",
+    "One",
+    "Three"
+   ],
+   "c": 2,
+   "e": "The left operand is the object itself (*this); the argument is the right operand. A friend takes two."
+  },
+  {
+   "ch": 8,
+   "q": "C++ exception handling is designed for which kind of exceptions?",
+   "o": [
+    "Asynchronous only",
+    "Synchronous only",
+    "Both synchronous and asynchronous",
+    "Keyboard interrupts only"
+   ],
+   "c": 1,
+   "e": "The guide states that C++ exception handling handles synchronous exceptions only."
+  },
+  {
+   "ch": 8,
+   "q": "test(x) throws 'x' (a char) when x = 0, with handlers catch(char), catch(int), catch(double). What does test(0) print first?",
+   "o": [
+    "End of try block",
+    "catch an integer",
+    "catch a double",
+    "Catch a character"
+   ],
+   "c": 3,
+   "e": "The handler whose parameter type matches the thrown type (char) runs."
+  },
+  {
+   "ch": 8,
+   "q": "Where must catch(...) be placed among several handlers?",
+   "o": [
+    "Last",
+    "Anywhere",
+    "Before catch(int)",
+    "First"
+   ],
+   "c": 0,
+   "e": "catch(...) matches everything, so any handler after it would never run."
+  },
+  {
+   "ch": 8,
+   "q": "With template<class T> T maxi(T x,T y){ return (x>y)?x:y; } what does maxi('A','B') return?",
+   "o": [
+    "B",
+    "66",
+    "A",
+    "65"
+   ],
+   "c": 0,
+   "e": "'A' (65) > 'B' (66) is false, so y = 'B' is returned."
+  },
+  {
+   "ch": 8,
+   "q": "Why is maxi(1, 2.5) a problem for template<class T> T maxi(T x, T y)?",
+   "o": [
+    "Templates cannot take double",
+    "It returns 1",
+    "T cannot be deduced consistently from int and double",
+    "It causes a run-time exception"
+   ],
+   "c": 2,
+   "e": "Both arguments must give the same T; int and double conflict."
+  },
+  {
+   "ch": 8,
+   "q": "Which is NOT one of the three STL components?",
+   "o": [
+    "Containers",
+    "Iterators",
+    "Templates",
+    "Algorithms"
+   ],
+   "c": 2,
+   "e": "The STL consists of containers, iterators and algorithms; templates are the language feature it is built on."
+  },
+  {
+   "ch": 8,
+   "q": "A map<string,int> is filled with one=1, two=2, three=3. In what order does iteration print the keys?",
+   "o": [
+    "one two three",
+    "one three two",
+    "three two one",
+    "insertion order is random"
+   ],
+   "c": 1,
+   "e": "A map keeps keys sorted, so alphabetical order is one, three, two."
+  },
+  {
+   "ch": 8,
+   "q": "For s1 = \"12345\" and s2 = \"abcde\", what is s1 after s1.insert(4, s2)?",
+   "o": [
+    "abcde12345",
+    "1234abcde5",
+    "12345abcde",
+    "1234abcde"
+   ],
+   "c": 1,
+   "e": "insert at position 4 puts abcde between 1234 and 5."
+  },
+  {
+   "ch": 8,
+   "q": "Which mechanism converts a basic type to a class type?",
+   "o": [
+    "operator int()",
+    "A friend function",
+    "A constructor with one argument of the basic type",
+    "A destructor"
+   ],
+   "c": 2,
+   "e": "Basic → class uses a one-argument constructor; class → basic uses a casting operator."
+  }
+ ],
+ "practice": [
+  {
+   "ch": 1,
+   "q": "Compare monolithic, procedural, structured and object oriented programming.",
+   "a": "Monolithic: only global data and sequential code (Assembly, BASIC). Procedural: emphasis on algorithms; a large program is split into procedures that share global data; top-down design (FORTRAN, COBOL). Structured: based on the algorithm, programs split into modules, user-defined data types introduced (Pascal, C). Object oriented: data structures bound to the operations that act on them; data hidden; bottom-up design (C++, Smalltalk, Eiffel, Java, C#)."
+  },
+  {
+   "ch": 1,
+   "q": "Write the output of printf(\"%d\", 'Z'+'Y'); and of printf(\"%f\", (float)9/5);.",
+   "a": "179; 1.800000."
+  },
+  {
+   "ch": 1,
+   "q": "What does int a = 045; store? Print 045 + 035 in decimal, octal and hex.",
+   "a": "045 octal = 37 decimal. 045 + 035 = 37 + 29 = 66 decimal = 102 octal = 42 hex (printed with %d, %o, %x)."
+  },
+  {
+   "ch": 1,
+   "q": "Differentiate while and do … while with an example in which they give different results.",
+   "a": "while tests the condition first and may run zero times; do … while tests after the body and runs at least once. With int i = 10; while (i < 5) {...} the body runs 0 times; the same condition in do {...} while (i < 5); runs once."
+  },
+  {
+   "ch": 1,
+   "q": "Write a program to reverse a number and to find the sum of its digits.",
+   "a": "Repeatedly take the last digit with n % 10 and remove it with n / 10. For reversing, print (or build) each digit; for the digit sum, add each digit. For 1234 the reverse is 4321 and the digit sum is 10.\n\n```c\nint n = 1234, r;\ndo { r = n % 10; n = n / 10; printf(\"%d\", r); } while (n != 0);   /* 4321 */\n```"
+  },
+  {
+   "ch": 1,
+   "q": "Write a recursive function for n! and trace it for n = 4.",
+   "a": "fact(n) = n==0 ? 1 : n*fact(n-1). fact(4) = 4·fact(3) = 4·3·fact(2) = 4·3·2·fact(1) = 24."
+  },
+  {
+   "ch": 1,
+   "q": "List the four storage classes with default value, scope and lifetime.",
+   "a": "auto: garbage, local (block), within the function. extern: zero, global, until the end of the program. static: zero, local (or file), whole program and keeps its value between calls. register: garbage, local, within the function (stored in a CPU register)."
+  },
+  {
+   "ch": 1,
+   "q": "Write a program that finds the largest element in an array of n integers.",
+   "a": "Read the elements with scanf(\"%d\", &a[i]). Initialise larg = a[0]; for each element, if a[i] > larg then larg = a[i]; finally print larg."
+  },
+  {
+   "ch": 1,
+   "q": "Explain the evolution of programming paradigms with examples.",
+   "a": "Monolithic (only global data and sequential code; Assembly, BASIC) → procedural (emphasis on algorithms, program split into procedures sharing global data, top-down; FORTRAN, COBOL) → structured (programs split into modules, user-defined data types; Pascal, C) → object oriented (data bound to the operations on it, data hidden, bottom-up; C++, Smalltalk, Eiffel, Java, C#). In procedural programs data moves openly between procedures; in object oriented programs data is hidden inside objects and reached only through their functions.",
+   "m": 5
+  },
+  {
+   "ch": 1,
+   "q": "Explain the storage classes of C with suitable programs.",
+   "a": "auto (default for locals): RAM, garbage default, block scope, lives within the function. extern: RAM, zero default, global, lives until the end of the program; extern int a; only declares (if never defined the linker reports undefined reference to 'a'). static: RAM, zero default, local or file scope, lives for the whole program and keeps its value between calls. register: CPU register, garbage default, local; its address cannot be taken with &, and it cannot also be static. Example: a function counter() with static int c = 0; return ++c; returns 1, 2, 3 on three separate calls because c is initialised once.",
+   "m": 10
+  },
+  {
+   "ch": 1,
+   "q": "Explain the string library functions strlen, strcpy, strcat, strcmp with examples.",
+   "a": "Header <string.h>. strlen(s) counts characters before \\0: strlen(\"Hello\") = 5. strcpy(d, s) copies s into d. strcat(d, s) appends s to d: with char a[20]=\"Hello\", b[]=\"welcome\"; strcat(a,b) gives \"Hellowelcome\" (length 12). strcmp(a, b) returns 0 if equal, < 0 if a < b, > 0 if a > b: strcmp(\"Hi\",\"Hello\") is positive since 'i' > 'e'. The destination must be large enough.",
+   "m": 5
+  },
+  {
+   "ch": 1,
+   "q": "Differentiate call-by-value functions of type 1, 2 and 3 with one example each.",
+   "a": "Type 1: no arguments and no return value (e.g. a function that prints a message). Type 2: takes arguments but returns nothing (e.g. a function that receives two numbers and prints their sum). Type 3: takes arguments and returns a value (e.g. int sum(int n) returning n + sum(n-1), or a maximum(x, y, z) that returns the largest). return; leaves without a value; return (expression); gives a value to the caller.",
+   "m": 10
+  },
+  {
+   "ch": 1,
+   "q": "Write a C program to sort n numbers in ascending order.",
+   "a": "Read n numbers into an array with scanf(\"%d\", &a[i]). Use a double loop over all i, j and swap t=a[i]; a[i]=a[j]; a[j]=t; whenever a[i] < a[j] (the slide's method). Then print the array. For {9, 3, 7, 1, 8, 2} the output is 1 2 3 7 8 9.",
+   "m": 10
+  },
+  {
+   "ch": 2,
+   "q": "Declare an int pointer, make it point to a variable and print the value through the pointer.",
+   "a": "int x=5; int *p=&x; printf(\"%d\",*p); prints 5."
+  },
+  {
+   "ch": 2,
+   "q": "If int arr[5]={10,20,30,40,50}; int *p=arr+1; find *p, *(p+2), p[1] and *p+2.",
+   "a": "p points to arr[1]: *p = 20; *(p+2) = arr[3] = 40; p[1] = arr[2] = 30; *p+2 = 22."
+  },
+  {
+   "ch": 2,
+   "q": "Write the swap function using pointers and show why the by-value version fails.",
+   "a": "void swap(int *x,int *y){ int t=*x; *x=*y; *y=t; } called as swap(&x,&y). With x=100, y=200 it gives 200 100. The by-value version void swap(int x,int y){ t=x; x=y; y=t; } exchanges only its local copies, so the caller still has 100 200."
+  },
+  {
+   "ch": 2,
+   "q": "Write a program to read n integers into a malloced array and print their sum.",
+   "a": "int *ptr = (int*)malloc(n * sizeof(int)); test ptr == NULL (print \"unable to allocate\" and exit); read with scanf(\"%d\", ptr+i); add with sum += *(ptr+i); print the sum; free(ptr). For 5, 6, 7, 8 the sum is 26."
+  },
+  {
+   "ch": 2,
+   "q": "Differentiate malloc and calloc.",
+   "a": "malloc allocates one block of the requested bytes, uninitialised (garbage): ptr = (type*)malloc(byte_size);. calloc allocates number blocks of size bytes, all zero: ptr = (type*)calloc(number, byte_size);. Both return NULL if memory is not sufficient."
+  },
+  {
+   "ch": 2,
+   "q": "What happens if free(p) is called twice on the same pointer?",
+   "a": "A double free is undefined behaviour (usually a crash or heap corruption)."
+  },
+  {
+   "ch": 2,
+   "q": "Explain pointer declaration, the address operator and the indirection operator with a program.",
+   "a": "A pointer is a variable that holds the address of another variable; declared as data_type *name;. & gives the address of a variable; * gives the value stored at an address. Example: char x,y; char *p; x='c'; p=&x; y=*p; prints 99 for both x and y with %d (c with %c). Also int x=10; int *p=&x; y=*p+1; gives y = 11 with x and *p still 10. Pointer arithmetic: p+k moves k elements.",
+   "m": 5
+  },
+  {
+   "ch": 2,
+   "q": "Differentiate call by value and call by reference with the swap program.",
+   "a": "Call by value copies the values of the actual arguments into the formal arguments; the function works on copies so the caller's variables do not change (swap(x,y) with void swap(int x,int y)). Call by reference copies the addresses into pointer formal arguments; the function works on the originals through * (swap(&x,&y) with void swap(int *x,int *y) and body t=*x; *x=*y; *y=t;). With x=100, y=200: after the by-value call 100 200; after the by-reference call 200 100.",
+   "m": 10
+  },
+  {
+   "ch": 2,
+   "q": "Explain dynamic memory allocation functions with syntax and examples.",
+   "a": "Dynamic allocation obtains memory at run time from the heap with <stdlib.h> functions. malloc: one block, garbage, ptr=(type*)malloc(byte_size);. calloc: multiple blocks, all zero, ptr=(type*)calloc(number, byte_size);. realloc: changes the size of a malloc/calloc block, keeping old data, ptr=realloc(ptr,new_size);. free: releases it, free(ptr);. malloc and calloc return NULL if memory is not sufficient. Example: malloc 4 ints holding 5,6,7,8 gives Sum=26; calloc gives 0 0 0 0; realloc to 6 ints adding 9 and 10 gives 45; then free both.",
+   "m": 10
+  },
+  {
+   "ch": 2,
+   "q": "Differentiate static and dynamic memory allocation.",
+   "a": "Static: memory allocated at compile time; cannot be increased while the program runs; used in arrays. Dynamic: memory allocated at run time; can be increased or released while the program runs; used in linked lists.",
+   "m": 5
+  },
+  {
+   "ch": 3,
+   "q": "Define a structure book with title, author and price; read two books and print the costlier one.",
+   "a": "Use struct book {char title[30]; char author[30]; float price;}; read the two books into b[0] and b[1]; compare b[0].price > b[1].price and print the details of the costlier one."
+  },
+  {
+   "ch": 3,
+   "q": "Differentiate the dot and arrow operators.",
+   "a": ". is used with a structure variable; -> is used with a pointer to a structure; p->m ≡ (*p).m."
+  },
+  {
+   "ch": 3,
+   "q": "Write a function that takes a struct student * and increases marks by 5.",
+   "a": "void raise(struct student *s) { s->marks += 5; } called as raise(&st);."
+  },
+  {
+   "ch": 3,
+   "q": "If union u { int i; char c; double d; } what is its size on a machine where double is 8 bytes?",
+   "a": "8 bytes (the largest member, double)."
+  },
+  {
+   "ch": 3,
+   "q": "What is printed by union Test {int a; float b;} t; t.a = 10; t.b = 20; printf(\"%d\", t.a);? Is it 10 or 20? Explain.",
+   "a": "Neither: the member a now reads the bit pattern of 20.0f (1101004800 on the verification machine), because b overwrote the same memory."
+  },
+  {
+   "ch": 3,
+   "q": "Write a program that writes five integers to a file and reads them back.",
+   "a": "Open the file with \"w\", write fprintf(fp,\"%d \",x) five times, fclose it, reopen with \"r\", read fscanf(fp,\"%d\",&x) five times and print them, then fclose. Test fp == NULL after each fopen."
+  },
+  {
+   "ch": 3,
+   "q": "Explain structures with declaration, initialisation and member access.",
+   "a": "A structure is a collection of members of possibly different types under one name. Declaration: struct struct_name { data_type member1; data_type member2; }; (with a semicolon); variables: struct struct_name var; or declared with the structure (struct student {...} student1, student2;). Initialisation in member order: struct student s = {1, \"Raj\", 90.5};. Access: var.member with the dot operator, ptr->member through a pointer (p->num ≡ (*p).num).",
+   "m": 5
+  },
+  {
+   "ch": 3,
+   "q": "Differentiate structure and union.",
+   "a": "Structure: all members accessible at any time; memory for all members (sum plus padding); keyword struct; each member has its own address. Union: only one member at a time; memory equals the largest member; keyword union; all members share one address. Example: struct item_mst { int rno; char nm[50]; } it; vs union item_mst { int rno; char nm[50]; } it;.",
+   "m": 5
+  },
+  {
+   "ch": 3,
+   "q": "Explain nested structures and arrays of structures with a program.",
+   "a": "Nesting: a structure contains another structure as a member, reached by chaining dots. Example: struct Student { char name[50]; int age; struct Address { char city[50]; int zip; } address; }; with strcpy(s1.name,\"Alice\"); s1.age=20; strcpy(s1.address.city,\"New York\"); s1.address.zip=10001; prints Name: Alice, Age: 20, City: New York, ZIP Code: 10001. Array of structures: struct Student students[3]; filled with Alice 20 85.5, Bob 22 90.2, Charlie 21 78.9 and printed in a for loop with students[i].name etc., giving Name: Alice, Age: 20, Marks: 85.50 and so on.",
+   "m": 10
+  },
+  {
+   "ch": 3,
+   "q": "Explain the file opening modes and the functions to read and write a file.",
+   "a": "A file is accessed through FILE *fp; fp = fopen(\"filename\",\"mode\"); which returns NULL on failure, and closed with fclose(fp). Modes: r read (file must exist), w write (creates or erases), a append, r+ read and write, w+ read and write (overwrite), a+ read and append. Write: fprintf, fputs, fputc. Read: fscanf, fgets, fgetc (until EOF). Example: write \"Hello File\" with fprintf in mode w, read it back with fgets in mode r, append \"\\nLine2\" with fputs in mode a; the file then has 16 characters.",
+   "m": 10
+  },
+  {
+   "ch": 4,
+   "q": "Discuss the features of object oriented programming.",
+   "a": "Emphasis on data rather than algorithm; programs divided into objects; data hiding (data cannot be accessed by external functions); objects communicate through member functions (message passing); new data and functions are easy to add; bottom-up design."
+  },
+  {
+   "ch": 4,
+   "q": "Differentiate OOP and POP.",
+   "a": "POP: emphasis on algorithms; program divided into procedures; procedures share global data that moves openly; top-down; adding data or functions disturbs existing code; e.g. FORTRAN, COBOL, Pascal, C. OOP: emphasis on data; program divided into objects; data hidden; objects communicate through member functions; bottom-up; new data and functions easily added; e.g. C++, Smalltalk, Eiffel, Java, C#."
+  },
+  {
+   "ch": 4,
+   "q": "Define encapsulation.",
+   "a": "Encapsulation is wrapping data and the functions that operate on it into a single unit (a class), with the data hidden from outside access."
+  },
+  {
+   "ch": 4,
+   "q": "Define polymorphism.",
+   "a": "Polymorphism is the ability of one name (function or operator) to behave differently depending on its arguments or on the object (one name, many forms)."
+  },
+  {
+   "ch": 4,
+   "q": "List some advantages of OOP.",
+   "a": "Inheritance removes redundant code and extends existing classes; data hiding helps security; multiple objects can exist at once; work is easy to partition by object; systems upgrade easily from small to large; message passing supports communication between objects; code is reusable."
+  },
+  {
+   "ch": 4,
+   "q": "What are the applications and advantages of C++?",
+   "a": "Applications (of OOP): real-time systems, simulation and modelling, object-oriented databases, hypertext and hypermedia, AI and expert systems, neural networks and parallel programming, office automation, CIM/CAM/CAD systems. Advantages of C++: data abstraction, data hiding, data encapsulation, inheritance, polymorphism."
+  },
+  {
+   "ch": 4,
+   "q": "Write a C++ program that prints \"This is my First CPP program\".",
+   "a": "```cpp\n#include <iostream>\nusing namespace std;\nint main(){ cout << \"This is my First CPP program\"; return 0; }\n```"
+  },
+  {
+   "ch": 4,
+   "q": "Write overloaded functions area for a square (one int) and a rectangle (two ints).",
+   "a": "int area(int s){return s*s;} and int area(int l,int b){return l*b;}. The call area(4) gives 16 and area(4,5) gives 20."
+  },
+  {
+   "ch": 4,
+   "q": "What is the output of enum e{a,b=5,c}; cout<<c;?",
+   "a": "Enumerators continue from the last value: c = 6, so it prints 6."
+  },
+  {
+   "ch": 4,
+   "q": "Compare procedural and object oriented programming.",
+   "a": "Procedural: emphasis on doing things (algorithms); divided into procedures; most procedures share global data, which moves openly; top-down design; adding data or functions disturbs existing code (FORTRAN, COBOL, Pascal, C). Object oriented: emphasis on data; divided into objects; data hidden from external functions; objects communicate through member functions; bottom-up design; new data and functions easily added (C++, Smalltalk, Eiffel, Java, C#).",
+   "m": 5
+  },
+  {
+   "ch": 4,
+   "q": "Explain the basic concepts of OOP with examples.",
+   "a": "Object: a run-time entity bundling data and the functions that operate on it. Class: a user-defined type, a blueprint for objects. Data abstraction: essential features without background details. Encapsulation: wrapping data and functions into one unit (class) and hiding the data. Inheritance: a new class acquires the properties of an existing class (code reuse). Polymorphism: one name, many forms (function/operator overloading, virtual functions). Message passing: invoking an operation on an object, e.g. ob.add(50);.",
+   "m": 10
+  },
+  {
+   "ch": 4,
+   "q": "Explain default arguments and function overloading with programs.",
+   "a": "Default argument: a value in the declaration used when the caller omits that argument; defaults must be the rightmost parameters. void sum(int a1,int a2,int a3=6,int a4=10): sum(1,2) = 19, sum(1,2,3) = 16, sum(1,2,3,4) = 10. Function overloading: same name, different parameter lists (number, types or order), chosen at compile time; return type alone is not enough. With add(int,int), add(int,int,int), add(double,double), add(int,double), add(double,int): add(5,10) = 15, add(15,10.0) = 25, add(12.5,7.5) = 20, add(5.10,15) = 20.1, add(0.75,5) = 5.75.",
+   "m": 10
+  },
+  {
+   "ch": 4,
+   "q": "Explain lambda expressions: capture clause, parameters, return type and mutable.",
+   "a": "A lambda (C++11) is an unnamed function object: [capture](parameters) -> return_type { body }. Capture: [=] all by value, [&] all by reference, [x] x by value, [&x] x by reference. Parameters work like normal function parameters: [](int x,int y){ return x+y; }. Return type is optional: [](int a,int b)->double{ return (double)a/b; } gives 3.5 for (7,2). mutable allows a by-value capture to be modified: with x = 5 the lambda returns 6 while the outer x stays 5.",
+   "m": 5
+  },
+  {
+   "ch": 5,
+   "q": "Define a class Rectangle with private l, b, a constructor and member functions area() and perimeter().",
+   "a": "```cpp\nclass Rectangle{ int l,b; public: Rectangle(int x,int y){l=x;b=y;} int area(){return l*b;} int perimeter(){return 2*(l+b);} };\n```"
+  },
+  {
+   "ch": 5,
+   "q": "What is the output of a program that creates three objects of a class whose constructor does ++count; on a static member initialised to 10 and then prints count?",
+   "a": "10 + 3 = 13."
+  },
+  {
+   "ch": 5,
+   "q": "Write the declaration of a copy constructor for a class Point. In which three situations is it called?",
+   "a": "Point(const Point &p);. It is called when an object is initialised from another object, passed by value, or returned by value."
+  },
+  {
+   "ch": 5,
+   "q": "Create a class with a destructor printing its name; create objects A, B, C in that order. In which order are they destroyed?",
+   "a": "C, B, A (reverse order of construction)."
+  },
+  {
+   "ch": 5,
+   "q": "Write a friend function swapval(A&, B&) that exchanges the private values of two different classes.",
+   "a": "Declare friend void swapval(A&,B&); in both classes (with class B; forward-declared before A) and define it as void swapval(A &a, B &b){ int t=a.x; a.x=b.y; b.y=t; }."
+  },
+  {
+   "ch": 5,
+   "q": "What does sizeof return for an empty class? Why?",
+   "a": "1 byte, so each object has a unique address."
+  },
+  {
+   "ch": 5,
+   "q": "How is a nested class different from a container class?",
+   "a": "A nested class is declared inside another class's scope; a container class has an object of another class as a data member."
+  },
+  {
+   "ch": 5,
+   "q": "Explain access specifiers with an example.",
+   "a": "private: accessible only to member functions (and friends) of the same class; the default in a class. protected: the same class, friends and derived classes. public: any function. Example: class student{ int a,b; public: void setdata(int x,int y){a=x;b=y;} void outdata(){...} }; a and b are private, so main can only use s1.setdata(10,20); s1.outdata(); which prints A =10 and B= 20.",
+   "m": 5
+  },
+  {
+   "ch": 5,
+   "q": "Explain static data members and static member functions with a program.",
+   "a": "A static data member has one copy shared by all objects; it is visible only inside the class but lives for the whole program; it must be defined outside the class (int sample::a = 5;) and is not counted in sizeof(object). A static member function can access only static members and is called as class_name::function();. Program: class sample{ static int a; public: sample(){++a;} static void display(){ cout<<\"Value=\"<<a<<endl; } }; int sample::a=5; calling sample::display(); prints Value=5; after creating s1, s2, s3 it prints Value=8.",
+   "m": 10
+  },
+  {
+   "ch": 5,
+   "q": "What is a constructor? Explain its rules and its types with examples.",
+   "a": "A constructor is a special member function that initialises an object automatically when it is created. Rules: same name as the class; no return type (not even void); cannot be const (but can be invoked with const objects); may not be static; may not be virtual; should be public or protected. Types: default test() (e.g. the Fibonacci class sets f0=0, f1=1 and prints 1 2 3 5 8 … 144); parameterised test(int x,int y) used as test t(7,8); copy test(const test &p) used as test t2 = t1; or test t2(t1);.",
+   "m": 10
+  },
+  {
+   "ch": 5,
+   "q": "What is a destructor? State its characteristics.",
+   "a": "A destructor is a member function that runs automatically when an object is destroyed (goes out of scope or is deleted). Its name is ~classname(); it has no arguments and no return type; a class has only one. Objects are destroyed in reverse order of construction (construct 1, 2, 3 → destroy 3, 2, 1). It is used to release resources acquired in the constructor, such as delete[] memory obtained with new[].",
+   "m": 5
+  },
+  {
+   "ch": 5,
+   "q": "Explain the this pointer.",
+   "a": "this is a hidden pointer available in every non-static member function, holding the address of the object that called the function. Members can be reached as this->x. Returning *this allows chained calls: with th& add(int v){x+=v; return *this;}, h.set(4); h.add(3).add(2); gives h.get() = 9, and this == &h is true.",
+   "m": 5
+  },
+  {
+   "ch": 5,
+   "q": "What is a friend function? Write a program in which a friend function adds the private data of two classes.",
+   "a": "A friend function is a non-member function declared inside a class with the keyword friend so that it can access the class's private data; it is called like an ordinary function and receives objects as arguments. To add private data of two classes, forward-declare class second; then declare friend int sum(first,second); in both class first (private x) and class second (private y), and define int sum(first a, second b){ return a.x + b.y; }. For x = 3 and y = 4 it prints x+y=7.",
+   "m": 10
+  },
+  {
+   "ch": 6,
+   "q": "For class B : private A with A having public f(), protected g() and private h(), state the access of f, g, h in B.",
+   "a": "f private, g private, h not accessible (private inheritance makes inherited public/protected members private)."
+  },
+  {
+   "ch": 6,
+   "q": "Write a program with Person (name) → Student (roll) → GradStudent (thesis) and print all fields.",
+   "a": "Multilevel inheritance: class Student : public Person and class GradStudent : public Student; each class prints its own members (name, roll, thesis), and the GradStudent display function calls the display functions of its bases."
+  },
+  {
+   "ch": 6,
+   "q": "Two base classes both define void show(). How do you call each from a derived object?",
+   "a": "obj.A::show(); obj.B::show();"
+  },
+  {
+   "ch": 6,
+   "q": "Why is the diamond problem a problem? Show the code that solves it.",
+   "a": "D gets two copies of A (through B and through C), so obj.display() is ambiguous. Solve it with a virtual base class:\n\n```cpp\nclass A { public: void display() { cout << \"Class A\"; } };\nclass B : virtual public A { };\nclass C : virtual public A { };\nclass D : public B, public C { };   // one shared A inside D\n```"
+  },
+  {
+   "ch": 6,
+   "q": "For class C : public A, public B with A() printing \"A\", B() printing \"B\", C() printing \"C\", what is the output of C obj; and of its destruction?",
+   "a": "A B C; destruction in reverse: ~C ~B ~A."
+  },
+  {
+   "ch": 6,
+   "q": "A base class has only Base(int). What must the derived constructor do?",
+   "a": "Call it in the initializer list: Derived(int a) : Base(a) {…}."
+  },
+  {
+   "ch": 6,
+   "q": "Explain inheritance and its advantages; write the syntax.",
+   "a": "Inheritance creates a new (derived/child) class from an existing (base/parent) class; the derived class gets the base's methods and properties plus its own, without changing the base. Syntax: class <derived_classname> : <visibility_mode> <base_classname> { … };. Advantages: code reusability (saves time), improved reliability (tested code reused), code sharing, and software can be updated by extending it.",
+   "m": 5
+  },
+  {
+   "ch": 6,
+   "q": "Explain the visibility modes with the access table.",
+   "a": "The visibility mode (public, protected or private; default private for a class) decides the access of inherited members. Base public → public / protected / private under public / protected / private inheritance. Base protected → protected / protected / private. Base private → not accessible in all modes. Access control: same-class members can use private, protected and public; derived-class members can use protected and public only; friends can use all; outside functions only public. Example: in class D : public P, using P's private pv gives \"is private within this context\"; main using pr gives \"is protected within this context\"; with private or protected inheritance main using pu gives \"is inaccessible within this context\".",
+   "m": 10
+  },
+  {
+   "ch": 6,
+   "q": "Explain the types of inheritance with diagrams and one example each.",
+   "a": "Single: one base (super_ → sub_, printing sup_a=5, sub_b=9). Multilevel: a chain A → B → C (publication → book → ebook, printing OOP in C++ Rs.450.5, 320 pages, 12 MB). Multiple: two or more bases (M3 : public M1, public M2, total() = 3 + 4 = 7). Hierarchical: several classes from one base (Shape → Tri and Rect: areas 100 and 200 for w = 10, h = 20). Hybrid: a combination of multilevel and multiple (Lecturer, Marks, Department, Student diagram). In the diagrams the arrows point from the derived class to the base class.",
+   "m": 10
+  },
+  {
+   "ch": 6,
+   "q": "What is ambiguity in multiple inheritance? How is it resolved?",
+   "a": "When two base classes have members with the same name (base1 and base2 both with int i and void disp()), an unqualified access from the derived object (d.i = 10; d.disp();) is ambiguous: the compiler reports request for member 'i' is ambiguous. It is resolved with the scope resolution operator: d.base1::i = 10; d.base2::i = 20; d.base1::disp(); d.base2::disp(); which print base1 value 10 and base2 value 20.",
+   "m": 5
+  },
+  {
+   "ch": 6,
+   "q": "Explain the virtual base class with a program.",
+   "a": "In multipath inheritance A is inherited by B and C, and both by D, so D holds two copies of A and obj.display() is ambiguous (with an int in A, sizeof(D) = 8). Declaring A as a virtual base gives D one shared copy: class A { public: void display() { cout << \"Class A\"; } }; class B : virtual public A { }; class C : virtual public A { }; class D : public B, public C { }; Now D obj; obj.display(); prints Class A. Virtual bases are also constructed first.",
+   "m": 10
+  },
+  {
+   "ch": 6,
+   "q": "Explain the order in which constructors and destructors are called in inheritance.",
+   "a": "Base constructor first, then derived; destructors in reverse (derived, then base). If no explicit call is made, the base default constructor is used; a parameterised-only base must be called in the initializer list (Derived(int a,int b) : Base(a)). With multiple bases, constructors run in the order of the class header, not the initializer list. Virtual bases are constructed first. Example: Derived o1; Derived o2(10,20); prints Base Default, Derived Default, Base Parameterized x = 10, Derived Parameterized y = 20, then Derived Destructor and Base Destructor twice. With S : public A1, virtual A2 the output is Difference is:8, Sum is:55, Product is:320.",
+   "m": 5
+  },
+  {
+   "ch": 7,
+   "q": "Write overloaded functions area for a circle (one float) and a rectangle (two floats) and state when each is chosen.",
+   "a": "float area(float r){ return 3.14159f*r*r; } is chosen for one argument; float area(float l,float b){ return l*b; } for two."
+  },
+  {
+   "ch": 7,
+   "q": "Overload the unary - for a class Point{int x,y;} so that -p negates both coordinates.",
+   "a": "Point operator-() const { return Point(-x,-y); }"
+  },
+  {
+   "ch": 7,
+   "q": "Overload == for a class Date as a member and as a friend.",
+   "a": "Member: bool operator==(const Date &d) const { return day==d.day && month==d.month && year==d.year; }. Friend: friend bool operator==(const Date&,const Date&);"
+  },
+  {
+   "ch": 7,
+   "q": "Why must = and [] be member functions?",
+   "a": "They tie the object to a specific operand and the language requires the left operand to be the object itself (the compiler supplies a default =)."
+  },
+  {
+   "ch": 7,
+   "q": "Give the output: class B{public: void f(){cout<<\"B\";}}; class D:public B{public: void f(){cout<<\"D\";}}; B *p = new D; p->f();. Change one word so that it prints D.",
+   "a": "It prints B (no virtual). Add virtual before void f() in B; it then prints D."
+  },
+  {
+   "ch": 7,
+   "q": "What is a pure virtual function? Can an abstract class have a constructor?",
+   "a": "A function declared = 0 with no body in the base class. Yes, an abstract class may have constructors and data (they run when a derived object is built)."
+  },
+  {
+   "ch": 7,
+   "q": "Differentiate overloading and overriding.",
+   "a": "Overloading: same name, different parameters, same scope, resolved at compile time. Overriding: same name and parameters in base and derived classes, resolved at run time with virtual."
+  },
+  {
+   "ch": 7,
+   "q": "Differentiate compile-time and run-time polymorphism.",
+   "a": "Compile-time: achieved by function and operator overloading; static/early binding; decided by the compiler from the argument types; needs no inheritance. Run-time: achieved by function overriding with virtual functions; dynamic/late binding; decided at run time from the object's actual class; needs inheritance and a base pointer or reference.",
+   "m": 5
+  },
+  {
+   "ch": 7,
+   "q": "Explain operator overloading with the rules and write a program that adds two complex numbers using +.",
+   "a": "Operator overloading gives standard operators an extra meaning for user-defined types: <return_type> operator <symbol> (<arguments>) { … }. Steps: create the class, declare the operator function as member or friend, define it, use it in main. Rules: only built-in operators, no new ones; arity, precedence and associativity unchanged; no default arguments except (); at least one user-defined operand; =, [], (), -> must be members; ?:, sizeof, ::, ., .*, typeid cannot be overloaded. Program: a class Complex holding the real and imaginary parts, with a member Complex operator+(const Complex &c) const that returns a new Complex whose parts are the sums of the two operands' parts, using (a + bi) + (c + di) = (a + c) + (b + d)i; with c1(3,4) and c2(1,2), c3 = c1 + c2 gives 4 + 6i.",
+   "m": 10
+  },
+  {
+   "ch": 7,
+   "q": "List the operators that cannot be overloaded.",
+   "a": "Conditional ?:, sizeof, scope resolution ::, member selector ., pointer-to-member .*, and typeid.",
+   "m": 5
+  },
+  {
+   "ch": 7,
+   "q": "Explain virtual functions and dynamic binding with an example.",
+   "a": "A virtual function is declared with virtual in the base class and redefined in derived classes; when called through a base pointer or reference, the version of the actual object runs, chosen at run time (dynamic/late binding) via a hidden pointer to the class's table of virtual functions. Example: class shape with virtual void area(), derived triangle(10,20) and rectangle(10,20); shape *s pointed at each in turn, s->area() prints area of triangle 100 and area of rectangle 200. Without virtual, a base pointer would always call the base version.",
+   "m": 10
+  },
+  {
+   "ch": 7,
+   "q": "Explain abstract classes and pure virtual functions.",
+   "a": "A pure virtual function has no body in the base and ends with = 0: virtual void area() = 0;. A class with at least one is abstract: no objects can be created (ashape s; gives cannot declare variable 's' to be of abstract type 'ashape'), but pointers to it can and classes can derive from it; a derived class must define the function or it is abstract too. Uses: extendability, reusable base classes, a blueprint for derived classes. Example: atri and arect give areas 75 and 100 through an ashape pointer.",
+   "m": 5
+  },
+  {
+   "ch": 7,
+   "q": "Explain function overriding and how the base version can be called.",
+   "a": "Overriding: a derived class defines a function with the same name, parameters and return type as a base function; a call through a derived object runs the derived version and hides the base one. The base version is reached by qualifying (derived2.Base::print(); prints Base Function), by calling Base::print(); inside the derived function (prints Derived Function then Base Function), or through a base pointer when the function is not virtual.",
+   "m": 5
+  },
+  {
+   "ch": 8,
+   "q": "Write a program that throws an exception when a number is negative and catches it.",
+   "a": "try { if(n<0) throw n; cout<<n; } catch(int e){ cout<<\"negative: \"<<e; }"
+  },
+  {
+   "ch": 8,
+   "q": "In which order should catch(int), catch(...) and catch(double) be written? Why?",
+   "a": "catch(int) and catch(double) in any order, then catch(...) last (it matches everything; handlers after it would never run)."
+  },
+  {
+   "ch": 8,
+   "q": "Write a function template smaller(T a, T b) and call it with int and double.",
+   "a": "template<class T> T smaller(T a,T b){ return a<b?a:b; } — smaller(3,5) gives 3, smaller(2.5,1.5) gives 1.5."
+  },
+  {
+   "ch": 8,
+   "q": "Write a class template Pair<T> with a function returning the larger of its two members.",
+   "a": "```cpp\ntemplate<class T> class Pair{ T a,b; public: Pair(T x,T y):a(x),b(y){} T larger(){ return a>b?a:b; } };\n```"
+  },
+  {
+   "ch": 8,
+   "q": "Differentiate a vector and an array. Name three STL algorithms.",
+   "a": "A vector can grow and shrink at run time; an array has a fixed size. Algorithms: sort, count, max_element, reverse, find."
+  },
+  {
+   "ch": 8,
+   "q": "For string s=\"ONE TWO THREE\" find s.find(\"TWO\"), s.substr(4,3), s.size().",
+   "a": "4; TWO; 13."
+  },
+  {
+   "ch": 8,
+   "q": "Write the conversion operator that converts a class Distance{int feet;} to int.",
+   "a": "operator int(){ return feet; }"
+  },
+  {
+   "ch": 8,
+   "q": "Explain exception handling with try, throw and catch, with a program.",
+   "a": "An exception is a run-time error the program can detect and handle (C++ handles synchronous ones). Steps: hit the exception, throw it, catch it, handle it. The try block contains code that may detect and throw (throw exception;); the following catch(type arg) blocks receive and handle it; control jumps from the throw to the matching catch and the rest of the try block is skipped. Program: read a and b, x = a − b; inside try, if x != 0 print a/x else throw(x); catch(int i) prints the exception. For a = 10, b = 5 it prints Result(a/x)=2 then End; for a = 10, b = 10 it prints Exception caught: x=0 then End.",
+   "m": 10
+  },
+  {
+   "ch": 8,
+   "q": "Explain multiple catch statements and catch-all with an example.",
+   "a": "A try block can be followed by several catch blocks; the one whose parameter type matches the thrown type runs (no implicit conversion). catch(...) catches any exception and must be last. Example: test(x) throws an int for x = 1, a char for x = 0, a double for x = −1; with catch(char), catch(int), catch(double): test(1) prints catch an integer, test(0) Catch a character, test(-1) catch a double, test(2) End of try block, each followed by End of try-catch system.",
+   "m": 5
+  },
+  {
+   "ch": 8,
+   "q": "What are templates? Explain function templates and class templates.",
+   "a": "A template writes a single function or class for a family of similar functions or classes generically; the compiler creates a version for each type used. Function template: template <class T> T functionname(T args) { … }, e.g. maxi(x,y) returning (x>y)?x:y gives 19, 6.7 and B for (17,19), (1.5,6.7), ('A','B'); templates can be overloaded (display(T a) and display(T a,int x)). Class template: template <class T> class name { T a, b; … }; instantiated as name<int> ob1; name<float> ob2;. Example samp<int>(3,4) prints Sum=7 and samp<float>(1.5,2.25) prints Sum=3.75. Member functions outside the class need template<class T> ret classname<T>::function(…).",
+   "m": 10
+  },
+  {
+   "ch": 8,
+   "q": "Explain the three components of the STL with the classification of containers.",
+   "a": "Containers store data in a specific way; iterators are generalised pointers that move through containers; algorithms (sort, count, max_element, …) work on iterator ranges. Containers: sequence (array, vector, queue, deque, forward_list, list), associative (set, multiset, map, multimap), unordered associative (unordered_set, unordered_multiset, unordered_map, unordered_multimap). Example: vector<int> numbers{1,2,3,4,5}; push_back(6) gives size 6, first 1, last 6; sorting with greater<int>() gives 6 5 4 3 2 1; a map keeps keys sorted and a set keeps unique sorted values (1 3 5).",
+   "m": 10
+  },
+  {
+   "ch": 8,
+   "q": "Explain any five operations of the string class with examples.",
+   "a": "Concatenate: \"Hello\" + \"World\" = HelloWorld (size 10). Swap: s1.swap(s2) turns New, Delhi into Delhi, New. Insert: with s1=\"12345\", s1.insert(4,\"abcde\") gives 1234abcde5. Erase: s1.erase(4,5) gives back 12345. Replace: s2=\"abcde\", s2.replace(1,3,\"12345\") gives a12345e. Find and substring: in \"ONE TWO THREE FOUR\", find(\"TWO\") = 4, find_last_of('R') = 17, substr(4,3) = TWO. Positions count from 0.",
+   "m": 5
+  },
+  {
+   "ch": 8,
+   "q": "Explain the three types of data conversion in C++ with examples.",
+   "a": "Basic → class: a one-argument constructor of the basic type, e.g. data(float m){x=2;f=m;} so z=1; gives x= 2 f= 1. Class → basic: a casting operator operator typename() with no return type or argument, e.g. operator int(){return x;} and operator float(){return f;} so after a=5.5; int j=a; float f=a; gives j= 2 f= 5.5. Class → class: a conversion operator in the source class or an assignment/constructor in the destination class, e.g. hours with void operator=(minutes x){ h = x.getmin()/60; } so hr = min; with 240 minutes gives Hours = 4.",
+   "m": 10
+  }
+ ]
+}

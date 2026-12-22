@@ -1,0 +1,1994 @@
+{
+ "code": "BACSE106",
+ "name": "Operating Systems",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Introduction to Operating Systems",
+   "items": [
+    "What is an operating system?",
+    "Computer-system components",
+    "Why we need an operating system",
+    "Resource allocator and control program",
+    "Computer startup",
+    "The Linux kernel and shell",
+    "The kernel",
+    "The shell",
+    "Shell versus kernel"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "OS Structures and Types of Systems",
+   "items": [
+    "Operating-system structures",
+    "Monolithic structure",
+    "Layered structure",
+    "Microkernel structure",
+    "Modular structure",
+    "Comparison of OS structures",
+    "Mainframe systems",
+    "Batch systems",
+    "Multiprogrammed systems",
+    "Time-sharing systems",
+    "Desktop systems",
+    "Multiprocessor systems",
+    "Distributed systems",
+    "Clustered systems",
+    "Real-time systems",
+    "Handheld systems",
+    "Migration of OS concepts and features"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "System Calls",
+   "items": [
+    "What are system calls?",
+    "System-call implementation",
+    "API – system call – OS relationship",
+    "System-call parameter passing",
+    "Types of system calls",
+    "Process control",
+    "File management and device management",
+    "Information maintenance and communication",
+    "Protection",
+    "Windows and Unix equivalents"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Processes and Inter-Process Communication",
+   "items": [
+    "Process concept",
+    "Layout of a process in memory",
+    "Process state",
+    "Process timing parameters",
+    "Exponential averaging",
+    "Scheduling worked examples",
+    "Process control block (PCB)",
+    "Process scheduling and queues",
+    "Context switch",
+    "Cooperating processes and IPC",
+    "The producer–consumer problem",
+    "Shared-memory solution (bounded buffer)",
+    "Using a counter to use all slots",
+    "Message-passing IPC"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Memory Management",
+   "items": [
+    "Background",
+    "Memory protection: base and limit registers",
+    "Address binding",
+    "Logical and physical address spaces",
+    "Memory-management unit (MMU)",
+    "Dynamic loading and linking",
+    "Contiguous memory allocation",
+    "Relocation and limit registers",
+    "Variable-partition allocation and placement algorithms",
+    "Fragmentation and compaction",
+    "Segmentation",
+    "Paging",
+    "Internal fragmentation in paging",
+    "Implementing the page table; the TLB",
+    "Effective access time (EAT)",
+    "Memory protection in paging; shared pages",
+    "Structure of the page table",
+    "Hierarchical (two-level) paging",
+    "Hashed page tables",
+    "Inverted page table",
+    "Swapping",
+    "Context-switch time with swapping"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Disk Storage, RAID and Hamming Code",
+   "items": [
+    "Types of external (secondary) storage",
+    "Storage hierarchy",
+    "Magnetic disk (hard disk drive)",
+    "Read and write mechanisms",
+    "Data organisation and formatting",
+    "Constant angular velocity (CAV) and multiple-zone recording",
+    "Disk performance",
+    "Worked numerical examples",
+    "RAID",
+    "RAID 0 — striping",
+    "RAID 1 — mirroring",
+    "RAID 2 — bit-level striping with Hamming ECC",
+    "RAID 3 — bit-interleaved parity",
+    "RAID 4 — block-level striping with a parity disk",
+    "RAID 5 — distributed parity",
+    "RAID 6 — dual parity",
+    "RAID 10 (1+0) — mirror plus stripe",
+    "RAID summary",
+    "Hamming code",
+    "Hamming (7,4) layout",
+    "Error detection and correction"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "ch": 1,
+   "title": "What an operating system is and why we need one",
+   "body": "# Definition\nAn **operating system (OS)** is a program that manages the computer hardware. It acts as an **intermediary** between a user of a computer and the computer hardware.\n\nExamples named in the course: Windows, Linux, macOS, Android, iOS, Debian, Ubuntu, FreeRTOS and BlackBerry OS.\n\n# Goals of an operating system\n- Execute user programs and make solving user problems easier.\n- Make the computer system convenient to use.\n- Use the computer hardware in an efficient manner.\n- Allow sharing of hardware and software resources.\n- Make application software portable and versatile.\n- Provide security and protection among user programs.\n- Improve overall system reliability.\n\n# The four components of a computer system\n- **Hardware** — provides the basic computing resources (CPU, memory, I/O devices).\n- **Operating system** — controls and coordinates the use of hardware among applications and users (Windows, Linux).\n- **Application programs** — define how system resources are used to solve users' problems (word processors, compilers, web browsers, database systems, video games).\n- **Users** — people, machines or other computers that use the system.\n\nLayering to remember: users → application programs → operating system → hardware. The OS is the only layer that talks to the hardware directly on behalf of everyone else.\n\n# Why do we need an OS?\nThe argument is built in steps:\n- A computer has a set of common resources (hardware, network).\n- Many applications (browser, chat client, mail client …) all need those resources.\n- Letting each application manage the hardware itself does not scale, so we need a clean way to let applications use these resources.\n- Approach: find the functions every application needs (device read/write, file system, communication, output control), delegate them to **one layer**, and export a **standard interface** to applications.\n\n**Summary:** the OS is that shared layer — it implements the common functions once and presents one standard interface to all applications.",
+   "kp": [
+    "OS = program that manages hardware; intermediary between user and hardware.",
+    "Four components: hardware, operating system, application programs, users.",
+    "Layering: users → applications → OS → hardware.",
+    "The OS implements common functions once and exports a standard interface.",
+    "Goals include convenience, efficiency, sharing, portability, protection and reliability.",
+    "The OS is not \"the GUI\"."
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Resource allocator, control program, kernel and computer startup",
+   "body": "# Two key views of the OS\n- **Resource allocator** — manages and distributes hardware and software resources (CPU time, memory, I/O devices, storage). It resolves competing requests so that use is efficient and fair.\n- **Control program** — oversees the execution of programs and enforces rules to prevent errors, conflicts and improper use of the computer.\n\n# No universally agreed definition\nDifferent vendors and authors include different components under \"OS\". A practical working definition: **the collection of software delivered by a vendor when you install an operating system**. Its contents vary widely.\n\n# Kernel, system programs, application programs\n- **Kernel** — \"the fundamental program that is always running on the computer\". It manages hardware interactions and provides core services such as process scheduling, memory management and device control.\n- **System programs** — tools and utilities that support or extend OS functionality.\n- **Application programs** — software that directly serves user needs (browsers, editors).\n\nEverything outside the kernel is either a system program or an application program.\n\n# Computer startup\nThe **bootstrap program** runs when the computer powers on or reboots. It is stored in ROM, EPROM or similar non-volatile memory, collectively called **firmware**. It performs initial hardware checks and set-up, locates the OS on disk, loads the kernel into memory and transfers control to it.\n\nStartup sequence:\n- 1. The bootstrap program runs from firmware (ROM).\n- 2. The OS kernel is loaded from disk into memory.\n- 3. The operating system begins executing (on the CPU) and takes control of the system.",
+   "kp": [
+    "Resource allocator: distributes CPU time, memory, I/O and storage efficiently and fairly.",
+    "Control program: oversees program execution, prevents errors and misuse.",
+    "Kernel = the one program always running; does scheduling, memory and device control.",
+    "Outside the kernel: system programs + application programs.",
+    "Bootstrap lives in firmware (ROM/EPROM); the kernel is loaded from disk.",
+    "Startup: bootstrap (firmware) → kernel loaded from disk to memory → OS runs."
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "The Linux kernel and the shell",
+   "body": "# The kernel\nThe kernel is the core component of the OS. It has complete control over the system's hardware and manages all interactions between hardware and software.\n\nResponsibilities of the Linux kernel: **file management, process management, I/O management, memory management and device management**.\n\n**Common misconception:** Linus Torvalds did not create the whole Linux operating system; he developed the **Linux kernel**. A complete Linux system = Linux kernel + GNU system utilities and libraries + additional tools and scripts.\n\n# The shell\nA **shell** is a user-level program that provides an interface for users to access OS services.\n- **Command-line interpreter** — in Linux and Unix-like systems it gives a CLI to the kernel.\n- **Translator** — accepts human-readable commands and converts them into low-level requests the kernel understands.\n- **Command executor** — runs commands typed by the user or read from scripts.\n- Starts automatically when a user logs in or opens a terminal session.\n\nTypes of shells: command-line (Bash, Zsh, Ksh, Fish) and graphical (GNOME Shell, KDE Plasma).\n\n# Shell versus kernel\n- **Definition:** kernel = core of the OS that manages resources; shell = interface that lets users interact with the OS.\n- **Role:** kernel controls hardware, processes, memory and devices; shell accepts commands and sends them to the kernel.\n- **Position:** kernel sits between hardware and the shell/user processes; shell sits between the user and the kernel.\n- **Mode:** kernel runs in kernel (privileged) mode; shell runs in user mode.\n- **Functionality:** kernel — resource management, scheduling, I/O control, security; shell — command interpretation, script execution, user interaction.\n- **Visibility:** kernel is not directly visible to users; shell is used directly through a CLI or GUI.\n- **Types:** kernel has no end-user types (architectures: monolithic, microkernel …); shells are many (Bash, Zsh, C shell, Korn shell, Fish, graphical shells).\n- **Starts:** kernel at system boot; shell when a user logs in or opens a terminal.\n- **Dependency:** the OS cannot function without the kernel; the shell depends on the kernel to execute commands.\n\n**Exam tip:** \"Which runs in privileged mode?\" → kernel. \"Which can you replace with another version while the system keeps running?\" → the shell.",
+   "kp": [
+    "Linux kernel handles file, process, I/O, memory and device management.",
+    "Torvalds wrote the kernel; Linux system = kernel + GNU utilities/libraries + tools.",
+    "Shell = user-level program: command interpreter, translator, command executor.",
+    "Shell types: CLI (Bash, Zsh, Ksh, Fish) and graphical (GNOME Shell, KDE Plasma).",
+    "Kernel: privileged mode, starts at boot. Shell: user mode, starts at login.",
+    "Linux (kernel) ≠ a Linux distribution; shell ≠ kernel."
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "The four OS structures",
+   "body": "The four primary structural models are **monolithic, layered, microkernel and modular**.\n\n# Monolithic\nA single large kernel contains all core services (process management, memory management, file system, device drivers). All components share **one address space** in kernel mode; tight integration; direct system-call handling.\n- Advantages: high performance, fast execution, low communication overhead.\n- Disadvantages: hard to maintain and debug; a single fault can crash the whole system; poor modularity.\n- Examples: traditional UNIX, early Linux.\n\n# Layered\nThe OS is organised into layers, each built on the one below (layer 0 = hardware, layer N = user interface); each layer uses services of lower layers.\n- Advantages: easy to design, test and debug; well-defined interfaces.\n- Disadvantages: performance overhead; difficult to define strict layer boundaries.\n- Examples: THE OS; Windows NT (partially layered).\n\n# Microkernel\nA minimal kernel holds only essentials — **basic scheduling, memory management and IPC**. Device drivers, file systems and network services run in **user space**.\n- Advantages: high reliability and security; easier to extend and maintain; fault isolation.\n- Disadvantages: higher overhead because of IPC; more complex communication.\n- Examples: Minix 3, QNX; macOS (hybrid microkernel).\n\n# Modular\nA core kernel plus **dynamically loadable modules** that can be added or removed at run time — monolithic speed with microkernel flexibility.\n- Advantages: easy maintenance and updates; scalable; good performance.\n- Disadvantages: modules run in kernel mode, so they can still crash the system; interfaces need careful design.\n- Examples: modern Linux, Solaris.\n\n# Comparison (monolithic / layered / microkernel / modular)\n- Performance: very high / moderate / lower (IPC) / high.\n- Reliability: low / moderate / high / high.\n- Flexibility: low / moderate / high / high.\n- Maintenance: difficult / easier / easy / easy.\n- Fault isolation: weak / moderate / strong / strong.\n\nNote: the slides' table rates modular fault isolation \"strong\", yet a faulty module running in kernel mode can still bring the kernel down.",
+   "kp": [
+    "Monolithic: one kernel, one address space — fast but one bug can crash everything.",
+    "Layered: layer n uses layer n−1; easy to debug, but layer overhead.",
+    "Microkernel: kernel = scheduling + memory + IPC; other services in user space.",
+    "Microkernel: fast to fix, slower to run; monolithic: the reverse.",
+    "Modular: core + loadable modules (Linux, Solaris); modules still run in kernel mode.",
+    "Examples: UNIX (monolithic), THE OS (layered), Minix 3/QNX (microkernel)."
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Mainframe, batch, multiprogrammed and time-sharing systems",
+   "body": "# Mainframe systems\nRobust, high-performance, multitasking, multi-user platforms for massive numbers of transactions, concurrent users and devices. They target large commercial and scientific workloads and reduce overhead by **batching similar jobs**.\n- **Automatic job sequencing:** the OS transfers control from one job to the next without manual intervention — considered the **first form of a basic OS**.\n- **Resident monitor:** the monitor has initial control; control passes to the running job; when the job finishes, control returns to the monitor.\n\nEvolution: simple batch → multiprogrammed → time-sharing.\n\n# Batch systems\n- Users did not interact directly; they prepared a **job** (program + data + control information) and gave it to an operator.\n- The OS sequenced jobs automatically; operators batched similar jobs to improve throughput.\n- Jobs wait in a queue in arrival order (FCFS); no job starts until the previous one finishes; output arrives only after all earlier jobs complete.\n- Weakness: the CPU often sat idle while waiting for I/O.\n- Memory layout: the OS plus a single user-program area.\n\n# Multiprogrammed systems\nSeveral programs are kept in main memory at once; the OS picks one, and when it must wait for I/O the CPU **switches to another job**. Goal: **maximise CPU utilisation**.\n- Benefits: higher CPU utilisation, better throughput, better use of CPU and I/O devices.\n- OS features needed: **I/O management, memory management, CPU scheduling, device allocation**.\n- The slide figure shows the OS and jobs 1–4 in a 512K memory.\n\n# Time-sharing systems\nA logical extension of multiprogramming that allows **interactive** use by many users.\n- The CPU switches rapidly between jobs so each user feels they have the machine alone.\n- Uses CPU scheduling and multiprogramming to give each user small timed portions of the CPU.\n- Jobs are swapped in and out of memory to and from disk.\n- When a command finishes, the OS immediately waits for the user's next control statement; the system must be available on demand.\n\nPrinciple: time-sharing = multiprogramming + fast CPU scheduling for interactivity.",
+   "kp": [
+    "Automatic job sequencing in mainframes = the first basic OS.",
+    "Resident monitor: control → job → back to monitor.",
+    "Batch: jobs collected into batches, run FCFS, no user interaction; CPU idles on I/O.",
+    "Multiprogramming keeps the CPU busy by switching when a job waits for I/O.",
+    "Multiprogramming needs I/O mgmt, memory mgmt, CPU scheduling, device allocation.",
+    "Time-sharing = multiprogramming + fast CPU scheduling for interactive users."
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Desktop, multiprocessor, distributed and clustered systems",
+   "body": "# Desktop systems\nPersonal computers for **single-user** access, with keyboards, mice, displays and small printers. They aim at convenience and responsiveness and can adopt techniques from larger OSes; since one person uses them, fewer protection and CPU-sharing mechanisms are needed. They run Windows, macOS, UNIX or Linux.\n\n# Multiprocessor systems\nAlso called **parallel** or **tightly coupled** systems: two or more CPUs in close communication, sharing the system bus, clock and sometimes memory and peripherals. Suited to high-performance computing, real-time applications and fault-tolerant systems.\n- Advantages: increased throughput, economy of scale (shared resources), enhanced reliability (one CPU failing does not bring down the system).\n- **Symmetric multiprocessing (SMP):** each processor runs an identical copy of the OS; copies communicate as needed; supported by most modern OSes. Figure: several CPUs sharing one memory.\n- **Asymmetric multiprocessing:** each processor gets a specific task; a **master** processor schedules and allocates work to **slave** processors; more common in extremely large systems (SunOS version 4 is the slides' example).\n\n# Distributed systems\nMultiple independent processors work together and share tasks. A **loosely coupled** system: each processor has its own local memory and they communicate through networks (high-speed buses, LAN/WAN).\n- Advantages: resource sharing (files, devices, data, services), higher performance through load sharing, reliability and fault tolerance, enhanced communication.\n- Need networking infrastructure; may be **client–server** or **peer-to-peer**.\n\n# Clustered systems\nTwo or more systems connected so that they share storage and work together, for **high reliability and availability** — another machine takes over when one fails.\n- **Asymmetric clustering:** one server is active and runs the application; others stay on standby and only monitor it; if it fails, a standby becomes active.\n- **Symmetric clustering:** all N servers run applications and monitor each other — more efficient (no idle servers), giving both load sharing and failover.\n\n**Common confusion:** asymmetric multiprocessing (master/slave CPUs) ≠ asymmetric clustering (active/standby servers).",
+   "kp": [
+    "Desktop: single-user, convenience and responsiveness, fewer protection mechanisms.",
+    "Multiprocessor = parallel = tightly coupled: shared bus, clock, often memory.",
+    "SMP: identical OS copy on each CPU; asymmetric: master allocates work to slaves.",
+    "Distributed = loosely coupled: own local memory, communicate over a network.",
+    "Asymmetric cluster: one active + standby; symmetric cluster: all active, monitor each other.",
+    "Redundancy (multiprocessor, cluster, distributed) improves reliability."
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Real-time and handheld systems; migration of OS concepts",
+   "body": "# Real-time systems\nA real-time system must respond to inputs within strict, predefined time limits. **Correctness depends on both the output and the time at which it is produced.** Uses: scientific experiments, medical imaging, industrial control, flight control, display and monitoring systems.\n\n- **Hard real-time:** critical tasks are guaranteed to complete on time; missing a deadline is catastrophic. Secondary storage is often limited or absent (data kept in short-term memory or ROM). Not compatible with time-sharing and not supported by general-purpose OSes. Examples: flight control, medical monitoring, airbag control.\n- **Soft real-time:** fast but not strictly guaranteed response; missing a deadline is undesirable but not fatal. Can be integrated with time-sharing systems; limited utility in robotics or industrial control. Examples: online databases, multimedia, computer games.\n\n# Handheld systems\nAlso called personal digital assistants (PDAs); most modern handhelds (smartphones, cellular phones) can connect to the Internet. Limitations: **limited memory, slow processors, small display screens**.\n\n# Migration of OS concepts and features\nIdeas first developed for large systems migrated to smaller ones (timeline 1950–2025):\n- **Mainframes:** no software → resident monitors → batch processing, compilers (1950s–60s); MULTICS — time-shared, multiuser, secure (1970s); UNIX — networking, multiprocessing, distributed systems (1980s–90s); virtualization, cloud back-end, AI workload balancing (2000–2025).\n- **Minicomputers:** resident monitors → time-shared, multiuser (1960s–70s); UNIX migration, networking, multiprocessor support (1980s–90s); embedded industrial systems, Linux variants, real-time OS, edge computing (2000–2025).\n- **Desktops:** standalone MS-DOS, early Windows, Mac (1970s–80s); multiuser (Windows NT, Linux) and LAN/WAN (1990s); GUIs, multimedia, USB plug-and-play, multi-core (2000s); virtualization, cloud, security hardening (2010s); containers (Docker, Kubernetes), on-device AI, WSL (2020s).\n- **Handhelds:** early PDAs with no multitasking (1990s–2000s); iOS and Android with touch UI and app sandboxing (2007 on); 4G, Wi-Fi, cloud sync, app stores, biometrics (2010s); AI features, 5G/6G, IoT, AR/XR, foldables (2020s).\n\nFeatures that migrated across all platforms: **virtualization, networking, multiprocessing and security**.",
+   "kp": [
+    "Real-time correctness = right answer AND on time.",
+    "Hard real-time: deadline miss is catastrophic (airbag, flight control).",
+    "Soft real-time: deadline miss undesirable, not fatal (multimedia, games).",
+    "Hard real-time cannot be mixed with time-sharing; soft real-time can.",
+    "Handheld limits: limited memory, slow processors, small screens.",
+    "Features migrate from large to small systems: virtualization, networking, multiprocessing, security."
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "What system calls are and how they are implemented",
+   "body": "# Definition\n**System calls** provide the interface between user programs and the services offered by the operating system. They are the only controlled doorway from a user program into the kernel.\n- Usually written in high-level languages such as C or C++.\n- Programs normally reach them through a high-level **API** rather than calling them directly.\n- Common APIs: **Win32 API** (Windows), **POSIX API** (UNIX-like: Linux, macOS), **Java API** (programs in the JVM).\n- Example: `read()` lets an application request data from a file or device; the OS fetches data from storage into memory. Execution transfers to kernel mode while the call runs.\n\n# Implementation\n- Each system call has a **unique number**; the system-call interface keeps a **table indexed by these numbers**.\n- The interface identifies the requested call, transfers control to the kernel, runs the service and returns status and results.\n- The caller need not know how the call is implemented; it only follows the API and understands the behaviour and return values.\n- Most OS-specific details are hidden by the API; calls are normally invoked through run-time support libraries supplied with the compiler (library routines such as the C library wrap the actual call).\n\nSummary: system calls give a clean and secure interface between user programs and the kernel.\n\n# API – system call – OS relationship (tracing `open()`)\n- 1. The user application (user mode) calls an API function such as `open()`. Direct hardware access is not allowed in user mode.\n- 2. The system-call interface identifies the service by its **system-call number** and switches the CPU from **user mode to kernel mode**.\n- 3. The kernel runs the real implementation of `open()`, safely accessing hardware and resources.\n- 4. The kernel returns the result or status, control switches **back to user mode**, and the application resumes.\n\n**Common confusion:** an API is not the same thing as a system call — the API is the library interface the program uses; the system call is the kernel entry it leads to.",
+   "kp": [
+    "System call = interface between user programs and OS services.",
+    "Programs use APIs: Win32, POSIX, Java API.",
+    "Each call has a unique number that indexes the system-call table.",
+    "Path: API → system-call interface (table[number]) → kernel routine → return.",
+    "Mode switch: user → kernel on entry, back to user on return.",
+    "Caller needs the API contract, not the implementation."
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Passing parameters to system calls",
+   "body": "Identifying the call is not enough: most calls need parameters, and their type and number depend on the OS and on the call. Three methods are used.\n\n# 1. Registers (simplest)\n- Parameters are placed directly in CPU registers.\n- Fast and efficient.\n- Limited by the number of registers available.\n\n# 2. Memory block / table\n- Parameters are stored in a block or table in memory, and the **address of the block is passed in a register**.\n- Supports more parameters.\n- Used by **Linux and Solaris**.\n- Figure 3.2: the user program loads the table's address X into a register and executes system call 13; the OS uses the parameters from table X in the code for call 13.\n\n# 3. Stack\n- The program **pushes** parameters onto the stack; the OS **pops** them off.\n- No limit on the number or size of parameters.\n\n# Takeaway\nRegisters are fastest but limited; the memory-block and stack methods are flexible and scalable, and modern OSes commonly use the block or stack method.\n\n# Worked reasoning (practice question)\nA call needs 12 parameters but the CPU has only 6 free registers. Use the **memory block/table** method (address passed in a register) or the **stack** method; neither is limited by the register count, unlike the register method.",
+   "kp": [
+    "Three methods: registers, memory block/table, stack.",
+    "Registers: fastest but limited by the number of registers.",
+    "Block/table: parameters in memory, block address passed in a register.",
+    "Linux and Solaris use the memory-block method.",
+    "Stack: program pushes, OS pops — no limit on number or size.",
+    "Modern OSes commonly use the block or stack method."
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "The six types of system calls",
+   "body": "System calls fall into six major categories (this guide follows the six-category \"Types of System Calls\" slides).\n\n# 1. Process control\nCreate, manage and terminate processes. Examples: `fork()`, `exec()`, `exit()`, `wait()`, `kill()`, `getpid()`.\n- Create/terminate/abort; load and execute programs.\n- Get and set process attributes (PID, priority, state, permissions).\n- Synchronisation: wait for time or an event, signal an event.\n- Memory management: allocate, free, dump memory on error.\n- Debugging support (single-step); concurrency control (locks to prevent race conditions).\n- One line: they manage the life cycle, execution, synchronisation and resources of processes.\n- Reminder: `fork()` creates; `exec()` replaces the program; `wait()` waits for a child; `exit()` ends. After a successful `fork()` there are **2** processes (parent and child).\n\n# 2. File management\nCreate, open, read, write, delete files; reposition the file pointer; get/set attributes (permissions, size, ownership). Examples: `open()`, `read()`, `write()`, `close()`, `lseek()`, `unlink()`.\n\n# 3. Device management\nRequest and release devices, read/write device data, reposition device pointers, get/set device attributes, logically attach or detach devices. Examples: `ioctl()`, `read()`, `write()`.\nQuick difference: file management works on files on disk; device management works on hardware devices (printers, disks, keyboards). `read()`/`write()` serve both.\n\n# 4. Information maintenance\nGet/set system time and date, system data, and process, file or device attributes. Examples: `getpid()`, `alarm()`, `time()`, `gettimeofday()`, `uname()`.\n\n# 5. Communication\nCreate and delete connections; send and receive messages (message-passing model, by host or process name, typically client–server) or create and access shared regions (shared-memory model); transfer status information; attach and detach remote devices. Examples: `pipe()`, `socket()`, `send()`, `recv()`, `connect()`, `shmget()`, `shmat()`.\n\n# 6. Protection\nControl access to files, devices and memory; get/set permissions for users and groups; allow or deny access; enforce authentication and authorisation. Examples: `chmod()` (change permissions), `chown()` (change ownership), `umask()` (default permission mask), `setuid()`, `access()` (check access rights). Protection calls support multi-user OSes.\n\n**Source note:** categories overlap across slides — e.g. `getpid()` appears under process control and information maintenance; `chmod()` under information maintenance and protection; `alarm()`/`gettimeofday()` once under device management.",
+   "kp": [
+    "Six categories: process control, file mgmt, device mgmt, information maintenance, communication, protection.",
+    "Process control: fork(), exec(), exit(), wait(), kill(), getpid().",
+    "File: open(), read(), write(), close(), lseek(), unlink().",
+    "Device: ioctl(), read(), write(). Info: getpid(), alarm(), time(), uname().",
+    "Communication: pipe(), socket(), send(), recv(), shmget(), shmat().",
+    "Protection: chmod(), chown(), umask(), setuid(), access().",
+    "After a successful fork() there are 2 processes."
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Windows and Unix equivalents",
+   "body": "The same six categories exist on both Windows and Unix, with different call names.\n\n# Process control\n- Windows: `CreateProcess()`, `ExitProcess()`, `WaitForSingleObject()`\n- Unix: `fork()`, `exit()`, `wait()`\n\n# File management\n- Windows: `CreateFile()`, `ReadFile()`, `WriteFile()`, `CloseHandle()`\n- Unix: `open()`, `read()`, `write()`, `close()`\n\n# Device management\n- Windows: `SetConsoleMode()`, `ReadConsole()`, `WriteConsole()`\n- Unix: `ioctl()`, `read()`, `write()`\n\n# Information maintenance\n- Windows: `GetCurrentProcessID()`, `SetTimer()`, `Sleep()`\n- Unix: `getpid()`, `alarm()`, `sleep()`\n\n# Communications\n- Windows: `CreatePipe()`, `CreateFileMapping()`, `MapViewOfFile()`\n- Unix: `pipe()`, `shm_open()`, `mmap()`\n\n# Protection\n- Windows: `SetFileSecurity()`, `InitializeSecurityDescriptor()`, `SetSecurityDescriptorGroup()`\n- Unix: `chmod()`, `umask()`, `chown()`\n\n# Handy pairs to memorise\n- `fork()` ↔ `CreateProcess()`\n- `read()` ↔ `ReadFile()`\n- `chmod()` ↔ `SetFileSecurity()`\n- `pipe()` ↔ `CreatePipe()`\n- `getpid()` ↔ `GetCurrentProcessID()`\n\n# Classification drill (from the practice set)\n`fork()` → process control; `lseek()` → file management; `ioctl()` → device management; `pipe()` → communication; `chown()` → protection; `gettimeofday()` → information maintenance.",
+   "kp": [
+    "fork() ↔ CreateProcess(); exit() ↔ ExitProcess(); wait() ↔ WaitForSingleObject().",
+    "open/read/write/close ↔ CreateFile/ReadFile/WriteFile/CloseHandle.",
+    "ioctl() ↔ SetConsoleMode(); getpid() ↔ GetCurrentProcessID().",
+    "pipe() ↔ CreatePipe(); shm_open()/mmap() ↔ CreateFileMapping()/MapViewOfFile().",
+    "chmod()/umask()/chown() ↔ SetFileSecurity() and security-descriptor calls.",
+    "lseek() is file management; ioctl() is device management."
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Process concept, memory layout and process states",
+   "body": "# Process vs program\nAn OS executes many programs (batch jobs, user programs or tasks); **job** and **process** are used interchangeably.\n- **Process** — a program in execution; execution proceeds sequentially.\n- **Program** — a passive entity (a set of instructions) stored on disk as an executable file. A program becomes a process when its executable is loaded into memory.\n- One program can give many processes (several users running the same editor), each with its own execution context.\n- A process is started by GUI actions, command-line execution, scripts or system calls.\n\nA process has: a **text section** (code), the **program counter and CPU registers** (current activity), a **stack**, a **data section** and a **heap**.\n\n# Layout of a process in memory (four sections)\n- **Text (code)** — executable instructions (low addresses).\n- **Data** — global and static variables (initialised and uninitialised; the C layout splits this into initialised data and BSS).\n- **Heap** — dynamically allocated memory (`malloc`, `new`); **grows upward**.\n- **Stack** — function parameters, return addresses, local variables; **grows downward** from high addresses.\nThe stack and heap grow toward each other.\n\n# Process states\n- **New** — being created.\n- **Ready** — waiting to be assigned to the CPU.\n- **Running** — instructions are being executed.\n- **Waiting (blocked)** — waiting for an event (I/O completion, a signal, a resource).\n- **Terminated** — finished; resources released.\n\n# Transitions\n- new → ready (admitted)\n- ready → running (scheduler dispatch)\n- running → ready (interrupt, e.g. time slice expires)\n- running → waiting (I/O or event wait)\n- waiting → ready (I/O or event completion)\n- running → terminated (exit)\n\n**Exam tip:** only a ready process can be dispatched. Running → waiting happens on an **I/O request**; pre-emption sends a process to **ready**, not waiting. A process is in exactly one of the five states at any instant.",
+   "kp": [
+    "Process = program in execution (active); program = passive file on disk.",
+    "Sections: text, data, heap, stack; heap grows up, stack grows down.",
+    "Five states: new, ready, running, waiting, terminated.",
+    "Running → waiting on an I/O request; running → ready on an interrupt/time slice.",
+    "Only a ready process can be dispatched to the CPU.",
+    "\"Compiling\" is not a process state."
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Timing parameters, exponential averaging and scheduling examples",
+   "body": "# Timing parameters\n- **Arrival time (AT)** — when the process enters the ready queue.\n- **Burst time (BT)** — total CPU time required.\n- **Completion time (CT)** — when it finishes.\n- **Turnaround time (TAT)** — total time in the system.\n- **Waiting time (WT)** — total time waiting in the ready queue.\n\n```\nTAT = CT − AT\nWT  = TAT − BT      (so TAT = WT + BT)\nAverage = sum over processes / number of processes\n```\nExample: AT 3, BT 6, CT 20 → TAT = 17, WT = 11.\n\n# Exponential averaging (predicting the next CPU burst)\n```\nτₙ₊₁ = α·tₙ + (1 − α)·τₙ ,   0 ≤ α ≤ 1\n```\nτₙ₊₁ = predicted next burst, tₙ = most recent actual burst, τₙ = previous prediction, α = weight.\n- α = 1: prediction = last actual burst (history ignored).\n- α = 0: prediction = previous prediction (recent burst ignored).\n- Simple and smooth, useful in time-sharing; needs a good α and fails if behaviour is very unpredictable.\n\nWorked example: τ₀ = 10, α = 0.5, bursts 6, 8, 12 → τ₁ = 3 + 5 = 8; τ₂ = 4 + 4 = 8; τ₃ = 6 + 4 = 10.\n\n# FCFS vs SJF (all arrive at 0)\nJ1 = 15, J2 = 8, J3 = 10, J4 = 3.\n- FCFS order 15, 8, 10, 3 → waits 0, 15, 23, 33 → average 71/4 = **17.75**.\n- SJF order 3, 8, 10, 15 → waits 0, 3, 11, 21 → average 35/4 = **8.75**.\nRunning the short job first more than halves the average wait. (Convoy effect: a long process delays short ones.)\n\n# SRTF (pre-emptive SJF) examples\n- GATE-CS-2011: P0 (0, 9), P1 (1, 4), P2 (2, 9). Gantt: P0 0–1, P1 1–5, P0 5–13, P2 13–22. WT = 4, 0, 11 → average **5.0 ms**.\n- P1 (0, 5), P2 (1, 3), P3 (2, 3), P4 (4, 1). Gantt: P1 0–1, P2 1–4, P4 4–5, P3 5–8, P1 8–12. TAT = 12, 3, 6, 1 → average **5.5**.\n- GATE-CS-2007: P1 (AT 0, BT 20), P2 (15, 25), P3 (30, 10), P4 (45, 15). P2 runs 20–30, P3 30–40, P2 40–55 → WT of P2 = 55 − 15 − 25 = **15**.\n- Slide quiz: P1 (0, 7), P2 (2, 4), P3 (4, 1), P4 (5, 4). Gantt: P1 0–2, P2 2–4, P3 4–5, P2 5–7, P4 7–11, P1 11–16 → CT of P1 = **16**.",
+   "kp": [
+    "TAT = CT − AT; WT = TAT − BT; TAT = WT + BT.",
+    "τₙ₊₁ = α·tₙ + (1 − α)·τₙ; α = 1 uses last burst, α = 0 uses old guess.",
+    "τ₀ = 10, α = 0.5, bursts 6, 8, 12 → τ₁ = 8, τ₂ = 8, τ₃ = 10.",
+    "FCFS 17.75 vs SJF 8.75 for jobs 15, 8, 10, 3.",
+    "SRTF pre-empts when a new arrival has a shorter remaining time.",
+    "Convoy effect: a long process delays short ones."
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "PCB, scheduling queues and context switch",
+   "body": "# Process control block (PCB)\nAlso called the task control block; it stores everything the OS needs to manage a process (one per process).\n- **Process state** — new, ready, running, waiting, terminated.\n- **Process identifier (PID)** — unique number.\n- **Program counter** — address of the next instruction.\n- **CPU registers** — contents of the process's registers.\n- **CPU-scheduling information** — priority, queue pointers, time slice.\n- **Memory-management information** — base and limit registers, page or segment tables.\n- **Accounting information** — CPU time used, elapsed time, time limits.\n- **I/O status information** — allocated I/O devices, list of open files.\n(Things like \"compiler logs\" are not in a PCB.)\n\n# Process scheduling and queues\nThe **process scheduler** selects one process from the ready queue to run. Objectives: maximise CPU utilisation, improve throughput, minimise waiting and response time, enable fast context switching.\n- **Job queue** — all processes in the system.\n- **Ready queue** — processes in main memory, ready and waiting to execute.\n- **Device queues** — processes waiting for an I/O device.\n- **Waiting (blocked) queues** — processes waiting for an event.\nEach queue has a header with head and tail pointers linking PCBs. Processes migrate between queues as their state changes: from the CPU a process may issue an I/O request, have its time slice expire, create a child and wait for it, or wait for an interrupt, and it returns to the ready queue when the event occurs.\n\n# Context switch\nWhen the CPU switches from one process to another, the OS must **save the state of the running process** (into its PCB) and **load the saved state of the next** (from its PCB).\n- Context-switch time is **pure overhead** — no useful work is done during the switch.\n- More complex OSes and larger PCBs → longer switch time.\n- Hardware support: some CPUs provide **multiple register sets** for faster switches.\n- Triggers: a **timer interrupt**, an **I/O interrupt or request**, or a **system call**.\n- The PCB part most directly involved: the **CPU register values** (plus PC, state, scheduling and memory info).",
+   "kp": [
+    "PCB holds state, PID, PC, registers, scheduling, memory, accounting and I/O info.",
+    "Queues: job, ready, device, waiting; processes migrate between them.",
+    "Context switch: save state into old PCB, load state from new PCB.",
+    "Context-switch time is pure overhead.",
+    "Multiple hardware register sets make switches faster.",
+    "Triggers: timer interrupt, I/O interrupt/request, system call."
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Cooperating processes and the producer–consumer problem",
+   "body": "# Independent vs cooperating\nIndependent processes neither affect nor are affected by others. **Cooperating** processes can affect each other and share data. Reasons to cooperate: information sharing, computation speed-up, modularity, convenience (e.g. a word processor and a spell checker). Cooperating processes need **IPC**, by **shared memory** or **message passing**.\n\n# Shared memory vs message passing\n- Mechanism: a shared memory region read and written by the processes / messages exchanged via the OS.\n- Managed by: users (programmers) / the kernel.\n- Speed: shared memory is **faster** (no kernel involvement once set up) / message passing is slower (kernel call per message).\n- Suited to: same machine / distributed systems.\n- Example: producer–consumer with a buffer / client–server via sockets.\n\n# Producer–consumer\nA producer puts items in a shared buffer; a consumer removes them (chefs putting pizzas on a conveyor; waiters taking them off).\n- **Unbounded buffer:** producer never waits; consumer waits if empty.\n- **Bounded buffer:** producer waits if full; consumer waits if empty. Implemented as a **circular buffer**.\nThe bounded buffer prevents overflow and underflow; data must be neither lost nor duplicated (no race conditions).\n\n```\n#define BUFFER_SIZE 10\ntypedef struct { /* ... */ } item;\nitem buffer[BUFFER_SIZE];\nint in = 0;    // next free position (producer writes here)\nint out = 0;   // first full position (consumer reads here)\n```\n\n```\n/* Producer */\nitem next_produced;\nwhile (true) {\n    /* produce an item */\n    while (((in + 1) % BUFFER_SIZE) == out)\n        ;   /* buffer full: do nothing */\n    buffer[in] = next_produced;\n    in = (in + 1) % BUFFER_SIZE;\n}\n```\n\n```\n/* Consumer */\nitem next_consumed;\nwhile (true) {\n    while (in == out)\n        ;   /* buffer empty: do nothing */\n    next_consumed = buffer[out];\n    out = (out + 1) % BUFFER_SIZE;\n    /* consume the item */\n}\n```\n- **Empty:** `in == out`. **Full:** `(in + 1) % BUFFER_SIZE == out`.\n- This holds at most **BUFFER_SIZE − 1** items (9 when BUFFER_SIZE = 10).\n- Example (8 slots, A–E in 0–4, in = 5, out = 0): insert F → in = 6; remove A → out = 1; buffer holds B–F.\n\n# Using a counter for all slots\nAdd `counter` (number of full slots, initially 0): producer waits while `counter == BUFFER_SIZE`, then `counter++`; consumer waits while `counter == 0`, then `counter--`. Now all N slots are used. Editor's remark: `counter++`/`counter--` on a shared variable are themselves unsafe without synchronisation; **semaphores** are the standard tool.",
+   "kp": [
+    "Cooperating processes need IPC: shared memory or message passing.",
+    "Shared memory is fastest; it is user-managed, so programmers must prevent races.",
+    "Bounded buffer: producer waits when full, consumer waits when empty.",
+    "Empty: in == out; full: (in + 1) % N == out; holds N − 1 items.",
+    "in ← (in + 1) mod N; out ← (out + 1) mod N.",
+    "With a counter: full when counter = N, empty when counter = 0; uses all N slots.",
+    "Semaphores are the usual tool for producer–consumer."
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Message-passing IPC",
+   "body": "# Basics\nProcesses communicate by exchanging messages **without shared variables**. Basic operations: `send(message)` and `receive(message)`.\n- Message size: **fixed** (easier to implement, less flexible) or **variable** (more flexible, more complex).\n- Benefits: no shared memory needed; safer, simpler synchronisation.\n- If processes P and Q want to communicate they must **establish a communication link** and exchange messages via send/receive.\n\nImplementation questions: how links are created; whether a link can connect more than two processes; how many links a pair may have; link capacity; message size; uni- or bidirectional links.\n\n- **Physical implementation:** shared memory, hardware bus, network.\n- **Logical implementation:** direct vs indirect; synchronous (blocking) vs asynchronous (non-blocking); automatic vs explicit buffering.\n\n# Direct communication\n- Processes name each other explicitly: `send(P, message)`, `receive(Q, message)`.\n- Links are established **automatically**.\n- A link is associated with **exactly one pair** of processes; each pair has **only one** link.\n- Usually bidirectional (can be unidirectional).\n\n# Indirect communication\n- Messages are sent to and received from **mailboxes (ports)** with unique IDs: `send(A, message)`, `receive(A, message)`.\n- A link exists **only if the processes share a mailbox**.\n- A mailbox may be associated with **many processes**; a pair may share **several links**.\n- Unidirectional or bidirectional.\n- Operations: create a mailbox, send/receive through it, delete it.\n\n# Mailbox-sharing problem\nP1, P2 and P3 share mailbox A. P1 sends — who receives, P2 or P3? Possible solutions:\n- Allow a link to be associated with at most two processes.\n- Allow only one process at a time to execute `receive()`.\n- Let the system select the receiver arbitrarily and notify the sender who it was.",
+   "kp": [
+    "Message passing: send(message) / receive(message), no shared variables.",
+    "Kernel-managed; slower than shared memory but suits distributed systems.",
+    "Direct: name the process; automatic link; exactly one link per pair.",
+    "Indirect: via mailboxes (ports); link only if a mailbox is shared; many processes per mailbox.",
+    "Logical options: direct/indirect, blocking/non-blocking, automatic/explicit buffering.",
+    "Mailbox-sharing fix: ≤ 2 processes per link, one receive() at a time, or system picks and notifies."
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Background, address binding, the MMU and dynamic loading/linking",
+   "body": "# Background\n- Programs live on a backing store (HDD/SSD); to run they must be loaded into main memory and assigned to a process.\n- The CPU can access directly only **registers** (one cycle or less) and **main memory** (many cycles, may stall the CPU). A **cache** sits between them to cut average access time.\n\n# Protection: base and limit registers\nThe **base** register holds the starting physical address; the **limit** register holds the size of the range. The CPU checks every user-mode access; an access outside the range **traps** to the OS (addressing error).\n\n# Address binding\nMaps program addresses from one form to another so a program can be loaded anywhere, not always at 0000.\n- Source code: **symbolic** addresses (varA). Compiled: **relocatable** (\"14 bytes from the start\"). Loaded: **absolute** (74014).\n- **Compile time:** location known in advance → absolute code; if the start changes, recompile.\n- **Load time:** location unknown at compile time → relocatable code; the loader assigns addresses.\n- **Execution time:** the process can move while running → binding done by the MMU; needs hardware (base/limit or relocation registers).\n\n# Logical vs physical addresses\n- **Logical (virtual)** — generated by the CPU, seen by programs. **Physical** — the real address in RAM, seen by the memory unit.\n- Same under compile/load-time binding; **different under execution-time binding**.\n\n# MMU\nHardware that translates logical to physical addresses at run time, transparently. Simplest scheme: a **relocation register** added to every logical address.\n```\nphysical address = logical address + relocation register\n```\nExample: relocation 14000, logical 346 → physical **14346**.\n\n# Dynamic loading and linking\n- **Dynamic loading:** a routine is loaded only when called; routines kept on disk in relocatable form. Saves memory; needs **no special OS support**.\n- **Static linking:** libraries combined into one binary at compile/load time — larger executable, a separate copy per process, rebuild for library updates.\n- **Dynamic linking:** linking deferred to execution time; a small **stub** locates the memory-resident library routine (loading it if absent) and replaces itself with the routine's address. Smaller executables, shared libraries, easy patching; may need versioning; **needs OS support**.",
+   "kp": [
+    "Base = start address, limit = size; out-of-range access traps to the OS.",
+    "Binding times: compile (absolute), load (relocatable), execution (MMU).",
+    "Logical ≠ physical only under execution-time binding.",
+    "physical = logical + relocation (14000 + 346 = 14346).",
+    "Dynamic loading needs no OS support; dynamic linking does.",
+    "Dynamic linking uses a stub that is replaced by the routine's address."
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Contiguous allocation, placement algorithms and fragmentation",
+   "body": "# Contiguous allocation\nEach process occupies **one single block** of physical memory. Low memory holds the resident OS (with the interrupt vector table); high memory holds user processes. Simple and fast, but suffers fragmentation, is hard to grow and limits multiprogramming. Non-contiguous schemes (paging, segmentation) avoid external fragmentation at the cost of translation.\n\n# Relocation and limit registers\n```\nif (logical_address < limit)\n    physical_address = relocation + logical_address;\nelse\n    trap (addressing error);\n```\nExample: relocation 14000, limit 3000 → logical 2999 → 16999; logical 3200 → trap.\n\n# Variable partitions and holes\nMemory is divided into chunks that fit each process; **holes** are free blocks scattered through memory. On exit a partition is freed and merged with adjacent free ones. Problem: satisfy a request of size n from the hole list.\n- **First fit:** first hole large enough (scan from the start). Simple, fast.\n- **Next fit:** like first fit but starts from the last allocated position and wraps. (Slides resume after the last hole used; the textbook resumes at the same hole.)\n- **Best fit:** smallest hole that is big enough (scan whole list) → smallest leftover; slower, tiny unusable holes.\n- **Worst fit:** largest hole (scan whole list) → largest leftover; poor utilisation.\nFirst fit and best fit are generally faster and use memory better than worst fit.\n\n# Worked example (holes 100, 500, 200, 300, 600 KB; requests 212, 417, 112, 426 KB)\n- First fit: 212 → 500, 417 → 600, 112 → 288 (left of 500), 426 → not allocated.\n- Next fit (slide version): same as first fit; 426 not allocated.\n- Best fit: 212 → 300, 417 → 500, 112 → 200, 426 → 600 — **all four placed**.\n- Worst fit: 212 → 600, 417 → 500, 112 → 388, 426 → not allocated.\n\n# Fragmentation and compaction\n- **External fragmentation:** enough total free memory, but not contiguous. Fix: compaction or non-contiguous allocation.\n- **Internal fragmentation:** an allocated block is slightly larger than requested; the unused part inside it is wasted.\n- **50% rule (first fit):** with N allocated blocks, about 0.5N blocks are lost to fragmentation.\n- **Compaction** moves free space into one large block; needs execution-time relocation. If done during I/O, data may land in the wrong place — latch the process in memory, or do I/O only into OS buffers.",
+   "kp": [
+    "Contiguous: one block per process; OS in low memory, users in high memory.",
+    "Trap unless logical < limit; then physical = relocation + logical.",
+    "First fit = first big-enough hole; best fit = smallest; worst fit = largest.",
+    "Best fit minimises the leftover hole but needs a full scan.",
+    "External fragmentation: free memory scattered; internal: waste inside a block.",
+    "50% rule: N allocated blocks → about 0.5N lost (first fit).",
+    "Compaction needs execution-time relocation and care with pending I/O."
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Segmentation and paging basics",
+   "body": "# Segmentation\nDivides a program into **logical segments** (main program, procedures, functions, objects, variables, stack, symbol tables, arrays). It supports the user's view of memory. Segments are **variable-sized**, stored non-contiguously, and can cause **external fragmentation**.\n- Logical address = (segment number s, offset d).\n- Segment table entry = **base** (start address) and **limit** (length).\n- **STBR** points to the segment table; **STLR** = number of segments; s is legal if s < STLR.\n- If d < limit: physical = base(s) + d; otherwise trap.\n\n# Paging\nNon-contiguous allocation that **eliminates external fragmentation**.\n- Physical memory → fixed-size **frames** (a power of 2, 512 bytes to 16 MB); logical memory → same-size **pages**; the backing store is split into blocks too.\n- To run a program of N pages, find N free frames; a **page table** maps pages to frames.\n- Logical address = page number p (index into the page table) + offset d.\n\n```\nLogical space 2ᵐ, page size 2ⁿ → page number = high m − n bits, offset = low n bits\npage = ⌊logical / page size⌋ ,  offset = logical mod page size\nphysical address = frame number × page size + offset\n```\n\n# Worked example (4-byte pages, 32-byte memory)\nPage table: 0 → 5, 1 → 6, 2 → 1, 3 → 2.\n- Logical 0 → page 0, offset 0 → 4 × 5 + 0 = **20**\n- Logical 3 → page 0, offset 3 → **23**\n- Logical 4 → page 1, offset 0 → 4 × 6 = **24**\n- Logical 13 → page 3, offset 1 → 4 × 2 + 1 = **9**\n\n# Internal fragmentation in paging\nThe last frame is usually only partly used.\n```\npages = ⌈size / page size⌉ ;  waste = page size − bytes in last page\n```\n- 72,766 B with 2,048 B pages: 72,766 = 35 × 2048 + 1086 → 36 frames, waste = 2048 − 1086 = **962 bytes**.\n- 1 KB page, 4.5 KB process → 5 pages, 0.5 KB wasted.\n- Worst case ≈ 1 frame − 1 byte; average ≈ ½ frame per process.\n- Smaller frames → less fragmentation but more page-table entries. Page sizes are growing (Solaris supports 8 KB and 4 MB). The OS keeps a free-frame list.\n\nRemember: segments are variable, pages fixed; paging removes external fragmentation but suffers internal fragmentation.",
+   "kp": [
+    "Segmentation: (s, d); legal if s < STLR and d < limit; physical = base + d.",
+    "Segments are variable-sized → external fragmentation.",
+    "Paging: frames (physical) and pages (logical) of equal power-of-2 size.",
+    "2ᵐ space, 2ⁿ pages → m − n page bits, n offset bits.",
+    "physical = frame × page size + offset.",
+    "Internal fragmentation = page size − bytes in last page (avg ≈ ½ page).",
+    "Paging removes external fragmentation; segmentation does not."
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "The TLB, effective access time and protection in paging",
+   "body": "# Implementing the page table\nThe page table lives in main memory: the **PTBR** points to it and the **PTLR** gives its size. Every reference then needs **two memory accesses** (page table, then data) — about 50% effective speed.\n\n# Translation look-aside buffer (TLB)\nA small, fast cache of recent page-table entries built from **associative memory** that searches all entries in parallel; holds (page → frame) pairs.\n- **Hit:** frame found → one memory access. **Miss:** read the page table in memory, then load the entry into the TLB.\n- Typical size **64–1,024 entries**; needs a replacement policy (LRU, FIFO); some entries can be wired down.\n- **ASIDs** in each entry identify the owning process and give address-space protection; without ASIDs the TLB must be **flushed on every context switch**.\n\n# Effective access time\n```\nEAT = h·(t_TLB + tₘ) + (1 − h)·(t_TLB + 2tₘ)\nnegligible TLB time:  EAT = h·tₘ + (1 − h)·2tₘ\ntwo-level paging:     EAT = h·(t_TLB + tₘ) + (1 − h)·(t_TLB + 3tₘ)\n```\nh = TLB hit ratio, tₘ = memory access time, t_TLB = TLB lookup time.\n\n# Worked examples\n- tₘ = 10 ns, TLB time negligible: h = 0.80 → 0.8 × 10 + 0.2 × 20 = **12 ns**; h = 0.99 → 9.9 + 0.2 = **10.1 ns**.\n- tₘ = 100 ns, t_TLB = 20 ns, h = 0.9 → 0.9 × 120 + 0.1 × 220 = 108 + 22 = **130 ns** (vs 200 ns without a TLB).\n- Two-level paging, tₘ = 70 ms, h = 0.9, EAT = 118 ms: 118 = 0.9(t_TLB + 70) + 0.1(t_TLB + 210) = t_TLB + 84 → **t_TLB = 34 ms**.\n- tₘ = 100 ns, t_TLB = 0, h = 0.95 → 95 + 10 = **105 ns**; for EAT = 110 ns, 100 + 100(1 − h) = 110 → h = 0.9.\n\n# Protection and shared pages\n- Each page-table entry has **protection bits** (read-only, read–write, execute-only) and a **valid/invalid bit**: valid (1) = page belongs to the process; invalid (0) = access traps to the OS. The PTLR also blocks access beyond the table.\n- A PTE contains the frame number, valid/invalid bit and R/W/X bits.\n- **Shared pages:** one copy of **reentrant** (non-self-modifying, read-only) code — text editors, compilers, window systems — is shared among processes, saving memory. Some systems also share read–write pages for IPC. Private code and data (stack, heap) stay per process.",
+   "kp": [
+    "Without a TLB, paging needs two memory accesses (≈ 50% speed).",
+    "TLB = associative cache of page → frame entries, 64–1,024 entries.",
+    "ASIDs avoid flushing the TLB on every context switch.",
+    "EAT = h(t_TLB + tₘ) + (1 − h)(t_TLB + 2tₘ); two-level miss costs 3tₘ.",
+    "tₘ = 100, t_TLB = 20, h = 0.9 → EAT = 130 ns.",
+    "Invalid bit (0) → trap; protection bits R/W/X.",
+    "Shared pages must hold reentrant (read-only) code."
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Page-table structures and swapping",
+   "body": "# Why page tables get big\n32-bit logical space with 1 KB (2¹⁰) pages → 2³²/2¹⁰ = 2²² ≈ 1 million entries; at 4 bytes each = **16 MB per process**, which should not be allocated contiguously. Solutions: hierarchical, hashed and inverted page tables.\n\n# Hierarchical (two-level) paging\nPage the page table. 32-bit address, 1 KB pages: 22-bit page number + 10-bit offset; the page number splits into **p1 = 12 bits** (outer table index) and **p2 = 10 bits** (inner table displacement). This is a **forward-mapped page table**.\n- 64-bit, 4 KB pages: 2⁵² entries; with 10-bit inner tables the outer table has 2⁴² entries (about 2⁴⁴ bytes). Adding a second outer table still leaves a 2³⁴-byte table and may need four memory accesses. Three-level split: 32 | 10 | 10 | 12.\n- Practice: 32-bit, 4 KB pages → 20-bit page number; with a 10-bit inner index the outer index is 10 bits.\n\n# Hashed page tables\nFor address spaces larger than 32 bits. The virtual page number is **hashed** into a table whose entries are chains of (virtual page number, mapped frame, next pointer); the chain is searched for a match. **Clustered** hashed tables (64-bit) let each entry cover several pages (e.g. 16) — good for sparse address spaces.\n\n# Inverted page table\nOne entry per **physical frame** (not per process page), holding the virtual address stored there and the owning process **(pid, p)**. The index i of the matching entry is the frame number → (i, d). Less memory for page tables, but **longer search** (a hash table limits it; the TLB helps). Shared memory is awkward.\n\n# Swapping\nTemporarily move a process from main memory to the **backing store** (fast direct-access disk) and later bring it back. With priority scheduling: **roll out** low priority, **roll in** high priority.\n- Swap time is dominated by **disk transfer time** (process size and disk speed).\n- Static binding → must return to the same address; dynamic binding → can load anywhere.\n- A process with **pending I/O** cannot be swapped out; fix: I/O through kernel buffers (double buffering).\n- Standard swapping is not used in modern OSes; UNIX, Linux and Windows enable a modified version only when free memory passes a threshold / is extremely low.\n- Mobile systems normally do not swap (small flash, limited write cycles, poor throughput): iOS asks apps to give up memory; Android kills apps after saving state to flash. Both support paging.\n\n```\nswap time = size / transfer rate ;  context switch = swap-out + swap-in\n```\nExample: 100 MB at 50 MB/s → 2 s out + 2 s in = **4 s (4000 ms)**. 200 MB out + 100 MB in at 100 MB/s → 2 + 1 = 3 s.",
+   "kp": [
+    "32-bit, 1 KB pages, 4-byte entries → 2²² entries, 16 MB page table.",
+    "Two-level (forward-mapped): 32-bit, 1 KB → p1 = 12, p2 = 10, d = 10 bits.",
+    "Hashed page tables: chains of (VPN, frame, next); clustered for sparse 64-bit spaces.",
+    "Inverted table: one entry per frame, (pid, p); less memory, more search time.",
+    "Swapping: roll out/roll in; time dominated by disk transfer.",
+    "Swap time = size / rate; total = out + in (100 MB at 50 MB/s → 4 s).",
+    "Pending I/O blocks swapping; mobile OSes do not swap."
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "Secondary storage, the storage hierarchy and the hard disk",
+   "body": "# Types of external storage\n- **Electronic (SSD):** flash memory, no moving parts; very fast random access; more reliable and durable than an HDD; used for the OS and applications.\n- **Magnetic disk (HDD):** magnetic surfaces; moderate speed, large capacity, random access; external HDDs and RAID.\n- **Optical:** laser read/write; slow random access; CD-ROM (read only), CD-R (write once), CD-RW (rewritable), DVD, Blu-ray; media distribution.\n- **Magnetic tape:** sequential access, very slow, very low cost per GB; backup and archiving.\n- Also: USB flash drives, memory cards, cloud storage (Google Drive, Dropbox).\n\n# Storage hierarchy (top → bottom)\nRegisters → cache → main memory → SSD → HDD → optical disk → magnetic tape. Going down: **slower, larger, cheaper per bit**; going up: faster, smaller, more expensive. Tape is the only sequential-access level.\n\n# Magnetic disk structure\nData stored on rotating **platters** coated with magnetic material, accessed by a movable **read/write head**. Components: platter (stores data), spindle (rotates platters), read/write head, actuator arm (moves the head). Modern platters are **glass** (originally aluminium): higher density and capacity, faster rotation, the head floats on an air cushion a few microns above, less warping, fewer defects, multiple platters per unit.\n\n# Read and write\n- **Write:** current through the coil creates a magnetic field; pulses imprint the pattern on the surface. The head is stationary while the disk spins.\n- **Read:** a separate **magneto-resistive (MR)** sensor; resistance changes with the field direction, producing different voltages; works at high frequencies → higher density, faster reads.\n\n# Data organisation\n- **Track:** concentric ring; thousands per surface. **Inter-track gap** prevents interference (smaller gap → more capacity but more errors).\n- **Sector:** smallest addressable unit on a track, typically **512 bytes** (or 4 KB); hundreds per track. **Intra-track gap** separates sectors.\n- **Cylinder:** the tracks at the same position on all platters — accessible without moving the arm.\n- Memory aid: track = ring; sector = pizza slice of the ring.\n\n# CAV vs multiple-zone recording\n- **CAV:** constant RPM; every track has the same number of sectors; simple, uniform timing; but inner tracks are denser and outer-track space is wasted.\n- **Multiple-zone recording:** zones with fixed sectors per track; outer zones hold more sectors; needs more complex circuitry.",
+   "kp": [
+    "SSD fastest secondary storage; tape is sequential, cheapest, for backup.",
+    "Down the hierarchy: slower, larger, cheaper per bit.",
+    "HDD parts: platter, spindle, read/write head, actuator arm.",
+    "Reads use a magneto-resistive (MR) sensor.",
+    "Sector = smallest addressable unit (512 B or 4 KB); cylinder = same track on all platters.",
+    "CAV: same sectors on every track, outer space wasted; zoned recording fixes this."
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "Disk performance: seek, latency and transfer time",
+   "body": "# Components of a disk access\n- **Seek time Tₛ** — move the head to the desired track (typically **8–20 ms**; the largest contributor).\n- **Rotational latency Tᵣ** — wait for the sector to rotate under the head (on average **half a rotation**).\n- **Access time** = seek time + rotational latency.\n- **Transfer time Tₜ** — time to read or write the data (usually the smallest part).\n\n```\nTotal access time = Tₛ + Tᵣ + Tₜ\nAverage rotational latency = ½ × 60 / RPM  seconds\nTₜ = b / (r·N)\n```\nb = bytes to transfer, N = bytes per track, r = revolutions per second = RPM / 60.\n\nAverage rotational delay: 5,400 RPM ≈ 5.5 ms; 7,200 ≈ 4.2 ms; 15,000 ≈ 2.0 ms; 20,000 ≈ 1.5 ms.\n- Seek time can be 25–30% lower owing to locality; it depends on track distance, actuator limits, design and acceleration. Fixed-head systems select a head electronically (faster).\n- Higher RPM → lower latency. Transfer time falls with rotation speed and track capacity, rises with data size.\n\n# Rotational position sensing (RPS)\nLets other devices use the I/O channel while the disk seeks. After the seek the device predicts when the data will arrive and reconnects just before. If reconnection fails, it waits a full rotation — an **RPS miss**.\n\n# Worked example — one block\nTₛ = 10 ms, 7200 RPM, b = 4 KB, N = 512 KB per track. r = 120 rev/s; Tᵣ = ½ × 1/120 s = 4.17 ms; Tₜ = 4096 / (120 × 524,288) = 0.065 ms. Total ≈ **14.24 ms**.\n\n# Worked example — sequential file\nSeek 4 ms, 15,000 RPM, 500 sectors/track, file = 2,500 sectors. Revolution = 4 ms, Tᵣ = 2 ms, 5 tracks, one track transfers in 4 ms.\n- First track: 4 + 2 + 4 = 10 ms. Remaining 4 tracks: 4 × (2 + 4) = 24 ms. Total **34 ms**.\n\n# Worked example — random access to the same file\nPer sector: Tₜ = 4/500 = 0.008 ms → 4 + 2 + 0.008 = 6.008 ms; total = 2500 × 6.008 = **15,020 ms (15.02 s)** — about 440× slower (the slide says \"~400×\"), because every random sector pays a full seek and rotation.\n\n# Practice results\n10,000 RPM → latency 3 ms. Tₛ = 8 ms, 7,200 RPM, 1 MB/track, 8 KB → ≈ 12.23 ms. 1,000 sectors on 250-sector tracks, seek 5 ms, 6,000 RPM → 20 + 3 × 15 = 65 ms.",
+   "kp": [
+    "Total access time = Tₛ + Tᵣ + Tₜ; seek is largest, transfer smallest.",
+    "Average latency = ½ × 60/RPM (7200 RPM ≈ 4.17 ms).",
+    "Tₜ = b/(rN), r = RPM/60.",
+    "Sequential: first track Tₛ + Tᵣ + Tₜ, then Tᵣ + Tₜ per extra track.",
+    "Random: sectors × (Tₛ + Tᵣ + Tₜ) — far slower (15.02 s vs 34 ms).",
+    "RPS miss: reconnection fails, wait a full rotation."
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "RAID basics: striping, RAID 0 and RAID 1",
+   "body": "# What RAID is\n**RAID (Redundant Array of Independent Disks)** is a group of physical disks combined to act as **one logical storage unit**. It is used for faster access (disks work in parallel) and data safety (backup if a disk fails). Two ideas: **striping** (speed) and **redundancy** (safety — mirroring or parity).\n\nMemory trick **D + R + S**:\n- **Data distribution** across disks (parallel access).\n- **Redundancy** (parity or mirroring helps detection and recovery).\n- **Single logical view** (many disks look like one to the OS).\nMore disks → higher chance one fails, so redundancy becomes essential. RAID is a trade-off between speed and safety.\n\n# Striping\nData are split into small pieces (strips) stored **round-robin** across disks so all work at once. Speeds up reads and writes and balances load (gaming, video editing) — but without redundancy one failed disk loses everything.\n\n# RAID 0 — striping, no redundancy\n- Several disks form one logical drive; blocks stored round-robin; all disks work simultaneously.\n- Very fast, high throughput; **100%** of space usable.\n- If one disk fails, **all data are lost**.\n- Used for non-critical, speed-focused work. Memory trick: RAID 0 → 0 protection. Not \"officially\" RAID because it has no redundancy.\n\n# RAID 1 — mirroring\n- Data copied exactly onto two disks. A write goes to both; a read can come from either.\n- If one disk fails the data are safe; replace it and re-mirror.\n- Only **50%** of space usable. Used in servers, databases, critical systems (banking, OS). Memory trick: 1 copy = mirror.\n\n# RAID 0 vs RAID 1\n- Redundancy: none / full duplication.\n- Read performance: high (parallel) / slightly improved (either disk).\n- Write performance: high (parallel) / slightly slower (write to both).\n- Fault tolerance: none / one disk can fail.\n- Storage efficiency: 100% / 50%.\n- Cost: lower / higher.\n- Recovery: data lost / replace disk and re-mirror.\n- Use: speed-focused, non-critical / critical systems, OS.",
+   "kp": [
+    "RAID = many disks as one logical unit; striping for speed, redundancy for safety.",
+    "D + R + S: data distribution, redundancy, single logical view.",
+    "RAID 0: striping only, 100% usable, no fault tolerance.",
+    "RAID 1: mirroring, 50% usable, survives one disk failure.",
+    "RAID 1 reads slightly faster, writes slightly slower.",
+    "Striping improves speed, not safety."
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "RAID 2 to RAID 6, RAID 10 and the summary",
+   "body": "# RAID 2 — bit-level striping with Hamming ECC\nData split **bit by bit** across disks; extra disks hold Hamming-code ECC bits. Disks are **synchronised** and every operation uses all disks. Detects and corrects errors (**SEC-DED**). Many extra disks (costly), complex, one I/O at a time — mostly theoretical and obsolete, since modern disks have built-in ECC.\n\n# RAID 3 — bit-interleaved parity\nBit-level striping with **one dedicated parity disk** using **XOR parity** (not ECC); synchronised disks. One failed disk can be rebuilt:\n```\nA ⊕ B ⊕ C = P   ⇒   B = A ⊕ C ⊕ P\n```\nGood transfer rate, but the parity disk is a bottleneck, one I/O at a time, poor for small random access; rarely used.\n\n# RAID 4 — block-level striping with a parity disk\nBlock-level striping, **independent disks**, one dedicated parity disk (XOR). Multiple simultaneous reads, good for high I/O rates — but **every write updates the parity disk**, which becomes a write bottleneck.\n\n# RAID 5 — distributed parity\nLike RAID 4 but parity is **distributed round-robin across all disks**, so no single parity bottleneck. Good read and write performance, efficient space use, widely used in servers. Writes slower (parity computation); tolerates **only one** disk failure.\n\n# RAID 6 — dual parity\nLike RAID 5 with **two parity blocks (P and Q)** on different disks. Tolerates **up to 2 disk failures**; very high reliability. Slower writes (two parity calculations), higher overhead (N + 2 disks).\n\n# RAID 10 (1+0)\nMirrored pairs that are then striped: high performance and reliability, but 50% usable space. Survives two failures only if they are in different mirror pairs.\n\n# Summary (N = data disks, m ∝ log N)\n- RAID 0: striping — N disks — no fault tolerance — speed only.\n- RAID 1: mirroring — 2N — 1 disk — safety only, 50% usable.\n- RAID 2: bit striping + Hamming ECC — N + m — single-error correction — obsolete.\n- RAID 3: bit-interleaved parity — N + 1 — 1 disk — parity-disk bottleneck.\n- RAID 4: block-interleaved parity — N + 1 — 1 disk — parity bottleneck on writes.\n- RAID 5: block-interleaved distributed parity — N + 1 — 1 disk — balanced, widely used.\n- RAID 6: dual parity — N + 2 — 2 disks — extra safety.\n- RAID 10: mirror + stripe — 2N — mirror-pair dependent — high performance and reliability, costly.\n\nExam tips: most used **RAID 5 and RAID 10**; highest safety **RAID 6**; fastest **RAID 0** (but risky). RAID 2 and 3 use synchronised disks; RAID 4 and 5 use independent disks.",
+   "kp": [
+    "RAID 2: bit striping + Hamming ECC (SEC-DED); obsolete.",
+    "RAID 3: bit-level, dedicated XOR parity disk; B = A ⊕ C ⊕ P.",
+    "RAID 4: block-level, dedicated parity disk → write bottleneck.",
+    "RAID 5: distributed parity, N + 1 disks, tolerates 1 failure.",
+    "RAID 6: dual parity P and Q, N + 2 disks, tolerates 2 failures.",
+    "Most used: RAID 5 and 10; safest: RAID 6; fastest: RAID 0."
+   ]
+  },
+  {
+   "ch": 6,
+   "title": "Hamming code: encoding, detection and correction",
+   "body": "# Definition\n**Hamming code** (Richard Hamming) detects and corrects errors by adding **parity bits** to the data bits so an error can be detected, located and corrected. Used in RAM, RAID 2 and communication systems.\n\nWith k data bits and r parity bits, code length n = k + r, and r must satisfy:\n```\n2ʳ ≥ k + r + 1\n```\nLeft side: error patterns the parity bits can represent. Right side: every single-error position (data + parity) plus one \"no error\" case.\nExample: k = 11 → r = 4 gives 16 ≥ 16, so **4 parity bits**.\n\n# Rules\n- Parity bits sit at positions **1, 2, 4, 8, …** (powers of 2); the rest are data bits.\n- Even parity and XOR logic: each group must contain an **even** number of 1s; an odd count means an error.\n- A parity bit checks the positions whose binary representation has that bit set.\n\n# Hamming (7,4) layout\nPositions 1–7: P1 P2 D1 P4 D2 D3 D4.\n- P1 → positions (1, 3, 5, 7)\n- P2 → positions (2, 3, 6, 7)\n- P4 → positions (4, 5, 6, 7)\n\n# Encoding example: data 1011\nD1 D2 D3 D4 = 1 0 1 1 at positions 3, 5, 6, 7.\n- P1 over 3, 5, 7: 1, 0, 1 → two 1s → P1 = 0.\n- P2 over 3, 6, 7: 1, 1, 1 → three 1s → P2 = 1.\n- P4 over 5, 6, 7: 0, 1, 1 → two 1s → P4 = 0.\nCode word: **0110011**.\n\n# Detection and correction\nAdd the positions of the **failing** parity groups; the sum is the error position (0 = no error). Flip that bit.\n- Received **0110111:** P1 (0,1,1,1) fails; P2 (1,1,1,1) OK; P4 (0,1,1,1) fails → 1 + 4 = **5** → corrected 0110011.\n- Received **1011011:** P1, P2 and P4 all fail → 1 + 2 + 4 = **7** → corrected 1011010.\n- Received **0111001:** only P2 fails → error at **2** → corrected 0011001.\n- Practice: data 1100 → **0111100**; received 1101101 → P1 and P4 fail → bit 5 → **1101001**.\n\n**Note:** the basic Hamming code corrects 1 error and is guaranteed to detect only 1; detecting 2 errors needs an extra overall parity bit (**SEC-DED**), which RAID 2 uses.",
+   "kp": [
+    "Condition: 2ʳ ≥ k + r + 1; n = k + r.",
+    "Parity bits at positions 1, 2, 4, 8 … (powers of 2).",
+    "(7,4): P1 (1,3,5,7), P2 (2,3,6,7), P4 (4,5,6,7).",
+    "Even parity: an odd count of 1s in a group = error.",
+    "Error position = sum of failing parity positions (0 = no error).",
+    "Data 1011 → 0110011; 11 data bits need 4 parity bits.",
+    "Plain Hamming corrects 1 error; SEC-DED adds a bit to detect 2."
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "ch": 1,
+   "f": "Operating system (definition)",
+   "b": "A program that manages the computer hardware and acts as an intermediary between the user and the hardware."
+  },
+  {
+   "ch": 1,
+   "f": "Four components of a computer system",
+   "b": "Hardware, operating system, application programs, users."
+  },
+  {
+   "ch": 1,
+   "f": "OS as a resource allocator",
+   "b": "Manages and distributes CPU time, memory, I/O devices and storage, resolving competing requests efficiently and fairly."
+  },
+  {
+   "ch": 1,
+   "f": "OS as a control program",
+   "b": "Oversees program execution and enforces rules to prevent errors, conflicts and improper use."
+  },
+  {
+   "ch": 1,
+   "f": "Kernel",
+   "b": "\"The fundamental program that is always running on the computer\" — handles scheduling, memory management and device control."
+  },
+  {
+   "ch": 1,
+   "f": "System programs vs application programs",
+   "b": "System programs support/extend the OS (tools, utilities); application programs serve the user directly (browsers, editors)."
+  },
+  {
+   "ch": 1,
+   "f": "Bootstrap program",
+   "b": "Runs at power-on/reboot from firmware (ROM/EPROM); checks hardware, finds the OS on disk, loads the kernel and hands over control."
+  },
+  {
+   "ch": 1,
+   "f": "Three-step startup sequence",
+   "b": "Bootstrap runs from firmware → kernel loaded from disk into memory → OS executes and takes control."
+  },
+  {
+   "ch": 1,
+   "f": "Firmware",
+   "b": "Software stored in non-volatile memory such as ROM or EPROM; it holds the bootstrap program."
+  },
+  {
+   "ch": 1,
+   "f": "What did Linus Torvalds create?",
+   "b": "The Linux kernel — not the whole OS. A Linux system = kernel + GNU utilities and libraries + tools and scripts."
+  },
+  {
+   "ch": 1,
+   "f": "Shell",
+   "b": "A user-level program giving an interface to OS services: command interpreter, translator and command executor."
+  },
+  {
+   "ch": 1,
+   "f": "Which runs in privileged mode: kernel or shell?",
+   "b": "The kernel (kernel mode); the shell runs in user mode."
+  },
+  {
+   "ch": 1,
+   "f": "When do the kernel and shell start?",
+   "b": "Kernel: at system boot. Shell: when a user logs in or opens a terminal."
+  },
+  {
+   "ch": 1,
+   "f": "Linux kernel responsibilities",
+   "b": "File, process, I/O, memory and device management."
+  },
+  {
+   "ch": 2,
+   "f": "Monolithic structure",
+   "b": "One large kernel with all services in one address space (kernel mode); fast but one fault can crash the system. E.g. UNIX, early Linux."
+  },
+  {
+   "ch": 2,
+   "f": "Layered structure",
+   "b": "Layers built on each other (layer 0 = hardware, layer N = UI); easy to debug, but overhead. E.g. THE OS."
+  },
+  {
+   "ch": 2,
+   "f": "What a microkernel contains",
+   "b": "Only basic scheduling, memory management and IPC; drivers, file systems and network services run in user space."
+  },
+  {
+   "ch": 2,
+   "f": "Microkernel main drawback",
+   "b": "Higher overhead because of IPC between components."
+  },
+  {
+   "ch": 2,
+   "f": "Modular structure",
+   "b": "Core kernel + dynamically loadable modules; monolithic speed with microkernel flexibility. E.g. modern Linux, Solaris."
+  },
+  {
+   "ch": 2,
+   "f": "Automatic job sequencing",
+   "b": "The OS passes control from one job to the next without manual intervention — the first form of a basic OS."
+  },
+  {
+   "ch": 2,
+   "f": "Resident monitor",
+   "b": "Early OS concept: monitor has control → passes it to the job → control returns to the monitor when the job ends."
+  },
+  {
+   "ch": 2,
+   "f": "Goal of multiprogramming",
+   "b": "Maximise CPU utilisation by switching to another resident job when one waits for I/O."
+  },
+  {
+   "ch": 2,
+   "f": "Four OS features multiprogramming needs",
+   "b": "I/O management, memory management, CPU scheduling, device allocation."
+  },
+  {
+   "ch": 2,
+   "f": "Time-sharing",
+   "b": "Logical extension of multiprogramming for interactive use: rapid CPU switching gives each user small time slices."
+  },
+  {
+   "ch": 2,
+   "f": "SMP vs asymmetric multiprocessing",
+   "b": "SMP: each CPU runs an identical OS copy. Asymmetric: a master CPU schedules work for slave CPUs."
+  },
+  {
+   "ch": 2,
+   "f": "Tightly vs loosely coupled",
+   "b": "Tightly coupled = multiprocessor (shared bus, clock, memory). Loosely coupled = distributed (own memory, network)."
+  },
+  {
+   "ch": 2,
+   "f": "Asymmetric vs symmetric clustering",
+   "b": "Asymmetric: one active server, others on standby. Symmetric: all servers run apps and monitor each other."
+  },
+  {
+   "ch": 2,
+   "f": "Hard vs soft real-time",
+   "b": "Hard: deadline miss is catastrophic (airbag, flight control). Soft: undesirable but not fatal (multimedia, games)."
+  },
+  {
+   "ch": 3,
+   "f": "System call",
+   "b": "The interface between user programs and the services offered by the OS."
+  },
+  {
+   "ch": 3,
+   "f": "Three common APIs",
+   "b": "Win32 API (Windows), POSIX API (Linux, macOS), Java API (JVM)."
+  },
+  {
+   "ch": 3,
+   "f": "Purpose of the system-call number",
+   "b": "It indexes the system-call table so the interface can find the kernel routine."
+  },
+  {
+   "ch": 3,
+   "f": "Mode switch during a system call",
+   "b": "User mode → kernel mode on entry; back to user mode on return."
+  },
+  {
+   "ch": 3,
+   "f": "Trace of open()",
+   "b": "API open() → system-call interface looks up the number → switch to kernel mode → kernel runs open() → status returned → back to user mode."
+  },
+  {
+   "ch": 3,
+   "f": "Three parameter-passing methods",
+   "b": "Registers; memory block/table (address in a register); stack (push/pop)."
+  },
+  {
+   "ch": 3,
+   "f": "Limitation of register passing",
+   "b": "Limited by the number of registers."
+  },
+  {
+   "ch": 3,
+   "f": "Which OSes use the memory-block method?",
+   "b": "Linux and Solaris."
+  },
+  {
+   "ch": 3,
+   "f": "Six categories of system calls",
+   "b": "Process control, file management, device management, information maintenance, communication, protection."
+  },
+  {
+   "ch": 3,
+   "f": "fork() vs exec()",
+   "b": "fork() creates a new process; exec() replaces the program being run."
+  },
+  {
+   "ch": 3,
+   "f": "Processes after a successful fork()",
+   "b": "Two — the parent and the new child."
+  },
+  {
+   "ch": 3,
+   "f": "Protection calls (Linux)",
+   "b": "chmod(), chown(), umask(), setuid(), access()."
+  },
+  {
+   "ch": 3,
+   "f": "Windows equivalent of fork()",
+   "b": "CreateProcess()."
+  },
+  {
+   "ch": 3,
+   "f": "Category of ioctl()",
+   "b": "Device management."
+  },
+  {
+   "ch": 4,
+   "f": "Process vs program",
+   "b": "Process = program in execution (active). Program = passive executable file on disk."
+  },
+  {
+   "ch": 4,
+   "f": "Four sections of a process in memory",
+   "b": "Text (code), data (globals/statics), heap (dynamic, grows up), stack (locals, grows down)."
+  },
+  {
+   "ch": 4,
+   "f": "Five process states",
+   "b": "New, ready, running, waiting (blocked), terminated."
+  },
+  {
+   "ch": 4,
+   "f": "What moves a process running → waiting?",
+   "b": "An I/O request (or waiting for an event)."
+  },
+  {
+   "ch": 4,
+   "f": "What moves a process running → ready?",
+   "b": "An interrupt, e.g. its time slice expires."
+  },
+  {
+   "ch": 4,
+   "f": "TAT and WT formulas",
+   "b": "TAT = CT − AT; WT = TAT − BT."
+  },
+  {
+   "ch": 4,
+   "f": "Exponential averaging formula",
+   "b": "τₙ₊₁ = α·tₙ + (1 − α)·τₙ, 0 ≤ α ≤ 1."
+  },
+  {
+   "ch": 4,
+   "f": "Effect of α = 0 and α = 1",
+   "b": "α = 0: use the previous prediction only. α = 1: use only the last actual burst."
+  },
+  {
+   "ch": 4,
+   "f": "Contents of the PCB",
+   "b": "State, PID, program counter, CPU registers, scheduling info, memory-management info, accounting info, I/O status."
+  },
+  {
+   "ch": 4,
+   "f": "Context switch",
+   "b": "Save the running process's state in its PCB and load the next process's state from its PCB; pure overhead."
+  },
+  {
+   "ch": 4,
+   "f": "Context-switch triggers",
+   "b": "Timer interrupt, I/O interrupt or request, system call."
+  },
+  {
+   "ch": 4,
+   "f": "Ring buffer empty / full tests",
+   "b": "Empty: in == out. Full: (in + 1) % BUFFER_SIZE == out."
+  },
+  {
+   "ch": 4,
+   "f": "Max items in a ring buffer without a counter",
+   "b": "BUFFER_SIZE − 1 (9 when the size is 10)."
+  },
+  {
+   "ch": 4,
+   "f": "Direct vs indirect message passing",
+   "b": "Direct: name the process, one link per pair. Indirect: via shared mailboxes (ports), many processes per mailbox."
+  },
+  {
+   "ch": 5,
+   "f": "Base and limit registers",
+   "b": "Base = starting physical address; limit = size of the range. Accesses outside trap to the OS."
+  },
+  {
+   "ch": 5,
+   "f": "Three address-binding times",
+   "b": "Compile time (absolute code), load time (relocatable code), execution time (MMU, needs hardware)."
+  },
+  {
+   "ch": 5,
+   "f": "Logical vs physical address",
+   "b": "Logical: generated by the CPU. Physical: actual RAM address seen by the memory unit."
+  },
+  {
+   "ch": 5,
+   "f": "MMU relocation formula",
+   "b": "physical = logical + relocation register (e.g. 14000 + 346 = 14346)."
+  },
+  {
+   "ch": 5,
+   "f": "Dynamic linking stub",
+   "b": "Small code that locates the memory-resident library routine (loading it if needed) and replaces itself with the routine's address."
+  },
+  {
+   "ch": 5,
+   "f": "First / best / worst fit",
+   "b": "First: first hole big enough. Best: smallest big-enough hole. Worst: largest hole."
+  },
+  {
+   "ch": 5,
+   "f": "External vs internal fragmentation",
+   "b": "External: free memory scattered in non-contiguous holes. Internal: unused space inside an allocated block."
+  },
+  {
+   "ch": 5,
+   "f": "50% rule",
+   "b": "With first fit, N allocated blocks lose about 0.5N blocks to fragmentation."
+  },
+  {
+   "ch": 5,
+   "f": "Segmentation address check",
+   "b": "Legal if s < STLR and d < limit; physical = base(s) + d, else trap."
+  },
+  {
+   "ch": 5,
+   "f": "Paging address split",
+   "b": "Logical space 2ᵐ, page size 2ⁿ: page number = high m − n bits, offset = low n bits."
+  },
+  {
+   "ch": 5,
+   "f": "TLB",
+   "b": "Small fast associative cache of page → frame entries (64–1,024 entries)."
+  },
+  {
+   "ch": 5,
+   "f": "EAT with a TLB",
+   "b": "EAT = h(t_TLB + tₘ) + (1 − h)(t_TLB + 2tₘ)."
+  },
+  {
+   "ch": 5,
+   "f": "Inverted page table",
+   "b": "One entry per physical frame holding (pid, page); saves memory but needs more search time."
+  },
+  {
+   "ch": 5,
+   "f": "Swap time formula",
+   "b": "Swap time = size / transfer rate; context switch = swap-out + swap-in."
+  },
+  {
+   "ch": 6,
+   "f": "Storage hierarchy trend going down",
+   "b": "Slower, larger, cheaper per bit."
+  },
+  {
+   "ch": 6,
+   "f": "Track, sector, cylinder",
+   "b": "Track: concentric ring. Sector: smallest addressable unit on a track (512 B or 4 KB). Cylinder: same track on all platters."
+  },
+  {
+   "ch": 6,
+   "f": "How does an HDD read head sense data?",
+   "b": "A magneto-resistive (MR) sensor whose resistance changes with the field direction."
+  },
+  {
+   "ch": 6,
+   "f": "CAV (constant angular velocity)",
+   "b": "Constant RPM and the same number of sectors on every track; outer-track space is wasted."
+  },
+  {
+   "ch": 6,
+   "f": "Total disk access time",
+   "b": "Tₛ + Tᵣ + Tₜ (seek + rotational latency + transfer)."
+  },
+  {
+   "ch": 6,
+   "f": "Average rotational latency",
+   "b": "½ × 60 / RPM seconds (7200 RPM ≈ 4.17 ms)."
+  },
+  {
+   "ch": 6,
+   "f": "Transfer time formula",
+   "b": "Tₜ = b / (r·N), r = RPM/60, N = bytes per track."
+  },
+  {
+   "ch": 6,
+   "f": "RPS miss",
+   "b": "The disk fails to reconnect when the sector arrives and must wait a full rotation."
+  },
+  {
+   "ch": 6,
+   "f": "RAID",
+   "b": "Redundant Array of Independent Disks: several disks acting as one logical unit for speed (striping) and safety (redundancy)."
+  },
+  {
+   "ch": 6,
+   "f": "RAID 0 vs RAID 1",
+   "b": "RAID 0: striping, 100% usable, no fault tolerance. RAID 1: mirroring, 50% usable, one disk can fail."
+  },
+  {
+   "ch": 6,
+   "f": "RAID 4 vs RAID 5",
+   "b": "RAID 4: dedicated parity disk (write bottleneck). RAID 5: parity distributed across all disks."
+  },
+  {
+   "ch": 6,
+   "f": "RAID 6",
+   "b": "Dual parity (P and Q), N + 2 disks, survives two disk failures."
+  },
+  {
+   "ch": 6,
+   "f": "Hamming parity-bit condition",
+   "b": "2ʳ ≥ k + r + 1 (k data bits, r parity bits)."
+  },
+  {
+   "ch": 6,
+   "f": "Hamming (7,4) parity coverage",
+   "b": "P1 → 1,3,5,7; P2 → 2,3,6,7; P4 → 4,5,6,7."
+  }
+ ],
+ "quiz": [
+  {
+   "ch": 1,
+   "q": "What is the main purpose of an operating system?",
+   "o": [
+    "Compiling programs",
+    "Managing hardware resources",
+    "Editing text files",
+    "Connecting to the internet"
+   ],
+   "c": 1,
+   "e": "The OS manages the hardware and acts as the intermediary between users and hardware."
+  },
+  {
+   "ch": 1,
+   "q": "Which of these is NOT a function of the operating system?",
+   "o": [
+    "Memory management",
+    "File management",
+    "Process scheduling",
+    "Compiler design"
+   ],
+   "c": 3,
+   "e": "Compiler design is not an OS function; the other three are core OS services."
+  },
+  {
+   "ch": 1,
+   "q": "Where is the bootstrap program stored?",
+   "o": [
+    "On the hard disk with the kernel",
+    "In RAM",
+    "In ROM/EPROM firmware",
+    "In the shell"
+   ],
+   "c": 2,
+   "e": "The bootstrap program lives in non-volatile memory (ROM, EPROM), collectively called firmware."
+  },
+  {
+   "ch": 1,
+   "q": "Which is the correct order of the four-component layering?",
+   "o": [
+    "Users → application programs → operating system → hardware",
+    "Users → operating system → application programs → hardware",
+    "Application programs → users → hardware → operating system",
+    "Hardware → users → operating system → application programs"
+   ],
+   "c": 0,
+   "e": "Users use applications, applications use the OS, and only the OS talks to the hardware."
+  },
+  {
+   "ch": 1,
+   "q": "The OS viewed as something that manages CPU time, memory and I/O so that use is efficient and fair is called a:",
+   "o": [
+    "Control program",
+    "Command interpreter",
+    "Bootstrap program",
+    "Resource allocator"
+   ],
+   "c": 3,
+   "e": "As a resource allocator the OS resolves competing requests for resources efficiently and fairly."
+  },
+  {
+   "ch": 1,
+   "q": "What did Linus Torvalds actually develop?",
+   "o": [
+    "The entire Linux operating system",
+    "The Linux kernel",
+    "The Bash shell",
+    "The GNU utilities"
+   ],
+   "c": 1,
+   "e": "Torvalds wrote the kernel; a full Linux system adds GNU utilities, libraries and tools."
+  },
+  {
+   "ch": 1,
+   "q": "Which statement about the shell is correct?",
+   "o": [
+    "It runs in kernel (privileged) mode",
+    "It starts at system boot before the kernel",
+    "It is a user-level program that interprets commands for the kernel",
+    "The OS cannot function without it"
+   ],
+   "c": 2,
+   "e": "The shell is a user-mode command interpreter that starts at login and depends on the kernel."
+  },
+  {
+   "ch": 1,
+   "q": "Which runs in privileged mode and is always running on the computer?",
+   "o": [
+    "The kernel",
+    "A graphical shell",
+    "An application program",
+    "A system utility"
+   ],
+   "c": 0,
+   "e": "The kernel is the fundamental program always running, in kernel (privileged) mode."
+  },
+  {
+   "ch": 2,
+   "q": "Which OS structure keeps only scheduling, memory management and IPC in the kernel?",
+   "o": [
+    "Monolithic",
+    "Layered",
+    "Microkernel",
+    "Modular"
+   ],
+   "c": 2,
+   "e": "A microkernel keeps only essentials in the kernel and moves other services to user space."
+  },
+  {
+   "ch": 2,
+   "q": "The main disadvantage of a monolithic kernel is that:",
+   "o": [
+    "IPC overhead makes it slow",
+    "A single fault can crash the entire system",
+    "Modules cannot be loaded",
+    "It runs all services in user space"
+   ],
+   "c": 1,
+   "e": "All services share one kernel address space, so one bug can bring everything down."
+  },
+  {
+   "ch": 2,
+   "q": "Another name for a multiprocessor system is:",
+   "o": [
+    "Tightly coupled system",
+    "Distributed system",
+    "Real-time system",
+    "Batch system"
+   ],
+   "c": 0,
+   "e": "Multiprocessors share bus, clock and often memory, so they are called tightly coupled (or parallel)."
+  },
+  {
+   "ch": 2,
+   "q": "What is the main objective of multiprogramming?",
+   "o": [
+    "Reduce memory usage",
+    "Provide a graphical interface",
+    "Improve battery life",
+    "Increase CPU utilisation"
+   ],
+   "c": 3,
+   "e": "Multiprogramming keeps the CPU busy by switching jobs when one waits for I/O."
+  },
+  {
+   "ch": 2,
+   "q": "What does a time-sharing system use to serve many users?",
+   "o": [
+    "Batch processing",
+    "CPU scheduling and multiprogramming",
+    "Priority queueing only",
+    "Virtual reality"
+   ],
+   "c": 1,
+   "e": "Time-sharing extends multiprogramming with fast CPU scheduling for interactive users."
+  },
+  {
+   "ch": 2,
+   "q": "In asymmetric clustering:",
+   "o": [
+    "All servers run applications and monitor each other",
+    "A master CPU allocates work to slave CPUs",
+    "One server is active and the others stay on standby",
+    "Each node runs an identical copy of the OS"
+   ],
+   "c": 2,
+   "e": "Asymmetric clustering has one active server with standby servers that take over if it fails."
+  },
+  {
+   "ch": 2,
+   "q": "Which is an example of a HARD real-time system?",
+   "o": [
+    "Airbag controller",
+    "Online video game",
+    "Multimedia player",
+    "Online database"
+   ],
+   "c": 0,
+   "e": "Missing an airbag deadline is catastrophic, which makes it hard real-time."
+  },
+  {
+   "ch": 2,
+   "q": "Which structure is correctly matched with its example?",
+   "o": [
+    "Microkernel — traditional UNIX",
+    "Layered — Solaris",
+    "Monolithic — QNX",
+    "Modular — modern Linux"
+   ],
+   "c": 3,
+   "e": "Modern Linux and Solaris are modular; UNIX is monolithic and QNX is a microkernel."
+  },
+  {
+   "ch": 2,
+   "q": "In a batch system, jobs are processed:",
+   "o": [
+    "As soon as they arrive, interactively",
+    "After jobs are collected into a batch",
+    "Only at boot time",
+    "In real time"
+   ],
+   "c": 1,
+   "e": "Operators batched similar jobs and the OS ran them in sequence without user interaction."
+  },
+  {
+   "ch": 3,
+   "q": "In which mode does a system call execute?",
+   "o": [
+    "User mode",
+    "Virtual mode",
+    "Kernel mode",
+    "Supervisor mode only"
+   ],
+   "c": 2,
+   "e": "Control switches from user mode to kernel mode while the kernel runs the call."
+  },
+  {
+   "ch": 3,
+   "q": "Which call creates a new process in UNIX/Linux?",
+   "o": [
+    "fork()",
+    "exec()",
+    "wait()",
+    "exit()"
+   ],
+   "c": 0,
+   "e": "fork() creates a new process; exec() replaces the program being run."
+  },
+  {
+   "ch": 3,
+   "q": "Which parameter-passing method stores parameters in memory and passes the block's address in a register?",
+   "o": [
+    "Stack",
+    "Register",
+    "Cache",
+    "Table (memory block)"
+   ],
+   "c": 3,
+   "e": "The memory block/table method passes only the block's address in a register; Linux and Solaris use it."
+  },
+  {
+   "ch": 3,
+   "q": "A call needs 12 parameters but only 6 registers are free. Which approach works?",
+   "o": [
+    "Use only registers and drop 6 parameters",
+    "Use the memory-block or stack method",
+    "Split it into two system calls",
+    "Pass parameters through the shell"
+   ],
+   "c": 1,
+   "e": "Block and stack methods are not limited by the number of registers."
+  },
+  {
+   "ch": 3,
+   "q": "Which is a protection-related system call?",
+   "o": [
+    "read()",
+    "socket()",
+    "chmod()",
+    "fork()"
+   ],
+   "c": 2,
+   "e": "chmod() changes file permissions, a protection call."
+  },
+  {
+   "ch": 3,
+   "q": "After a successful fork(), how many processes exist?",
+   "o": [
+    "2",
+    "1",
+    "0",
+    "Depends on the OS"
+   ],
+   "c": 0,
+   "e": "The parent and the new child both exist after fork()."
+  },
+  {
+   "ch": 3,
+   "q": "What is the system-call number used for?",
+   "o": [
+    "Setting process priority",
+    "Counting how often the call is made",
+    "Choosing user or kernel mode",
+    "Indexing the system-call table to find the kernel routine"
+   ],
+   "c": 3,
+   "e": "Each call's unique number indexes the table maintained by the system-call interface."
+  },
+  {
+   "ch": 3,
+   "q": "Which Windows call is the equivalent of Unix fork()?",
+   "o": [
+    "CreateFile()",
+    "CreateProcess()",
+    "WaitForSingleObject()",
+    "CreatePipe()"
+   ],
+   "c": 1,
+   "e": "CreateProcess() is the Windows process-control equivalent of fork()."
+  },
+  {
+   "ch": 3,
+   "q": "lseek() belongs to which category of system calls?",
+   "o": [
+    "Device management",
+    "Information maintenance",
+    "File management",
+    "Communication"
+   ],
+   "c": 2,
+   "e": "lseek() repositions the file pointer, a file-management operation."
+  },
+  {
+   "ch": 4,
+   "q": "A process moves from running to waiting usually because of:",
+   "o": [
+    "An I/O request",
+    "Completion",
+    "A higher-priority arrival",
+    "A segmentation fault"
+   ],
+   "c": 0,
+   "e": "Waiting for I/O sends a process to the waiting state; pre-emption sends it to ready."
+  },
+  {
+   "ch": 4,
+   "q": "A process has arrival time 3, burst time 6 and completion time 20. What is its waiting time?",
+   "o": [
+    "17",
+    "14",
+    "9",
+    "11"
+   ],
+   "c": 3,
+   "e": "TAT = 20 − 3 = 17, so WT = 17 − 6 = 11."
+  },
+  {
+   "ch": 4,
+   "q": "With τ₀ = 10, α = 0.5 and an actual burst t₀ = 6, the predicted next burst τ₁ is:",
+   "o": [
+    "6",
+    "8",
+    "10",
+    "16"
+   ],
+   "c": 1,
+   "e": "τ₁ = 0.5 × 6 + 0.5 × 10 = 3 + 5 = 8."
+  },
+  {
+   "ch": 4,
+   "q": "Jobs of 15, 8, 10 and 3 units all arrive at 0. What is the average waiting time under SJF?",
+   "o": [
+    "17.75",
+    "9.00",
+    "8.75",
+    "6.50"
+   ],
+   "c": 2,
+   "e": "SJF order 3, 8, 10, 15 gives waits 0, 3, 11, 21 → 35/4 = 8.75."
+  },
+  {
+   "ch": 4,
+   "q": "Under SRTF with P1 (0, 7), P2 (2, 4), P3 (4, 1), P4 (5, 4), the completion time of P1 is:",
+   "o": [
+    "16",
+    "17",
+    "7",
+    "15"
+   ],
+   "c": 0,
+   "e": "Gantt: P1 0–2, P2 2–4, P3 4–5, P2 5–7, P4 7–11, P1 11–16."
+  },
+  {
+   "ch": 4,
+   "q": "Which is NOT stored in a PCB?",
+   "o": [
+    "Program counter",
+    "CPU registers",
+    "List of open files",
+    "Compiler logs"
+   ],
+   "c": 3,
+   "e": "The PCB holds state, PID, PC, registers, scheduling, memory, accounting and I/O info — not compiler logs."
+  },
+  {
+   "ch": 4,
+   "q": "A ring buffer of size 10 has in = 3 and out = 4. Which is true?",
+   "o": [
+    "It is empty",
+    "It is full and holds 9 items",
+    "It holds 1 item",
+    "It is full and holds 10 items"
+   ],
+   "c": 1,
+   "e": "(3 + 1) mod 10 = 4 = out, so it is full; without a counter it holds BUFFER_SIZE − 1 = 9 items."
+  },
+  {
+   "ch": 4,
+   "q": "Which IPC mechanism is fastest in most OSes?",
+   "o": [
+    "Message passing",
+    "Signals",
+    "Shared memory",
+    "Pipes"
+   ],
+   "c": 2,
+   "e": "Shared memory needs no kernel involvement once set up, so it is fastest."
+  },
+  {
+   "ch": 4,
+   "q": "In direct message passing, a communication link is associated with:",
+   "o": [
+    "Exactly one pair of processes",
+    "Any number of processes sharing a mailbox",
+    "Only processes on different machines",
+    "The kernel only"
+   ],
+   "c": 0,
+   "e": "Direct links are established automatically between exactly one pair, with one link per pair."
+  },
+  {
+   "ch": 5,
+   "q": "The relocation register holds 14000 and the CPU generates logical address 346. The physical address is:",
+   "o": [
+    "13654",
+    "14346",
+    "346",
+    "17460"
+   ],
+   "c": 1,
+   "e": "physical = logical + relocation = 14000 + 346 = 14346."
+  },
+  {
+   "ch": 5,
+   "q": "Holes are 100, 500, 200, 300 and 600 KB. Best fit for a 212 KB request uses the:",
+   "o": [
+    "500 KB hole",
+    "600 KB hole",
+    "200 KB hole",
+    "300 KB hole"
+   ],
+   "c": 3,
+   "e": "Best fit picks the smallest hole that is big enough: 300 KB."
+  },
+  {
+   "ch": 5,
+   "q": "With 4-byte pages and page table 0→5, 1→6, 2→1, 3→2, logical address 13 maps to physical address:",
+   "o": [
+    "9",
+    "13",
+    "21",
+    "25"
+   ],
+   "c": 0,
+   "e": "13 = page 3, offset 1; frame 2 → 4 × 2 + 1 = 9."
+  },
+  {
+   "ch": 5,
+   "q": "A 72,766-byte process uses 2,048-byte pages. How much internal fragmentation results?",
+   "o": [
+    "1,086 bytes",
+    "1,024 bytes",
+    "962 bytes",
+    "0 bytes"
+   ],
+   "c": 2,
+   "e": "72,766 = 35 × 2048 + 1086, so 36 frames; waste = 2048 − 1086 = 962 bytes."
+  },
+  {
+   "ch": 5,
+   "q": "A 32-bit logical address space uses 4 KB pages. How many bits form the page number?",
+   "o": [
+    "12",
+    "22",
+    "10",
+    "20"
+   ],
+   "c": 3,
+   "e": "4 KB = 2¹² so the offset is 12 bits, leaving 32 − 12 = 20 bits for the page number."
+  },
+  {
+   "ch": 5,
+   "q": "tₘ = 100 ns, t_TLB = 20 ns, hit ratio 0.9. What is the effective access time?",
+   "o": [
+    "130 ns",
+    "120 ns",
+    "108 ns",
+    "200 ns"
+   ],
+   "c": 0,
+   "e": "0.9 × 120 + 0.1 × 220 = 108 + 22 = 130 ns."
+  },
+  {
+   "ch": 5,
+   "q": "A 100 MB process is swapped out and another 100 MB process swapped in at 50 MB/s. Total swap time?",
+   "o": [
+    "2 s",
+    "4 s",
+    "1 s",
+    "8 s"
+   ],
+   "c": 1,
+   "e": "Each transfer takes 100/50 = 2 s, so out + in = 4 s (4000 ms)."
+  },
+  {
+   "ch": 5,
+   "q": "Which technique eliminates external fragmentation?",
+   "o": [
+    "Segmentation",
+    "Variable partitioning",
+    "Paging",
+    "Worst fit"
+   ],
+   "c": 2,
+   "e": "Paging uses fixed-size frames so any free frame can be used; it only causes internal fragmentation."
+  },
+  {
+   "ch": 5,
+   "q": "What is the main purpose of ASIDs in TLB entries?",
+   "o": [
+    "To avoid flushing the TLB on every context switch",
+    "To make the TLB larger",
+    "To store protection bits for pages",
+    "To hash virtual page numbers"
+   ],
+   "c": 0,
+   "e": "ASIDs identify the owning process, giving address-space protection without flushing on each switch."
+  },
+  {
+   "ch": 6,
+   "q": "What is the average rotational latency of a 7,200 RPM disk?",
+   "o": [
+    "8.33 ms",
+    "2.08 ms",
+    "4.17 ms",
+    "7.2 ms"
+   ],
+   "c": 2,
+   "e": "½ × 60/7200 s = ½ × 8.33 ms ≈ 4.17 ms."
+  },
+  {
+   "ch": 6,
+   "q": "Which part of disk access time is usually the largest?",
+   "o": [
+    "Seek time",
+    "Rotational latency",
+    "Transfer time",
+    "RPS reconnection"
+   ],
+   "c": 0,
+   "e": "Seek time (typically 8–20 ms) is the largest contributor; transfer time is the smallest."
+  },
+  {
+   "ch": 6,
+   "q": "How many parity bits does a Hamming code need for 11 data bits?",
+   "o": [
+    "3",
+    "5",
+    "11",
+    "4"
+   ],
+   "c": 3,
+   "e": "2ʳ ≥ 11 + r + 1: r = 4 gives 16 ≥ 16."
+  },
+  {
+   "ch": 6,
+   "q": "Data bits D1 D2 D3 D4 = 1 0 1 1 are encoded as Hamming (7,4) with even parity. The code word is:",
+   "o": [
+    "1011011",
+    "0110011",
+    "0111100",
+    "0110111"
+   ],
+   "c": 1,
+   "e": "P1 = 0, P2 = 1, P4 = 0 give positions 1–7 = 0 1 1 0 0 1 1."
+  },
+  {
+   "ch": 6,
+   "q": "The code word 0110011 is received as 0110111 (even parity). Which bit is wrong?",
+   "o": [
+    "Bit 3",
+    "Bit 7",
+    "Bit 5",
+    "Bit 2"
+   ],
+   "c": 2,
+   "e": "P1 and P4 fail while P2 passes, so the error position is 1 + 4 = 5."
+  },
+  {
+   "ch": 6,
+   "q": "A RAID 5 array (N + 1 disks) is built from five 2 TB disks. How much usable capacity is there?",
+   "o": [
+    "8 TB",
+    "10 TB",
+    "5 TB",
+    "6 TB"
+   ],
+   "c": 0,
+   "e": "N + 1 = 5 gives N = 4 data disks' worth of space: 4 × 2 TB = 8 TB."
+  },
+  {
+   "ch": 6,
+   "q": "Which RAID level stores a dedicated parity disk that becomes a bottleneck on every write?",
+   "o": [
+    "RAID 1",
+    "RAID 5",
+    "RAID 6",
+    "RAID 4"
+   ],
+   "c": 3,
+   "e": "RAID 4 keeps parity on one disk, which every write must update; RAID 5 distributes it."
+  },
+  {
+   "ch": 6,
+   "q": "Which RAID level can survive any two disk failures?",
+   "o": [
+    "RAID 5",
+    "RAID 6",
+    "RAID 0",
+    "RAID 1"
+   ],
+   "c": 1,
+   "e": "RAID 6 keeps dual parity (P and Q) and tolerates up to two failures."
+  },
+  {
+   "ch": 6,
+   "q": "Reading 2,500 random sectors at 6.008 ms each takes about 15,020 ms, versus 34 ms sequentially. Why?",
+   "o": [
+    "Random access uses smaller sectors",
+    "Transfer time grows for random sectors",
+    "Every random sector pays a full seek and rotational delay",
+    "The disk spins slower for random reads"
+   ],
+   "c": 2,
+   "e": "Sequential reads seek once; random reads repeat Tₛ + Tᵣ for every sector."
+  }
+ ],
+ "practice": [
+  {
+   "ch": 1,
+   "q": "Name the four components of a computer system and give one example of each.",
+   "a": "- Hardware — e.g. the CPU (also memory, I/O devices).\n- Operating system — e.g. Linux (or Windows).\n- Application programs — e.g. a web browser (or compiler, word processor).\n- Users — people (or machines, other computers)."
+  },
+  {
+   "ch": 1,
+   "q": "State two reasons an OS is needed when several applications share one machine.",
+   "a": "- To share common resources (hardware, network) fairly and efficiently among many applications.\n- To give applications one standard interface, instead of each application managing the hardware itself — which does not scale."
+  },
+  {
+   "ch": 1,
+   "q": "Why is \"Linux\" often used loosely, and what does a complete Linux system consist of?",
+   "a": "Strictly, Linux is only the **kernel** (developed by Linus Torvalds). A complete Linux system = Linux kernel + GNU system utilities and libraries + additional tools and scripts."
+  },
+  {
+   "ch": 1,
+   "q": "List the three steps of computer start-up, naming where each step takes place (firmware, disk, memory).",
+   "a": "- 1. The bootstrap program runs from firmware (ROM/EPROM).\n- 2. The OS kernel is loaded from disk into memory.\n- 3. The OS executes from memory and takes control of the system."
+  },
+  {
+   "ch": 1,
+   "q": "Give three differences between a kernel and a shell.",
+   "a": "- Mode: kernel runs in privileged (kernel) mode; shell runs in user mode.\n- Role: kernel manages hardware, processes, memory and devices; shell interprets user commands and passes them to the kernel.\n- Start: kernel is loaded at boot; shell starts at login or when a terminal opens."
+  },
+  {
+   "ch": 1,
+   "q": "What is the main purpose of an operating system? (A) compiling programs (B) editing text files (C) managing hardware resources (D) connecting to the internet",
+   "a": "**(C)** managing hardware resources."
+  },
+  {
+   "ch": 1,
+   "q": "Which of these is not a function of the operating system? (A) memory management (B) compiler design (C) file management (D) process scheduling",
+   "a": "**(B)** compiler design."
+  },
+  {
+   "ch": 1,
+   "q": "The part of the OS that manages CPU execution and process switching is the: (A) shell (B) file system (C) BIOS (D) kernel",
+   "a": "**(D)** kernel."
+  },
+  {
+   "ch": 1,
+   "q": "Which allows multiple users to run programs simultaneously? (A) single-tasking system (B) real-time system (C) multi-user operating system (D) batch system",
+   "a": "**(C)** multi-user operating system."
+  },
+  {
+   "ch": 2,
+   "q": "Compare monolithic and microkernel structures in terms of performance, reliability and fault isolation.",
+   "a": "- Monolithic: very high performance; low reliability (one bug can crash the system); weak fault isolation.\n- Microkernel: lower performance (IPC overhead); high reliability; strong fault isolation (services run in user space)."
+  },
+  {
+   "ch": 2,
+   "q": "Why does a modular kernel combine \"monolithic speed with microkernel flexibility\"? What is its remaining weakness?",
+   "a": "A core kernel with run-time loadable modules gives fast in-kernel calls (like monolithic) plus extensibility (modules added or removed at run time). Weakness: modules run in kernel mode, so a bad module can still crash the system."
+  },
+  {
+   "ch": 2,
+   "q": "Explain how multiprogramming raises CPU utilisation. Which four OS features does it need?",
+   "a": "Several jobs are kept in memory; whenever the running job waits for I/O, the CPU switches to another resident job instead of sitting idle.\n\nFeatures needed: I/O management, memory management, CPU scheduling and device allocation."
+  },
+  {
+   "ch": 2,
+   "q": "Distinguish symmetric and asymmetric multiprocessing; and symmetric and asymmetric clustering.",
+   "a": "- SMP: each CPU runs an identical copy of the OS; copies communicate as needed.\n- Asymmetric multiprocessing: a master CPU schedules and allocates work to slave CPUs.\n- Asymmetric clustering: one server active, others on standby monitoring it.\n- Symmetric clustering: all servers run applications and monitor each other."
+  },
+  {
+   "ch": 2,
+   "q": "Classify as hard or soft real-time: airbag controller, online video game, flight control, multimedia player.",
+   "a": "- Hard: airbag controller, flight control.\n- Soft: online video game, multimedia player."
+  },
+  {
+   "ch": 2,
+   "q": "Why is a distributed system called \"loosely coupled\" and a multiprocessor \"tightly coupled\"?",
+   "a": "Distributed nodes each have their own local memory and communicate over a network (loose). Multiprocessor CPUs share the bus, clock and often memory (tight)."
+  },
+  {
+   "ch": 2,
+   "q": "The primary purpose of a mainframe system: (A) gaming performance (B) personal data storage (C) mobile computing (D) large-scale transaction processing",
+   "a": "**(D)** large-scale transaction processing."
+  },
+  {
+   "ch": 2,
+   "q": "In a batch system, jobs are processed: (A) as soon as they arrive (B) only at boot (C) after jobs are collected into a batch (D) in real time",
+   "a": "**(C)** after jobs are collected into a batch."
+  },
+  {
+   "ch": 2,
+   "q": "Which component handles job scheduling in a batch system? (A) control unit (B) RAM (C) operating system (D) input device",
+   "a": "**(C)** operating system."
+  },
+  {
+   "ch": 2,
+   "q": "Main objective of multiprogramming: (A) reduce memory usage (B) graphical interface (C) improve battery performance (D) increase CPU utilisation",
+   "a": "**(D)** increase CPU utilisation."
+  },
+  {
+   "ch": 2,
+   "q": "What does a time-sharing system use to serve many users? (A) CPU scheduling and multiprogramming (B) priority queueing (C) batch processing (D) virtual reality",
+   "a": "**(A)** CPU scheduling and multiprogramming."
+  },
+  {
+   "ch": 2,
+   "q": "Which mechanism lets the CPU switch efficiently between programs? (A) saving the state of one program and loading the state of another (B) loading from a CD-ROM (C) connecting to a LAN (D) defragmenting the disk",
+   "a": "**(A)** saving the state of one program and loading the state of another."
+  },
+  {
+   "ch": 2,
+   "q": "Another name for a multiprocessor system: (A) real-time (B) distributed (C) tightly coupled (D) batch",
+   "a": "**(C)** tightly coupled."
+  },
+  {
+   "ch": 3,
+   "q": "Define a system call and explain why programs normally use an API instead.",
+   "a": "A system call is the interface between user programs and the services offered by the OS. Programs use an API (Win32, POSIX, Java) because it hides OS-specific details and gives portability; the caller only needs the API's behaviour and return values."
+  },
+  {
+   "ch": 3,
+   "q": "Trace what happens, step by step, when an application calls open().",
+   "a": "- 1. The application (user mode) calls the API function `open()`.\n- 2. The system-call interface looks up the call by its system-call number.\n- 3. The CPU switches to kernel mode and the kernel runs the real `open()`.\n- 4. The kernel returns status/result, control switches back to user mode and the application resumes."
+  },
+  {
+   "ch": 3,
+   "q": "A call needs 12 parameters but the CPU has only 6 free registers. Which two methods can be used and how do they differ from the register method?",
+   "a": "- Memory block/table: parameters stored in memory, the block's address passed in a register.\n- Stack: the program pushes parameters, the OS pops them.\n\nNeither is limited by the number of registers, whereas the register method is."
+  },
+  {
+   "ch": 3,
+   "q": "Classify fork(), lseek(), ioctl(), pipe(), chown() and gettimeofday() into the six categories.",
+   "a": "- `fork()` → process control\n- `lseek()` → file management\n- `ioctl()` → device management\n- `pipe()` → communication\n- `chown()` → protection\n- `gettimeofday()` → information maintenance"
+  },
+  {
+   "ch": 3,
+   "q": "What is the system-call number used for?",
+   "a": "It indexes the system-call table so the system-call interface can find the kernel routine that implements the call."
+  },
+  {
+   "ch": 3,
+   "q": "What is a system call? (A) a user-level program (B) a compiler instruction (C) a hardware interrupt (D) an interface between user programs and the OS kernel",
+   "a": "**(D)** an interface between user programs and the OS kernel."
+  },
+  {
+   "ch": 3,
+   "q": "In which mode does a system call execute? (A) user mode (B) supervisor mode only (C) kernel mode (D) virtual mode",
+   "a": "**(C)** kernel mode."
+  },
+  {
+   "ch": 3,
+   "q": "Which call creates a new process in UNIX/Linux? (A) wait() (B) exec() (C) fork() (D) exit()",
+   "a": "**(C)** `fork()`."
+  },
+  {
+   "ch": 3,
+   "q": "Which parameter-passing method stores parameters in a memory block and passes its address in a register? (A) stack (B) cache (C) register (D) table (block)",
+   "a": "**(D)** table (block)."
+  },
+  {
+   "ch": 3,
+   "q": "Best description of the purpose of system calls: (A) controlled access to OS services (B) compile user programs (C) let users manage hardware directly (D) replace application programs",
+   "a": "**(A)** controlled access to OS services."
+  },
+  {
+   "ch": 3,
+   "q": "A protection-related system call: (A) chmod() (B) fork() (C) read() (D) socket()",
+   "a": "**(A)** `chmod()`."
+  },
+  {
+   "ch": 3,
+   "q": "After a successful fork(), how many processes exist? (A) 0 (B) 1 (C) 2 (D) depends on OS",
+   "a": "**(C)** 2 — the parent and the new child."
+  },
+  {
+   "ch": 4,
+   "q": "Differentiate a program and a process. Which sections make up a process in memory, and in which direction do the heap and stack grow?",
+   "a": "A program is a passive file on disk; a process is a program in execution. Sections: text, data, heap and stack. The heap grows upward and the stack grows downward (toward each other)."
+  },
+  {
+   "ch": 4,
+   "q": "Draw the process-state diagram and name the event that causes each transition.",
+   "a": "- new → ready: admitted\n- ready → running: scheduler dispatch\n- running → ready: interrupt (e.g. time slice expires)\n- running → waiting: I/O or event wait\n- waiting → ready: I/O or event completion\n- running → terminated: exit"
+  },
+  {
+   "ch": 4,
+   "q": "Compute TAT and WT for a process with arrival 3, burst 6 and completion 20.",
+   "a": "TAT = CT − AT = 20 − 3 = **17**. WT = TAT − BT = 17 − 6 = **11**."
+  },
+  {
+   "ch": 4,
+   "q": "Predict the next burst with τ₀ = 8, α = 0.25 and an actual burst t₀ = 12.",
+   "a": "τ₁ = α·t₀ + (1 − α)·τ₀ = 0.25(12) + 0.75(8) = 3 + 6 = **9**."
+  },
+  {
+   "ch": 4,
+   "q": "A ring buffer of size 10 has in = 3, out = 4. Is it full? How many items does it hold?",
+   "a": "(in + 1) mod 10 = 4 = out, so it is **full**. It holds **9** items (BUFFER_SIZE − 1)."
+  },
+  {
+   "ch": 4,
+   "q": "Compare shared memory and message passing. Why does shared memory need user-managed synchronisation?",
+   "a": "- Shared memory: a shared region read/written by processes; managed by programmers; faster (no kernel involvement once set up); suits processes on the same machine.\n- Message passing: messages exchanged via the OS; managed by the kernel; slower (kernel call per message); suits distributed systems.\n\nShared memory bypasses the kernel, so the programmer must prevent race conditions."
+  },
+  {
+   "ch": 4,
+   "q": "List the PCB fields used during a context switch. Why is context-switch time \"pure overhead\"?",
+   "a": "Program counter, CPU registers, process state, scheduling information and memory-management information are saved for the old process and loaded for the new one. It is pure overhead because no useful computation is done for any process during the switch."
+  },
+  {
+   "ch": 4,
+   "q": "Explain the mailbox-sharing problem and one solution.",
+   "a": "If P1, P2 and P3 share mailbox A and P1 sends, it is unclear whether P2 or P3 receives. Solutions: allow a link with at most two processes; allow only one process at a time to execute `receive()`; or let the system pick the receiver arbitrarily and notify the sender."
+  },
+  {
+   "ch": 4,
+   "q": "A process moves from running to waiting usually because of: (A) completion (B) a segmentation fault (C) arrival of a higher-priority process (D) an I/O request",
+   "a": "**(D)** an I/O request."
+  },
+  {
+   "ch": 4,
+   "q": "The part of the PCB most directly involved in a context switch: (A) process priority (B) I/O queue pointers (C) memory limits (D) CPU register values",
+   "a": "**(D)** CPU register values."
+  },
+  {
+   "ch": 4,
+   "q": "The PCB does not contain: (A) process ID (B) process state (C) CPU registers (D) compiler logs",
+   "a": "**(D)** compiler logs."
+  },
+  {
+   "ch": 4,
+   "q": "Not a valid process state: (A) compiling (B) waiting (C) ready (D) executing",
+   "a": "**(A)** compiling."
+  },
+  {
+   "ch": 4,
+   "q": "SRTF scheduling: P1 (arrival 0, burst 7), P2 (2, 4), P3 (4, 1), P4 (5, 4). Completion time of P1: (A) 16 (B) 17 (C) 7 (D) 15",
+   "a": "**(A)** 16. Gantt: P1 0–2, P2 2–4, P3 4–5, P2 5–7, P4 7–11, P1 11–16."
+  },
+  {
+   "ch": 4,
+   "q": "What triggers a context switch? (A) system shutdown (B) process completion (C) timer interrupt or I/O interrupt (D) cache miss",
+   "a": "**(C)** timer interrupt or I/O interrupt."
+  },
+  {
+   "ch": 4,
+   "q": "Fastest IPC mechanism in most OSes: (A) pipes (B) signals (C) message passing (D) shared memory",
+   "a": "**(D)** shared memory."
+  },
+  {
+   "ch": 4,
+   "q": "The bounded buffer is mainly used to: (A) prevent memory leaks (B) eliminate synchronisation (C) speed up the producer (D) prevent buffer overflow and underflow",
+   "a": "**(D)** prevent buffer overflow and underflow."
+  },
+  {
+   "ch": 4,
+   "q": "The \"convoy effect\" occurs when: (A) a short process runs before a long one (B) the CPU is idle for long (C) all processes arrive together (D) a long process delays the execution of short processes",
+   "a": "**(D)** a long process delays the execution of short processes."
+  },
+  {
+   "ch": 4,
+   "q": "Tool most commonly used to solve producer–consumer: (A) paging (B) virtual memory (C) deadlock detection (D) semaphores",
+   "a": "**(D)** semaphores."
+  },
+  {
+   "ch": 4,
+   "q": "If the producer tries to add data when the buffer is full it must: (A) terminate (B) create a new buffer (C) wait until a consumer removes an item (D) overwrite old data",
+   "a": "**(C)** wait until a consumer removes an item."
+  },
+  {
+   "ch": 4,
+   "q": "Worked example: four jobs J1 = 15, J2 = 8, J3 = 10, J4 = 3 (all at time 0). Compare average waiting time under FCFS and SJF.",
+   "a": "- FCFS (15, 8, 10, 3): waits 0, 15, 23, 33 → 71/4 = **17.75**.\n- SJF (3, 8, 10, 15): waits 0, 3, 11, 21 → 35/4 = **8.75**.\n\nRunning the short job first cuts the average wait by more than half."
+  },
+  {
+   "ch": 4,
+   "q": "GATE-CS-2011: pre-emptive SJF with P0 (arrival 0, burst 9), P1 (1, 4), P2 (2, 9). Find the average waiting time.",
+   "a": "Gantt: P0 0–1, P1 1–5, P0 5–13, P2 13–22. WT = P0 13 − 0 − 9 = 4; P1 5 − 1 − 4 = 0; P2 22 − 2 − 9 = 11. Average = 15/3 = **5.0 ms**."
+  },
+  {
+   "ch": 4,
+   "q": "SRTF: P1 (0, 5), P2 (1, 3), P3 (2, 3), P4 (4, 1). Find the average turnaround time.",
+   "a": "Gantt: P1 0–1, P2 1–4, P4 4–5, P3 5–8, P1 8–12. TAT = 12, 3, 6, 1 → 22/4 = **5.5**."
+  },
+  {
+   "ch": 4,
+   "q": "GATE-CS-2007: SRTF with P1 (burst 20, arrival 0), P2 (25, 15), P3 (10, 30), P4 (15, 45). Find the total waiting time of P2. Options: 5, 15, 40, 55.",
+   "a": "Gantt: P1 0–20, P2 20–30, P3 30–40, P2 40–55, P4 55–70. WT(P2) = 55 − 15 − 25 = **15**."
+  },
+  {
+   "ch": 5,
+   "q": "A relocation register holds 14000 and the limit register 3000. What happens for logical addresses 2999 and 3200?",
+   "a": "- 2999 < 3000 → physical = 14000 + 2999 = **16999**.\n- 3200 ≥ 3000 → **trap** (addressing error)."
+  },
+  {
+   "ch": 5,
+   "q": "Place 212, 417, 112, 426 KB in holes 100, 500, 200, 300, 600 KB with worst fit. Which processes are allocated?",
+   "a": "212 → 600 (388 left); 417 → 500 (83 left); 112 → 388 (276 left); 426 → none (largest hole is 300). **Three** processes are allocated; 426 KB is not."
+  },
+  {
+   "ch": 5,
+   "q": "A 32-bit address space uses 4 KB pages. How many bits are the page number and the offset? How many page-table entries are there?",
+   "a": "Offset = **12** bits (4 KB = 2¹²); page number = **20** bits; entries = 2²⁰ = **1,048,576**."
+  },
+  {
+   "ch": 5,
+   "q": "With tₘ = 100 ns, t_TLB = 0 and h = 0.95, find the EAT. What hit ratio gives an EAT of 110 ns?",
+   "a": "EAT = 0.95 × 100 + 0.05 × 200 = **105 ns**. For 110 ns: 100 + 100(1 − h) = 110 → 1 − h = 0.1 → **h = 0.9**."
+  },
+  {
+   "ch": 5,
+   "q": "A 90,000-byte process uses 4 KB pages. How many frames does it need and how much internal fragmentation results?",
+   "a": "90,000 / 4096 = 21.97 → **22 frames**. 22 × 4096 = 90,112, so waste = 90,112 − 90,000 = **112 bytes**."
+  },
+  {
+   "ch": 5,
+   "q": "A 32-bit address with 4 KB pages uses two-level paging with a 10-bit inner index. How many bits index the outer table?",
+   "a": "Page number = 20 bits; inner index = 10 bits → outer index = **10 bits**."
+  },
+  {
+   "ch": 5,
+   "q": "A 200 MB process is swapped out and a 100 MB process in at 100 MB/s. Find the swap time.",
+   "a": "Out: 200/100 = 2 s; in: 100/100 = 1 s; total = **3 s**."
+  },
+  {
+   "ch": 5,
+   "q": "Compare internal and external fragmentation and say which techniques remove each.",
+   "a": "- Internal: waste inside an allocated block (e.g. paging's last frame).\n- External: free memory scattered in non-contiguous holes (variable partitions, segmentation).\n\nCompaction and paging (non-contiguous allocation) remove external fragmentation; smaller pages reduce internal fragmentation."
+  },
+  {
+   "ch": 5,
+   "q": "Disadvantage of best fit: (i) leads to large unused blocks (ii) time-consuming search for the smallest suitable hole (iii) always highest fragmentation (iv) allocates nothing. (A) i (B) iii (C) iv (D) ii",
+   "a": "**(D)** (ii) — a time-consuming search of the whole list for the smallest suitable hole."
+  },
+  {
+   "ch": 5,
+   "q": "Holes 100, 500, 200, 300, 600 KB; best fit for a 212 KB request uses: (A) 500 (B) 600 (C) 200 (D) 300",
+   "a": "**(D)** 300 KB — the smallest hole that is big enough."
+  },
+  {
+   "ch": 5,
+   "q": "Holes 6, 15, 12 KB; requests 10, 2, 14 KB. Which strategy satisfies all three? (A) best fit (B) first fit (C) worst fit (D) next fit",
+   "a": "**(A)** best fit: 10 → 12, 2 → 2 (left of 12), 14 → 15. The other strategies fail on 14 KB."
+  },
+  {
+   "ch": 5,
+   "q": "Holes 120, 25, 90, 30, 45, 75 KB; requests 35, 15, 80 KB; worst fit. Which hole gets the 80 KB request? (A) 90 (B) 45 (C) 75 (D) 120",
+   "a": "**(D)** the 120 KB hole (85 KB left in it by then)."
+  },
+  {
+   "ch": 5,
+   "q": "Fixed partitions 100, 260, 60, 180, 30 KB; P1–P4 = 180, 20, 120, 130 KB; first fit. Which process gets no memory? (A) P4 (B) P1 (C) P2 (D) P3",
+   "a": "**(A)** P4. First fit puts P1 in 260, P2 in 100, P3 in 180; P4 = 130 finds only 80, 80, 60, 60, 30 left."
+  },
+  {
+   "ch": 5,
+   "q": "Partitions 300, 400, 450, 500, 200, 250 KB; requests 200, 420, 220, 230 KB; next fit. Which partitions stay unallocated? (A) 200 & 400 (B) 200 & 250 (C) 200 & 300 (D) 200, 250 & 400",
+   "a": "With the slides' next-fit convention (resume after the last hole used): 300, 450, 500, 250 are used → unallocated 400 & 200 = **(A)**. With the textbook convention (resume at the last hole): 300, 450, 500 (twice) → **(D)**."
+  },
+  {
+   "ch": 5,
+   "q": "Partitions 200, 400, 600, 500, 300, 250 KB; requests 357, 210, 468, 491 KB; best fit. Which partitions are NOT allotted? (A) 200 & 300 (B) 250 & 300 (C) 200 & 250 (D) 300 & 400",
+   "a": "**(A)** 200 & 300. 357 → 400, 210 → 250, 468 → 500, 491 → 600."
+  },
+  {
+   "ch": 5,
+   "q": "Five partitions 120, 500, 220, 320, 400 KB; processes A = 212, B = 95, C = 430, D = 120 KB arrive in order. Allocate with first, best and worst fit; which is most efficient?",
+   "a": "- First fit: A → 500, B → 120, C → none, D → 288 (left of 500).\n- Best fit: A → 220, B → 120, C → 500, D → 320.\n- Worst fit: A → 500, B → 400, C → none, D → 320.\n\n**Best fit** is most efficient — the only one that places all four."
+  },
+  {
+   "ch": 5,
+   "q": "Requests 25 K, 50 K, 100 K, 75 K; free holes 50 K, 75 K, 150 K, 175 K, 300 K. Which satisfies the requirement: first fit, best fit, neither or both?",
+   "a": "First fit: 25 → 50, 50 → 75, 100 → 150, 75 → 175. Best fit gives the same placements. Answer: **both**."
+  },
+  {
+   "ch": 5,
+   "q": "A two-level paging system has a TLB; memory access 70 ms, EAT 118 ms, hit ratio 90%. Find the TLB access time.",
+   "a": "Hit: t_TLB + tₘ; miss: t_TLB + 3tₘ. 118 = 0.9(t_TLB + 70) + 0.1(t_TLB + 210) = t_TLB + 63 + 21 = t_TLB + 84 → **t_TLB = 34 ms**."
+  },
+  {
+   "ch": 6,
+   "q": "Find the average rotational latency of a 10,000 RPM disk.",
+   "a": "½ × 60/10,000 s = **3 ms**."
+  },
+  {
+   "ch": 6,
+   "q": "A disk has Tₛ = 8 ms, 7,200 RPM, 1 MB per track. Find the time to read 8 KB, using Tₛ + Tᵣ + b/(rN).",
+   "a": "r = 120 rev/s; Tᵣ = 4.17 ms; Tₜ = 8192/(120 × 1,048,576) = 0.065 ms; total = 8 + 4.17 + 0.065 ≈ **12.23 ms**."
+  },
+  {
+   "ch": 6,
+   "q": "A file of 1,000 sectors lies on consecutive tracks of 250 sectors each; seek 5 ms, 6,000 RPM. Find the sequential read time.",
+   "a": "Revolution = 10 ms, Tᵣ = 5 ms; 4 tracks. First track = 5 + 5 + 10 = 20 ms; 3 more = 3 × (5 + 10) = 45 ms; total = **65 ms**."
+  },
+  {
+   "ch": 6,
+   "q": "Why is random access to the same data so much slower than sequential access?",
+   "a": "Each random sector pays a full seek and rotational delay, while sequential reads seek once and then stream whole tracks (15.02 s vs 34 ms in the guide's example)."
+  },
+  {
+   "ch": 6,
+   "q": "How many parity bits are needed for 11 data bits?",
+   "a": "2ʳ ≥ 11 + r + 1: r = 4 gives 16 ≥ 16 → **4** parity bits."
+  },
+  {
+   "ch": 6,
+   "q": "Encode data 1 1 0 0 as a Hamming (7,4) word with even parity.",
+   "a": "D1..D4 = 1, 1, 0, 0 at positions 3, 5, 6, 7.\n- P1 (3, 5, 7) = 1, 1, 0 → two 1s → P1 = 0\n- P2 (3, 6, 7) = 1, 0, 0 → one 1 → P2 = 1\n- P4 (5, 6, 7) = 1, 0, 0 → one 1 → P4 = 1\n\nCode word: **0111100**."
+  },
+  {
+   "ch": 6,
+   "q": "Detect and correct the error in 1101101 (even parity).",
+   "a": "Bits 1–7 = 1 1 0 1 1 0 1.\n- P1 (1, 3, 5, 7) = 1, 0, 1, 1 → three 1s → fails\n- P2 (2, 3, 6, 7) = 1, 0, 0, 1 → two → OK\n- P4 (4, 5, 6, 7) = 1, 1, 0, 1 → three → fails\n\nError position = 1 + 4 = 5; flip bit 5 → **1101001**."
+  },
+  {
+   "ch": 6,
+   "q": "Compare RAID 4 and RAID 5, and say which levels survive two disk failures.",
+   "a": "RAID 4 keeps parity on a dedicated disk (a write bottleneck); RAID 5 distributes parity across all disks. Only **RAID 6** survives any two failures (RAID 10 only if the failed disks are in different mirror pairs)."
+  },
+  {
+   "ch": 6,
+   "q": "In RAID, striping mainly improves: (A) safety (B) speed (C) cost (D) capacity of one disk",
+   "a": "**(B)** speed."
+  },
+  {
+   "ch": 6,
+   "q": "Which RAID level has no redundancy? (A) 0 (B) 1 (C) 5 (D) 6",
+   "a": "**(A)** RAID 0."
+  },
+  {
+   "ch": 6,
+   "q": "Only 50% of the raw capacity is usable in: (A) RAID 0 (B) RAID 1 (C) RAID 5 (D) RAID 6",
+   "a": "**(B)** RAID 1."
+  },
+  {
+   "ch": 6,
+   "q": "Parity spread over all disks is used in: (A) RAID 3 (B) RAID 4 (C) RAID 5 (D) RAID 0",
+   "a": "**(C)** RAID 5."
+  },
+  {
+   "ch": 6,
+   "q": "Hamming parity bits are placed at positions: (A) 1, 3, 5 (B) 1, 2, 4, 8 (C) 2, 4, 6 (D) any",
+   "a": "**(B)** 1, 2, 4, 8 (powers of 2)."
+  },
+  {
+   "ch": 6,
+   "q": "Average rotational latency is: (A) one rotation (B) half a rotation (C) two rotations (D) seek time",
+   "a": "**(B)** half a rotation."
+  },
+  {
+   "ch": 6,
+   "q": "Is there an error in the Hamming code 0111001? If so, where, and what is the corrected code?",
+   "a": "P1 (1, 3, 5, 7) = 0, 1, 0, 1 → OK; P2 (2, 3, 6, 7) = 1, 1, 0, 1 → fails; P4 (4, 5, 6, 7) = 1, 0, 0, 1 → OK. Error at bit **2**; corrected code **0011001**."
+  }
+ ]
+}

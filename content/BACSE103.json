@@ -1,0 +1,1571 @@
+{
+ "code": "BACSE103",
+ "name": "Computation Structures",
+ "chapters": [
+  {
+   "n": 1,
+   "title": "Number Systems, Boolean Minimisation and Combinational Circuits",
+   "items": [
+    "Number-base conversions",
+    "Logic gates",
+    "Karnaugh maps",
+    "Combinational circuit design procedure",
+    "Half and full adders; half and full subtractors",
+    "Carry look-ahead adder",
+    "Multiplexers",
+    "Demultiplexers",
+    "Decoders",
+    "Encoders"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Sequential Circuits: Latches, Flip-Flops, Counters, Registers and State Machines",
+   "items": [
+    "Combinational versus sequential circuits",
+    "Latches and flip-flops",
+    "Level and edge triggering; setup and hold time",
+    "Characteristic and excitation tables",
+    "SR flip-flop",
+    "JK flip-flop",
+    "Race-around condition and master–slave JK",
+    "D and T flip-flops",
+    "Flip-flop conversion",
+    "Counters",
+    "State machines: Mealy and Moore",
+    "Shift registers"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Computer Arithmetic and Instruction Set Architecture",
+   "items": [
+    "Von Neumann and Harvard architectures; instruction cycle",
+    "Signed number representation",
+    "Unsigned multiplication (shift-and-add)",
+    "Booth's algorithm",
+    "Modified Booth (radix-4) multiplication",
+    "Division of unsigned integers (restoring and non-restoring)",
+    "Instruction set architecture: formats and instruction types",
+    "The IAS instruction set",
+    "IAS assembly programs",
+    "Addressing modes",
+    "Memory traffic of an IAS program",
+    "RISC versus CISC"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Memory Systems, Cache Memory and I/O Organisation",
+   "items": [
+    "Memory chips and address maps",
+    "Building larger memories from smaller chips",
+    "Characteristics of memory systems",
+    "Memory hierarchy; SRAM versus DRAM",
+    "Cache memory principles",
+    "Mapping functions and address fields",
+    "Replacement algorithms (FIFO, LRU, Optimal)",
+    "Interrupts and interrupt service routines",
+    "Programmed I/O, interrupt-driven I/O and DMA"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Microprocessors, Microcontrollers and the ARM Architecture",
+   "items": [
+    "Microprocessor operations and buses",
+    "Microprocessor versus microcontroller",
+    "The 8086 microprocessor",
+    "The 8051 microcontroller",
+    "ARM7-TDMI architecture",
+    "ARM register organisation and CPSR",
+    "ARM processor operating modes",
+    "The ARM 3-stage pipeline",
+    "ILP and pipelining; TLP and multithreading",
+    "ARM stacks and subroutines",
+    "ARM assembly programs"
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "ch": 1,
+   "title": "Number systems and base conversion",
+   "body": "# Positional number systems\nA number in base (radix) r with digits dₙ₋₁ … d₁d₀.d₋₁d₋₂ … has value ∑ dᵢ·rⁱ.\n- Binary: r = 2 (digits 0–1)\n- Octal: r = 8 (digits 0–7)\n- Decimal: r = 10\n- Hexadecimal: r = 16 (0–9, A–F with A=10, B=11, C=12, D=13, E=14, F=15)\n\n# The five conversion rules\n- **Any base → decimal:** multiply each digit by its place value rⁱ and add. Fractional digits use r⁻¹, r⁻², …\n- **Decimal → base r (integer part):** divide repeatedly by r; the remainders read **bottom to top** are the digits.\n- **Decimal → base r (fraction):** multiply the fraction repeatedly by r; the integer parts read **top to bottom** are the digits. Many fractions never terminate, so stop at the required precision (truncate).\n- **Binary ↔ octal:** group bits in 3s from the binary point outwards. **Binary ↔ hex:** group in 4s. Pad the ends with zeros.\n- **Octal ↔ hex:** go through binary.\n\n**Grouping tip:** group the integer part from the right and the fractional part from the left: 1100110.10100110₂ → 001 100 110.101 001 100₂ = (146.514)₈.\n\n# Worked example: 389₁₀\nDivide by 2: 389 = 2(194)+1, 194 = 2(97)+0, 97 = 2(48)+1, 48 = 2(24)+0, 24 = 2(12)+0, 12 = 2(6)+0, 6 = 2(3)+0, 3 = 2(1)+1, 1 = 2(0)+1. Reading remainders from last to first: 110000101.\n- Groups of 3: 110 000 101 → (605)₈\n- Groups of 4: 0001 1000 0101 → (185)₁₆\nSo 389₁₀ = 110000101₂ = 605₈ = 185₁₆.\n\n# Worked example: 521.678₁₀ (4 fractional places)\nInteger: 521 = 1000001001₂ = 1011₈.\nFraction ×2: 0.678→1.356 (1), 0.356→0.712 (0), 0.712→1.424 (1), 0.424→0.848 (0) → .1010\nFraction ×8: 0.678→5.424 (5), 0.424→3.392 (3), 0.392→3.136 (3), 0.136→1.088 (1) → .5331\nAnswer: 521.678₁₀ ≈ 1000001001.1010₂ ≈ 1011.5331₈ (truncated, not exact).\n\n# Useful results from the answer tables\n- 1023 = 1111111111₂ = 1777₈ = 3FF₁₆; 4095 = FFF₁₆; 9999 = 270F₁₆\n- (1F3)₁₆ = 499; (B4A)₁₆ = 2890; (745.46)₈ = 485.59375\n- (6F)₁₆ = (157)₈; (175)₈ = (7D)₁₆; (10100110101111)₂ = (29AF)₁₆\n- (306.D)₁₆ = 0011 0000 0110.1101₂\n\n**Common mistake:** reading remainders top to bottom. For an integer the last remainder is the MSB; for a fraction the first integer part is the most significant digit.",
+   "kp": [
+    "Value of a base-r number = ∑ dᵢ·rⁱ",
+    "Integer part: divide by r, read remainders upward",
+    "Fraction: multiply by r, read integer parts downward; truncate non-terminating fractions",
+    "Binary ↔ octal: groups of 3; binary ↔ hex: groups of 4, working outwards from the point",
+    "Octal ↔ hex always goes through binary",
+    "2¹⁰ = 1024, 2¹¹ = 2048, 2¹² = 4096"
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Logic gates and Karnaugh-map minimisation",
+   "body": "# Logic gates\nA logic gate implements a Boolean function of one or more binary inputs.\n- NOT: Y = A' (1 when input is 0)\n- AND: Y = AB (1 when all inputs are 1)\n- OR: Y = A + B (1 when at least one input is 1)\n- NAND: Y = (AB)' (1 when not all inputs are 1)\n- NOR: Y = (A + B)' (1 only when all inputs are 0)\n- XOR: Y = A ⊕ B = A'B + AB' (1 when inputs differ)\n- XNOR: Y = (A ⊕ B)' = AB + A'B' (1 when inputs are equal)\n\n**NAND and NOR are universal gates:** any Boolean function can be built from NAND alone or NOR alone. With NAND: NOT = (A·A)'; AND = NAND followed by a NAND used as NOT; OR: A + B = (A'·B')' (invert each input with a NAND, then NAND them). NOR gives the dual constructions.\n**De Morgan:** (AB)' = A' + B' and (A + B)' = A'B'.\n\n# Karnaugh maps\nA K-map is a grid of 2ⁿ cells, one per minterm, in **Gray-code order** so adjacent cells (including wrap-around) differ in exactly one variable. Grouping adjacent 1s removes the variable that changes.\n- Groups are rectangles of 1, 2, 4, 8 … cells; a group of 2ᵏ cells eliminates k variables.\n- Preference order: octets, quads, pairs, singles; then remove redundant terms. Edges wrap.\n- Don't-cares (d or ×) are included only if they make a group larger; they need not be covered.\n\n**Implicant:** product term covering only 1s (and don't-cares). **Prime implicant (PI):** cannot be enlarged. **Essential PI (EPI):** covers a minterm no other PI covers, so it appears in every minimal expression. A K-map gives a minimal expression, not necessarily a unique one.\n\n# Worked examples\n- F = ∑m(0,2,3,6,7,8,10,11,12,15): PIs are B'D', A'C, CD, B'C, AC'D'. Essentials: B'D' (only one covering 0), A'C (6), CD (15), AC'D' (12). B'C is redundant. **F = B'D' + A'C + CD + AC'D'.**\n- F = ∑m(0,2,3,5,7,8,13) + d(1,6,12): no PI is essential; a minimal cover is **F = A'C + BC'D + B'C'D'**.\n- F(A,B,C) = ∑m(0,2,3,6,7) = **B + A'C'**; F = ABC + A'BC + B'C' = **BC + B'C'** (XNOR of B and C).\n- ∑(1,3,4,5,6,7,9,12,13) = BC' + A'B + A'D + C'D\n\n# POS minimisation\nFor a POS answer, group the 0s (maxterms plus don't-cares) and write each group as a sum term with each variable complemented relative to the SOP rule. Example: ΠM(0,8,10,11,14) + d(6) = (B + C + D)(A' + B + C')(B' + C' + D). Check: the zeros of a POS answer must cover every listed maxterm and none of the minterms.",
+   "kp": [
+    "NAND and NOR are universal gates",
+    "De Morgan: (AB)' = A' + B', (A + B)' = A'B'",
+    "K-map cells follow Gray code; edges wrap around",
+    "A group of 2ᵏ cells removes k variables",
+    "Use don't-cares only when they enlarge a group",
+    "An EPI covers a minterm no other PI covers and is in every minimal form",
+    "For POS, group the 0s"
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Design procedure, adders, subtractors and carry look-ahead",
+   "body": "# Combinational vs sequential\nA **combinational** circuit's outputs depend only on the present inputs (no feedback, no memory): adders, MUX, DEMUX, decoder, encoder. A **sequential** circuit also depends on past outputs (state): it has feedback, memory and usually a clock (flip-flops, registers, counters).\n\n# Design procedure\n- 1. Identify inputs and outputs from the word statement.\n- 2. Construct the truth table.\n- 3. Write the expression in SOP or POS form.\n- 4. Simplify (Boolean algebra or K-map).\n- 5. Draw the logic diagram with the required gate type.\n\n**Example — even 3-bit number detector (ABC, A = MSB):** the number is even exactly when C = 0, so F = ∑m(0,2,4,6). These form one quad that eliminates A and B: **F = C'** (a single NOT gate). Do not confuse with the even-parity detector A ⊕ B ⊕ C = ∑m(0,3,5,6), which cannot be simplified.\n\n# Adders and subtractors\n- **Half adder:** S = A ⊕ B, C = AB (1 XOR + 1 AND)\n- **Full adder:** S = A ⊕ B ⊕ Cin, Cout = AB + Cin(A ⊕ B) (2 HAs + 1 OR). S = ∑m(1,2,4,7), Cout = ∑m(3,5,6,7)\n- **Half subtractor:** D = A ⊕ B, Bout = A'B\n- **Full subtractor:** D = A ⊕ B ⊕ Bin, Bout = A'B + Bin(A ⊕ B)' (2 HSs + 1 OR)\n\n**Full adder from two half adders:** HA1 takes A, B → S1 = A ⊕ B, C1 = AB. HA2 takes S1, Cin → S = S1 ⊕ Cin, C2 = S1·Cin. Then Cout = C1 + C2 (OR gate).\n\n**NAND-only forms:** XOR from four NANDs: n1 = (AB)', n2 = (A·n1)', n3 = (B·n1)', S = (n2·n3)'. The carry is n1 inverted by one more NAND. Half adder = **5 NAND** (or 5 NOR). Full adder = **9 NAND** (or 9 NOR): 4 + 4 + 1, because the final carry is the NAND of the first NAND of each half adder, so no separate inverters or OR gate are needed. Half/full subtractor: 5 and 9 gates. Always state whether a gate count includes inverters.\n\n**Propagation delay:** count the longest path of gate levels from input to output and multiply by tp; the answer depends on the circuit drawn. In an n-bit ripple-carry adder the carry passes through every stage, so delay grows linearly with n.\n\n# Carry look-ahead adder (CLA)\nGenerate Gᵢ = AᵢBᵢ, propagate Pᵢ = Aᵢ ⊕ Bᵢ. Then Sᵢ = Pᵢ ⊕ Cᵢ and Cᵢ₊₁ = Gᵢ + PᵢCᵢ. Expanding:\n```\nC1 = G0 + P0C0\nC2 = G1 + P1G0 + P1P0C0\nC3 = G2 + P2G1 + P2P1G0 + P2P1P0C0\nC4 = G3 + P3G2 + P3P2G1 + P3P2P1G0 + P3P2P1P0C0\n```\nAll carries are computed in parallel from G, P and C0 in two gate levels: much faster than ripple carry, at the cost of more gates.",
+   "kp": [
+    "Design: word statement → truth table → SOP/POS → simplify → logic diagram",
+    "Full adder: S = A ⊕ B ⊕ Cin, Cout = AB + Cin(A ⊕ B)",
+    "Full subtractor borrow: Bout = A'B + Bin(A ⊕ B)'",
+    "Full adder = 2 half adders + 1 OR gate",
+    "HA = 5 NAND, FA = 9 NAND (same counts for NOR)",
+    "CLA: Gᵢ = AᵢBᵢ, Pᵢ = Aᵢ ⊕ Bᵢ, Cᵢ₊₁ = Gᵢ + PᵢCᵢ",
+    "Ripple-carry delay grows linearly with the number of bits"
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Multiplexers and demultiplexers",
+   "body": "# Multiplexer (MUX)\nA MUX has m data inputs, n select lines and one output, with m = 2ⁿ (n = log₂ m). The select lines choose which input appears at the output — a \"data selector\" or \"many-to-one\" circuit.\n- 2:1: Y = S'I0 + SI1\n- 4:1: Y = S1'S0'I0 + S1'S0I1 + S1S0'I2 + S1S0I3\n- 8:1: Y = ∑ mᵢIᵢ over the 8 minterms of S2S1S0\n\n**Cascading:** an N:1 MUX built from m:1 MUXs needs (N − 1)/(m − 1) MUXs (when an integer). 8:1 from 2:1 → 7; 16:1 from 4:1 → 5 (four first-level, one second-level); 16:1 from 2:1 → 15; 64:1 from 4:1 → 21.\n\n**MUX as a universal element:** a 2:1 MUX gives NOT (I0 = 1, I1 = 0, S = A), AND (I0 = 0, I1 = B, S = A), OR (I0 = B, I1 = 1, S = A), and so on.\n\n# Implementing functions with a MUX\n- A 2ⁿ:1 MUX implements any n-variable function directly (data inputs tied to the truth-table outputs).\n- A 2ⁿ⁻¹:1 MUX: connect n − 1 variables to the selects and use the last variable (or 0, 1, X, X') as data inputs. So a 4:1 MUX plus an inverter implements any 3-variable function.\n- A POS form cannot be fed directly; use the minterms instead.\n- Method: for each select combination, look at the pair of minterms with the leftover variable = 0 and = 1: (0,0) → 0, (1,1) → 1, (0,1) → variable, (1,0) → complement.\n\n**Example:** F(A,B,C) = ∑m(1,3,5,6), selects B, C: BC = 00 → minterms 0,4 both 0 → I0 = 0; 01 → 1,5 both 1 → I1 = 1; 10 → (2,6) = (0,1) → I2 = A; 11 → (3,7) = (1,0) → I3 = A'.\n\n**Example:** F(A,B,C,D) = ∑m(1,3,4,11,12,13,14,15)\n- 16:1: tie I1, I3, I4, I11, I12, I13, I14, I15 to 1, the rest to 0.\n- 8:1 (selects ABC): I0..I7 = D, D, D', 0, 0, D, 1, 1.\n- 4:1 (selects AB): I0 = C'D + CD = D, I1 = C'D', I2 = CD, I3 = 1 (needs extra AND/NOT gates).\n\n**Full adder with 4:1 MUXs** (selects A, B): S MUX inputs = (Cin, Cin', Cin', Cin); Cout MUX inputs = (0, Cin, Cin, 1).\n\n# Demultiplexer (DEMUX)\nOne data input, n select lines, 2ⁿ outputs; the input is routed to the selected output (\"one-to-many\", the reverse of a MUX).\n- 1:2: Y0 = S'I, Y1 = SI\n- 1:4: Y0 = S1'S0'I, Y1 = S1'S0I, Y2 = S1S0'I, Y3 = S1S0I\nCascade like MUXs: 1:16 from five 1:4 DEMUXs. A DEMUX with its data input held at 1 behaves as a decoder.",
+   "kp": [
+    "MUX: m = 2ⁿ data inputs for n select lines",
+    "Cascade count = (N − 1)/(m − 1), e.g. 16:1 from 4:1 = 5",
+    "A 2ⁿ⁻¹:1 MUX + inverter implements any n-variable function",
+    "Minterm pair (0,1) → variable, (1,0) → complement, (1,1) → 1, (0,0) → 0",
+    "POS cannot be fed to a MUX directly — use minterms",
+    "DEMUX = one-to-many; DEMUX with input = 1 acts as a decoder"
+   ]
+  },
+  {
+   "ch": 1,
+   "title": "Decoders and encoders",
+   "body": "# Decoder\nA decoder has n inputs and up to 2ⁿ outputs; exactly one output (for the given input code) is active. It has an enable input E.\n- Uses: binary → octal (3×8), binary → decimal (4×10), BCD → decimal, seven-segment display, memory address decoding.\n- 2×4: Y0 = A'B', Y1 = A'B, Y2 = AB', Y3 = AB (each multiplied by E when an enable is present).\n- 3×8: each output is one minterm of A, B, C.\n\n**Implementing functions:** a decoder produces all minterms, so any SOP function = OR of the required outputs.\n- Half adder with a 2×4 decoder: S = ∑m(1,2), C = m3 → one OR gate for S.\n- Full adder with a 3×8 decoder: S = ∑m(1,2,4,7), C = ∑m(3,5,6,7) → two 4-input OR gates.\n- Decoders are **not universal by themselves**: they need OR gates.\n\n**Cascading decoders:** feed the high-order inputs to a first decoder whose outputs enable second-level decoders.\n- 4×16 from 2×4 → 5 (1 + 4)\n- 5×32 from 3×8 and 2×4 → four 3×8 and one 2×4\n- 6×64 from 3×8 → 9 (1 + 8)\n- 3×8 from 2×4 → 1 + 2 (one for the MSB, two enabled)\n\n# Encoder\nAn encoder has up to 2ⁿ inputs and n outputs; it converts the active input into its binary code (inverse of a decoder). Forms: octal-to-binary (8×3), decimal-to-BCD. Only one input may be active at a time.\n- 8×3: Y2 = I4 + I5 + I6 + I7, Y1 = I2 + I3 + I6 + I7, Y0 = I1 + I3 + I5 + I7 (OR gates only)\n- 4-to-2: Y1 = I2 + I3, Y0 = I1 + I3\n\n**Limitations:** if two inputs are active together the plain encoder gives a wrong code, and the all-zero output is ambiguous between \"I0 active\" and \"no input active\". A **priority encoder** resolves the first problem.",
+   "kp": [
+    "Decoder: n inputs → 2ⁿ outputs, one active; has enable E",
+    "Decoder + OR gates implements any SOP function",
+    "A decoder alone is not universal",
+    "4×16 from 2×4 decoders needs 5; 6×64 from 3×8 needs 9",
+    "Encoder: 2ⁿ inputs → n outputs, built from OR gates",
+    "Only one encoder input may be active; otherwise use a priority encoder"
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Sequential circuits, latches and flip-flops",
+   "body": "# Combinational vs sequential\n- Combinational: output depends only on present input; no feedback; no memory; no clock. Examples: gates, MUX, DEMUX, decoder, encoder.\n- Sequential: output depends on present input **and** past output (state); has feedback and memory; usually clocked. Examples: flip-flops, registers, counters.\n\n# The 1-bit memory cell\nA latch / flip-flop stores one bit. It has two stable, complementary outputs Q and Q', so it is a **bistable multivibrator**. It can be built from two cross-coupled NAND gates or two cross-coupled NOR gates. The minimum propagation delay of a 1-bit memory cell is **2tp** (two gate delays around the feedback loop).\n\n# Latch vs flip-flop\n- Latch: building block built from gates; no clock; asynchronous; **level-sensitive**; simpler; faster; lower power.\n- Flip-flop: built from latches; needs a clock; synchronous; **edge-triggered**; more complex (careful clocking); comparatively slower; higher power.\n\n# Triggering and timing\n- **Level triggering:** responds while the clock is at a given level; output can change several times during one pulse.\n- **Edge triggering:** responds only at the rising (or falling) edge; output changes once per clock cycle.\n- **Setup time tsu:** time before the active edge during which the data must be stable.\n- **Hold time th:** time after the edge during which the data must stay stable.\n- Violating either can give an unpredictable (metastable) output.\n\n# Characteristic vs excitation table\n- **Characteristic table:** gives the next state Qn+1 for each present state Qn and input (used for analysis).\n- **Excitation table:** gives the inputs needed for a desired transition Qn → Qn+1 (used for design of counters and state machines). \"×\" means don't care.",
+   "kp": [
+    "Sequential = present input + stored state (feedback, memory, clock)",
+    "A flip-flop is a bistable multivibrator with outputs Q and Q'",
+    "Minimum delay of a 1-bit memory cell = 2tp",
+    "Latch = level-sensitive, asynchronous; flip-flop = edge-triggered, synchronous",
+    "Setup time is before the edge, hold time after it",
+    "Characteristic table → next state; excitation table → required inputs"
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "SR, JK, D and T flip-flops and race-around",
+   "body": "# SR flip-flop\nThe basic and simplest flip-flop: S sets Q to 1, R resets Q to 0. Built from 4 NAND gates or 2 AND + 2 NOR gates.\n```\nS R | Qn+1\n0 0 | Qn   (no change)\n0 1 | 0    (reset)\n1 0 | 1    (set)\n1 1 | -    (invalid)\n```\nCharacteristic equation: **Qn+1 = S + R'Qn** with SR = 0 (∑m(1,4,5) + d(6,7) over S, R, Qn).\nExcitation: 0→0: S=0, R=×; 0→1: S=1, R=0; 1→0: S=0, R=1; 1→1: S=×, R=0.\nWhy S = R = 1 is invalid: both outputs are forced to the same value, and the final state when the inputs return to 0 is unpredictable.\n\n# JK flip-flop\nRemoves the invalid state: when J = K = 1 the output **toggles**.\n```\nJ K | Qn+1\n0 0 | Qn\n0 1 | 0\n1 0 | 1\n1 1 | Qn'\n```\nCharacteristic equation: **Qn+1 = JQn' + K'Qn** (∑m(1,4,5,6)).\n**Derivation:** an SR flip-flop with feedback has S = JQn' and R = KQn. Then Qn+1 = S + R'Qn = JQn' + (KQn)'Qn = JQn' + (K' + Qn')Qn = JQn' + K'Qn.\nExcitation: 0→0: J=0, K=×; 0→1: J=1, K=×; 1→0: J=×, K=1; 1→1: J=×, K=0.\n\n# Race-around condition\nIn a **level-triggered** JK flip-flop with J = K = 1, the output toggles repeatedly while the clock is high (once every tp), so the final state is unpredictable. Racing grows with the clock-high duration (T/2) and shrinks with tp.\n**Remedies:** edge triggering, a master–slave configuration, or keeping the clock-high time shorter than the propagation delay. (The slide's \"0 ≤ tp ≤ T/2\" is actually the condition under which racing occurs; quote the textbook condition: pulse width shorter than tp.)\n\n**Master–slave JK:** two cascaded latches; master clocked by CLK, slave by CLK'. While CLK = 1 the master latches J, K (the slave is disabled, so its fed-back output does not change). When CLK falls the master is frozen and the slave copies it. The output changes only once per cycle, at the falling edge, so race-around cannot occur.\n\n# D and T flip-flops\n- **D (data/delay):** Qn+1 = D. Transfers D to the output on the clock edge. Excitation: D = Qn+1.\n- **T (toggle):** a JK with J = K = T. T = 0 holds, T = 1 toggles. Qn+1 = T ⊕ Qn. Excitation: T = Qn ⊕ Qn+1 (0→0: 0, 0→1: 1, 1→0: 1, 1→1: 0).",
+   "kp": [
+    "SR: Qn+1 = S + R'Qn, with SR = 0 (S = R = 1 invalid)",
+    "JK: Qn+1 = JQn' + K'Qn; J = K = 1 toggles",
+    "D: Qn+1 = D; T: Qn+1 = T ⊕ Qn",
+    "Excitation: D = Qn+1, T = Qn ⊕ Qn+1",
+    "Race-around: level-triggered JK with J = K = 1 toggles repeatedly while the clock is high",
+    "Master–slave and edge triggering prevent race-around",
+    "T = JK with J = K; D = SR with R = S'"
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "Flip-flop conversion and counters",
+   "body": "# Conversion method (build flip-flop A from flip-flop B)\n- 1. Write the truth table with A's inputs and the present state.\n- 2. Find the next state.\n- 3. Use B's excitation table to get B's inputs.\n- 4. Simplify (K-map) to express B's inputs in terms of A's inputs and Q.\n\n**JK → T:** T = 0 needs no change (J = K = 0 works); T = 1: 0→1 needs J = 1, 1→0 needs K = 1. So **J = K = T** (tie J and K together).\n**SR → D:** D = 0 → S = 0, R = 1; D = 1 → S = 1, R = 0. So **S = D, R = D'** (an inverter on D).\n**SR → JK:** S = JQn', R = KQn. These satisfy SR = 0 automatically, so the forbidden input never occurs.\n\n**The \"x–y\" flip-flop (slide P4):** xy = 01 sets Q to 1, xy = 10 resets it to 0, x = y toggles.\n```\nx y Qn | Qn+1\n0 0 0  | 1\n0 0 1  | 0\n0 1 0  | 1\n0 1 1  | 1\n1 0 0  | 0\n1 0 1  | 0\n1 1 0  | 1\n1 1 1  | 0\n```\nQn+1 = ∑m(0,2,3,6) = x'y'Qn' + x'y + xyQn', which simplifies to Qn+1 = x'y + Qn'(x ⊕ y'). Excitation: 0→0 needs xy = 10; 0→1 needs xy ∈ {00, 01, 11}; 1→0 needs xy ∈ {10, 00, 11}; 1→1 needs xy = 01.\n\n# Counters (editor-added standard material)\nA counter goes through a prescribed sequence of states on clock pulses.\n- **Asynchronous (ripple):** each flip-flop is clocked by the previous one.\n- **Synchronous:** all flip-flops are clocked together.\n- A **modulo-N** counter has N states and needs n = ⌈log₂ N⌉ flip-flops.\n\n**4-bit ripple up counter with T flip-flops:** T = 1 on every flip-flop; FF0 gets the input clock; each later flip-flop is clocked by the previous Q (falling-edge triggered). Each flip-flop divides the frequency by 2; states run 0000 … 1111 and wrap. Modulus 2⁴ = 16; Q3 frequency = f/16. The accumulated ripple delay limits the maximum clock rate.\n\n**3-bit synchronous up counter with T flip-flops:** T0 = 1, T1 = Q0, T2 = Q1Q0.\n\n**3-bit synchronous up/down counter with JK (X = 1 up, X = 0 down, states ABC):** JC = KC = 1; JB = KB = XC + X'C'; JA = KA = XBC + X'B'C'. Up: B toggles when C = 1, A when BC = 11; down: toggling happens when the lower bits are 0.\n\n**Mod-3 counter with T flip-flops (00 → 01 → 10 → 00, 11 unused):** using T = Qn ⊕ Qn+1: 00→01: T1 = 0, T0 = 1; 01→10: T1 = 1, T0 = 1; 10→00: T1 = 1, T0 = 0. With the don't-care at 11: **T1 = Q1 + Q0, T0 = Q1'.**",
+   "kp": [
+    "Conversion uses the excitation table of the flip-flop you have",
+    "JK → T: J = K = T; SR → D: S = D, R = D'",
+    "SR → JK: S = JQn', R = KQn",
+    "Mod-N counter needs ⌈log₂ N⌉ flip-flops",
+    "Ripple counter: each stage divides frequency by 2; 4-bit gives f/16",
+    "Synchronous 3-bit T counter: T0 = 1, T1 = Q0, T2 = Q1Q0"
+   ]
+  },
+  {
+   "ch": 2,
+   "title": "State machines (Mealy and Moore) and shift registers",
+   "body": "# Finite-state machines (editor-added standard material)\nA finite-state machine has a state register (flip-flops) plus combinational next-state and output logic.\n- **Moore machine:** output depends only on the present state.\n- **Mealy machine:** output depends on the present state **and** the present input.\n\nMealy vs Moore:\n- Output depends on: Mealy — state and input; Moore — state only\n- Output timing: Mealy — can change with the input between clock edges; Moore — changes only at the clock edge\n- Number of states: Mealy — usually fewer; Moore — usually more\n- On the state diagram: Mealy — on the transitions (x/z); Moore — inside the states\n- Glitches: Mealy — possible, input-dependent; Moore — less likely\n\n# Design procedure\n- 1. Draw the state diagram.\n- 2. Form the state table.\n- 3. Assign binary codes to the states.\n- 4. Build the transition (next-state) table using the chosen flip-flop's excitation table.\n- 5. Simplify the flip-flop input equations and output equations.\n- 6. Draw the circuit.\n\n**Example — sequence 0 → 1 → 3 → 2 → 0 with D flip-flops (states Q1Q0 = 00, 01, 11, 10):** next states 00→01, 01→11, 11→10, 10→00. Since D = Qn+1: D1 is 1 for present states 01 and 11, so **D1 = Q0**; D0 is 1 for present states 00 and 01, so **D0 = Q1'**. This is a 2-bit Gray-code counter.\n\n# Shift registers (editor-added standard material)\nA shift register is a chain of flip-flops (usually D) in which the stored bits move one place on each clock pulse.\n- **SISO** (serial-in serial-out): one bit in, one bit out at a time — delay line, serial storage.\n- **SIPO** (serial-in parallel-out): serial in, all bits out together — serial→parallel conversion.\n- **PISO** (parallel-in serial-out): all bits loaded together, shifted out one at a time — parallel→serial conversion. Needs a load/shift control (a MUX at each flip-flop input).\n- **PIPO** (parallel-in parallel-out): all bits in and out — temporary storage register.\nAn n-bit SISO register takes n clock pulses to move a bit from input to output.",
+   "kp": [
+    "Moore output = f(state); Mealy output = f(state, input)",
+    "Mealy usually needs fewer states; Moore output changes only at the clock edge",
+    "Mealy outputs are written on transitions (x/z); Moore outputs inside states",
+    "0→1→3→2→0 with D flip-flops: D1 = Q0, D0 = Q1' (Gray-code counter)",
+    "Shift register types: SISO, SIPO, PISO, PIPO",
+    "An n-bit SISO needs n clock pulses to pass a bit through"
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Architectures, instruction cycle and signed numbers",
+   "body": "# Von Neumann vs Harvard\n- **Von Neumann (Princeton):** one memory holds instructions and data over a common bus; the CPU fetches instructions sequentially (stored-program concept). One bus, so fetch and data access cannot overlap. Simpler, cheaper. Examples: 8086, IAS.\n- **Harvard:** separate instruction and data memories and buses, so an instruction fetch and a data access can happen at the same time. More complex, higher throughput. Example: 8051.\n\n# Instruction cycle\n- **Fetch:** read the instruction at the address in the PC and increment the PC.\n- **Decode:** interpret the opcode and find the operands.\n- **Execute:** perform the operation and write the result.\nInterrupts may be checked at the end of each cycle.\n\n# Signed number representation\n- Unsigned n-bit: 0 to 2ⁿ − 1 (0 to 255 for 8 bits).\n- Signed, 2's complement: −2ⁿ⁻¹ to +2ⁿ⁻¹ − 1 (−128 to +127 for 8 bits). MSB = sign bit (0 positive, 1 negative).\n- A negative number is stored as the 2's complement of its magnitude: write the magnitude in n bits, complement every bit, add 1.\n- **Fixed-point** numbers keep the binary point at a fixed position (an integer has the point at the right end).\n\n**Example: −6 in 8 bits.** 6 = 00000110 → complement 11111001 → add 1 → **11111010₂ = FA₁₆**.\nAlso: −128 = 10000000, +127 = 01111111.",
+   "kp": [
+    "Von Neumann: one memory and bus for code and data (8086, IAS); Harvard: separate (8051)",
+    "Instruction cycle: fetch (PC++) → decode → execute",
+    "Unsigned range 0 … 2ⁿ − 1; 2's complement range −2ⁿ⁻¹ … 2ⁿ⁻¹ − 1",
+    "Negative number = complement the magnitude + 1",
+    "−6 (8-bit) = 11111010 = FA₁₆"
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Multiplication: shift-and-add, Booth and Modified Booth",
+   "body": "# Unsigned shift-and-add\nM (n-bit multiplicand) × Q (n-bit multiplier) = 2n-bit product. Registers: A (accumulator, initially 0), Q, M, carry flip-flop C, count.\nRepeat n times: if Q0 = 1, A ← A + M (carry into C); then shift C, A, Q right one bit. Product is in AQ.\n**Example 1011 × 1101 (11 × 13):** A, Q after each cycle: (0101, 1110), (0010, 1111), (0110, 1111), (1000, 1111) → AQ = 10001111₂ = **143**.\nIt fails for signed numbers: the same patterns read as −5 and −3 still give 143 instead of +15.\n\n# Booth's algorithm (signed 2's complement)\nRegisters: A = 0, Q = multiplier, Q₋₁ = 0, M = multiplicand, count = n. Examine (Q0, Q₋₁):\n- **10** (start of a run of 1s): A ← A − M\n- **01** (end of a run of 1s): A ← A + M\n- **00 or 11:** no operation\nThen **arithmetic shift right** A, Q, Q₋₁ (the sign bit of A is copied). After n cycles the 2n-bit product is in AQ.\n\n**Example (+9) × (−3), 5-bit:** M = 01001, −M = 10111, Q = 11101.\n```\nCycle (Q0,Q-1) Operation     A      Q      Q-1\ninit                         00000  11101  0\n1     10       A-M, shift    11011  11110  1\n2     01       A+M, shift    00010  01111  0\n3     10       A-M, shift    11100  10111  1\n4     11       shift         11110  01011  1\n5     11       shift         11111  00101  1\n```\nAQ = 1111100101₂ = **−27**.\nOther results: (−9) × 3 = −27 (11111 00101); 9 × 3 = +27 (00000 11011); (−9) × (−3) = +27; 1011 × 1101 (−5 × −3) = 0000 1111 = +15; 0101 × 1010 (5 × −6) = 1110 0010 = −30.\n\n**Why Booth works:** a run of 1s from bit i to bit j equals 2ʲ⁺¹ − 2ⁱ, so a run costs one subtraction and one addition instead of one addition per bit. It handles negative multipliers without sign correction and is fastest when the multiplier has long runs of 1s.\n\n# Modified Booth (radix-4)\nExamines overlapping groups of three bits (Q₂ᵢ₊₁, Q₂ᵢ, Q₂ᵢ₋₁), handling two bits per step, so there are n/2 partial products. Multiples needed: 0, ±M, ±2M.\n- 000, 111 → 0\n- 001, 010 → +M\n- 011 → +2M\n- 100 → −2M\n- 101, 110 → −M\n\n**Example (−13) × (+7), 6-bit:** Q = 000111, append Q₋₁ = 0. Group Q1Q0Q₋₁ = 110 → −M, weight 4⁰: +13. Group Q3Q2Q1 = 011 → +2M, weight 4¹: 2 × (−13) × 4 = −104. Group Q5Q4Q3 = 000 → 0. Sum = 13 − 104 = **−91**.\nAdvantages: half as many partial products (fewer adders, shorter delay); handles signed numbers directly; worst case independent of the multiplier pattern.",
+   "kp": [
+    "Shift-and-add: if Q0 = 1 add M to A, then shift C, A, Q right",
+    "Unsigned method fails for signed operands (−5 × −3 gives 143)",
+    "Booth: 10 → A − M, 01 → A + M, 00/11 → nothing, then arithmetic shift right",
+    "Arithmetic shift copies the sign bit of A",
+    "A run of 1s from bit i to j = 2ʲ⁺¹ − 2ⁱ",
+    "Radix-4 Booth: n/2 partial products using 0, ±M, ±2M",
+    "Radix-4 recoding: 011 → +2M, 100 → −2M, 000/111 → 0"
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Division: restoring and non-restoring",
+   "body": "# Registers\nM = divisor (n bits), Q = dividend (n bits; holds the quotient at the end), A = remainder register (initially 0). After n steps Q holds the quotient and A the remainder.\n\n# Restoring division (repeat n times)\n- 1. Shift A, Q left one bit.\n- 2. A ← A − M.\n- 3. If A ≥ 0 (MSB 0): set Q0 = 1. If A < 0: set Q0 = 0 and **restore** A ← A + M.\n\n**Example 7 ÷ 3 (Q = 0111, M = 0011):**\n```\nCycle After shift (A,Q) A-M          Action            A     Q\n1     0000, 1110        1101 (neg)   restore, Q0 = 0   0000  1110\n2     0001, 1100        1110 (neg)   restore, Q0 = 0   0001  1100\n3     0011, 1000        0000         keep, Q0 = 1      0000  1001\n4     0001, 0010        1110 (neg)   restore, Q0 = 0   0001  0010\n```\nQuotient Q = 0010 = 2, remainder A = 0001 = 1 (7 = 2 × 3 + 1).\n\n# Non-restoring division (repeat n times)\n- 1. If A ≥ 0: shift A, Q left, then A ← A − M. If A < 0: shift left, then A ← A + M.\n- 2. Set Q0 = 1 if A ≥ 0 after the operation, otherwise Q0 = 0.\n- At the end, if A < 0, correct once with A ← A + M.\n\n**Example 7 ÷ 3:** A after iterations 1–4 = 1101 (−), 1110 (−), 0000 (+), 1110 (−); Q goes 1110, 1100, 1001, 0010. Correction: 1110 + 0011 = 0001. So Q = 2, R = 1.\n**Example 14 ÷ 3:** A = −2, 0, −2, −1 over four iterations with Q = 0100; correction A = −1 + 3 = 2. So **Q = 4, R = 2**.\nOther checked results: 147 ÷ 11 (10010011 ÷ 1011) gives quotient 1101 (13), remainder 100 (4); 13 ÷ 4 gives Q = 3, R = 1.\n\n# Restoring vs non-restoring\nRestoring does an extra addition to restore A after a failed subtraction (up to two operations per step). Non-restoring never restores: it adds instead of subtracting in the next step and corrects once at the end, so it needs only one add/subtract per step and is faster in hardware. Restoring division assumes unsigned operands and a non-zero divisor.",
+   "kp": [
+    "At the end Q = quotient, A = remainder",
+    "Restoring: shift left, A − M, if negative Q0 = 0 and restore A + M",
+    "Non-restoring: A ≥ 0 → shift then subtract; A < 0 → shift then add",
+    "Non-restoring needs a final correction A + M if A < 0",
+    "7 ÷ 3 → Q = 2, R = 1; 14 ÷ 3 → Q = 4, R = 2",
+    "Non-restoring uses one add/subtract per step, so it is faster"
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Instruction set architecture and the IAS machine",
+   "body": "# ISA\nThe instruction set architecture is the programmer-visible interface of a processor: instructions, formats, registers, data types and addressing modes. Components: the **opcode** (operation), the **operands** (source/destination data or addresses) and the **addressing modes**.\n\n# Instruction formats (by number of operand addresses)\n- 3-address: OP A,B,C — two sources and a destination.\n- 2-address: OP A,B — one source and a reused destination.\n- 1-address: OP A — the accumulator is used implicitly.\n- 0-address: OP — operands from implied registers or a stack.\nThe IAS computer supports only 1-address instructions.\nInstruction types: data transfer, arithmetic, logical, control transfer. The IAS has 21 instructions: 9 data transfer, 6 arithmetic, 2 logical, 4 control transfer.\n\n# IAS format and memory\nA 20-bit instruction = 8-bit opcode + 12-bit address. Memory has 2¹² = 4096 locations; each is a 40-bit word holding one 40-bit datum or two 20-bit instructions (left and right). Registers: AC (accumulator) and MQ (multiplier-quotient).\n\n**Data transfer (9):** LOAD M(X) (AC ← M(X)); LOAD −M(X); LOAD |M(X)|; LOAD −|M(X)|; LOAD MQ,M(X) (MQ ← M(X)); LOAD MQ (AC ← MQ); STOR M(X) (M(X) ← AC); STOR M(X,8:19); STOR M(X,28:39) (store half of AC into an address field).\n**Arithmetic (6):** ADD M(X); ADD |M(X)|; SUB M(X); SUB |M(X)|; MUL M(X) (MQ × M(X): high half in AC, low half in MQ); DIV M(X) (AC ÷ M(X): quotient in MQ, remainder in AC).\n**Logical (2):** LSH (shift AC left, ×2); RSH (shift AC right, ÷2).\n**Control (4):** JUMP M(X,0:19) / JUMP M(X,20:39) (unconditional, to left/right instruction); JUMP+ M(X,0:19) / JUMP+ M(X,20:39) (jump if AC ≥ 0).\nSlide slips: LOAD −|M(X)| means the negative of the absolute value; \"ADD M(250)\" adds location 250 (not 300).\n\n# IAS programs\nX = Y × Z with Y, Z at M[100], M[101], product from M[103]:\n```\nLOAD MQ, M(100)   ; MQ <- Y\nMUL M(101)        ; AC:MQ <- MQ x M(101)\nSTOR M(103)       ; M[103] <- AC (high half)\nSTOR MQ, M(104)   ; M[104] <- MQ (low half)\n```\n(B − C) × D with B, C, D at M[100]–M[102], temp M[103], product from M[104]:\n```\nLOAD M(100)       ; AC <- B\nSUB M(101)        ; AC <- B - C\nSTOR M(103)       ; temp <- AC\nLOAD MQ, M(103)   ; MQ <- B - C\nMUL M(102)        ; AC:MQ <- (B-C) x D\nSTOR M(104)       ; high half\nLOAD MQ           ; AC <- MQ\nSTOR M(105)       ; low half\n```",
+   "kp": [
+    "ISA = opcode + operands + addressing modes",
+    "Formats: 3-, 2-, 1- and 0-address; IAS is 1-address only",
+    "IAS instruction = 8-bit opcode + 12-bit address = 20 bits",
+    "IAS word = 40 bits = two instructions; 4096 words",
+    "21 IAS instructions: 9 transfer, 6 arithmetic, 2 logical, 4 control",
+    "MUL: high half in AC, low in MQ; DIV: quotient in MQ, remainder in AC"
+   ]
+  },
+  {
+   "ch": 3,
+   "title": "Addressing modes, memory traffic and RISC vs CISC",
+   "body": "# Addressing modes\nAn addressing mode is how an instruction specifies where its operand is. In the IAS the operand lies in main memory, in AC or in MQ.\n- **Direct:** operand in memory; the 12-bit field gives the address (4096 locations). IAS: LOAD M(100), STOR M(250), SUB M(1024).\n- **Register:** operand in a register (AC/MQ); no memory access, so fast. IAS: LOAD MQ, LSH, RSH.\n- **Immediate:** the operand value is in the instruction. Not available in the IAS (the 12-bit field only holds an address), so a constant must first be stored in memory (M[100] = 5, then LOAD M(100)). The slide's 8086 examples: ADD AC,05 and MOV [1024],34.\n- **Implicit:** the operand is implied: CLA, CLE, CMA, CME, INC (clear/complement AC or MQ; add 1 to AC).\nThe IAS formally uses only direct and register addressing; CLA-type instructions only \"behave as if\" implicit.\n\n# Memory traffic of an IAS program\n- Each instruction = 20 bits = 2.5 bytes; one memory access moves a 40-bit word = 5 bytes.\n- Fetch accesses F = 1 per 2 instructions (number of instructions ÷ 2).\n- Execute accesses E = 1 for instructions that touch memory (LOAD, STOR, ADD, SUB, MUL, STOR MQ), 0 for register-only ones (CLA, INC).\n- **Total traffic = (F + E) × 5 bytes.**\n\n**Example 1:** LOAD M(100); ADD M(101); STOR M(102); CLA → F = 2, E = 3, total 5 accesses → **25 bytes**.\n**Example 2:** LOAD M(200); SUB M(201); MUL M(202); STOR M(203); CLA; STOR M(204) → F = 3, E = 5, total 8 → **40 bytes**.\n\n# RISC vs CISC\n- Instruction set: RISC few, simple; CISC many, complex\n- Execution: RISC by hardware; CISC by software (microprograms)\n- Format: RISC fixed; CISC variable\n- Machine cycle: RISC one or two cycles; CISC varying number of cycles\n- Code size (usual statement): RISC larger programs (more, simpler instructions); CISC smaller programs\n- Addressing modes: RISC few; CISC many\n- Registers: RISC more; CISC fewer\n- Pipelining: RISC highly pipelined; CISC not or less pipelined\nThe slide reverses the code-size row; use the usual statement in exams.",
+   "kp": [
+    "Four modes: direct, register, immediate, implicit",
+    "IAS has no immediate addressing — store the constant in memory first",
+    "Memory traffic = (F + E) × 5 bytes, F = instructions ÷ 2",
+    "Execute access: 1 for memory instructions, 0 for CLA/INC",
+    "RISC: fixed format, hardwired, 1–2 cycles, many registers, highly pipelined",
+    "CISC: variable format, microprogrammed, many addressing modes, shorter programs"
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Memory chips, expansion and address maps",
+   "body": "# Chip organisation\nA memory chip of M locations, each N bits wide, has size 2ⁿ × N = M × N bits. Each location has a unique address, so **n address lines** are needed with M = 2ⁿ; there are **N data lines**.\n\n# Building a larger memory\n- **Number of chips = required capacity (bits) ÷ chip capacity (bits).**\n- **Word-length (width) expansion:** chips side by side — same address, more data bits.\n- **Capacity (depth) expansion:** stack chips and use the high-order address bits through a decoder to select one chip.\n- Chip-select decoding gives each chip a contiguous range; a chip of size S starts at a multiple of S.\n- **Last address = start + size − 1.**\n\n# Worked examples\n- 8 KB chip: 8 × 1024 = 2¹³ locations → **13 address lines**.\n- 8 KB from 1024 × 1 chips: 8192 × 8 = 65 536 bits ÷ 1024 = **64 chips** (8 per bit-slice × 8 bit-slices).\n- 4 KB chip from 02000H (20-bit space): 02000 + 1000 − 1 = **02FFFH**.\n- 8 KB chip ending at FFFFFH: FFFFF − 2000 + 1 = **FE000H**.\n- 16 KB chip from 04000H: 04000 + 4000 − 1 = **07FFFH**.\n\n# 64 KB EPROM systems (16 address lines A15–A0)\n```\n32 KB x 2:  ROM-1 00000H-07FFFH   ROM-2 08000H-0FFFFH   (A15 selects)\n16 KB x 4:  ROM-1 00000H-03FFFH   ROM-2 04000H-07FFFH\n            ROM-3 08000H-0BFFFH   ROM-4 0C000H-0FFFFH   (A15 A14 select)\n```\n**Mixed chips for the 8051 (4, 8, 16, 32 KB, each at least once):** 4 + 8 + 16 + 32 = 60 KB, so a second 4 KB chip is needed. One valid map: A 0000H–0FFFH, A′ 1000H–1FFFH, B (8 KB) 2000H–3FFFH, C (16 KB) 4000H–7FFFH, D (32 KB) 8000H–FFFFH — each chip starts at a multiple of its size.\n\n# RAM design from 128 × 8 chips\n- **512 × 8:** 512/128 = 4 chips stacked. 9 address lines: 7 go to every chip, the upper 2 drive a 2×4 decoder for the chip selects.\n- **128 × 16:** 16/8 = 2 chips side by side (same 7 address lines and select); one gives D15–D8, the other D7–D0.\n\nHex sizes to remember: 4 KB = 1000H, 8 KB = 2000H, 16 KB = 4000H, 32 KB = 8000H, 64 KB = 10000H.",
+   "kp": [
+    "M = 2ⁿ locations need n address lines; word width N = data lines",
+    "Chips needed = total bits ÷ chip bits",
+    "Width expansion: side by side; depth expansion: stacked with a decoder",
+    "Last address = start + size − 1",
+    "A chip of size S starts at a multiple of S",
+    "8 KB → 13 address lines; 16 KB → 14"
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Memory characteristics, hierarchy and SRAM vs DRAM",
+   "body": "# Characteristics of memory systems\n- **Capacity:** total storage (e.g. 16 GB RAM, 1 TB).\n- **Access time (latency):** time to read/write; access can be random, sequential or direct (e.g. 50 ns).\n- **Cycle time:** minimum time between two successive operations; **cycle time ≥ access time** (e.g. 60 ns).\n- **Volatility:** volatile memory loses data at power-off (RAM); ROM, flash and HDD are non-volatile.\n- **Transfer rate:** (W/8) × f × n bytes/s, where W = bus width in bits, f = clock, n = transfers per clock (DDR n = 2). For non-random access: data size ÷ transfer time. DRAM ~10–60 GB/s; HDD ~100–250 MB/s.\n- **Cost per bit:** cache highest, RAM moderate, disk lowest.\n- **Mutability:** read/write, ROM, WORM (CD-R).\n- **Reliability:** ability to retain accurate data (ECC memory).\n- **Organisation:** word size, cache hierarchy L1/L2/L3.\n- **Power:** SRAM > DRAM.\n\n# Memory hierarchy\nFastest, smallest, most costly levels sit close to the CPU; slowest, largest, cheapest levels are far away. Levels in the slides' figure, top to bottom: primary memory (cache) ~1 cycle → main memory ~100 cycles → flash disk ~1M cycles → traditional disk ~10M cycles → remote secondary storage (e.g. Internet), slowest and cheapest per bit.\nIt works because of **locality of reference**:\n- **Temporal:** recently used items are reused.\n- **Spatial:** nearby items are used soon.\n\n# SRAM vs DRAM\n- Storage cell: SRAM flip-flop (6 transistors); DRAM capacitor + transistor\n- Refresh: SRAM not needed; DRAM needed periodically\n- Speed: SRAM faster; DRAM slower\n- Density / cost per bit: SRAM lower density, higher cost; DRAM higher density, lower cost\n- Power: SRAM higher; DRAM lower\n- Use: SRAM for cache; DRAM for main memory",
+   "kp": [
+    "Cycle time ≥ access time",
+    "Transfer rate = (W/8) × f × n bytes/s (DDR: n = 2)",
+    "Hierarchy: fast/small/costly near the CPU, slow/large/cheap far away",
+    "Locality of reference (temporal and spatial) justifies the hierarchy",
+    "SRAM: flip-flop cell, no refresh, fast, costly → cache",
+    "DRAM: capacitor cell, needs refresh, dense, cheap → main memory"
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Cache memory: mapping and address fields",
+   "body": "# Cache basics\nA cache is a small, fast memory between the CPU and main memory holding frequently used instructions and data. The CPU exchanges **words** with the cache; the cache and main memory exchange whole **blocks**. A **hit** means the word is in the cache; a **miss** means the block is fetched from main memory (replacing a block if the cache is full).\n- Hit ratio = hits ÷ total requests\n- Miss ratio = misses ÷ total requests = 100% − hit ratio\n\n# Mapping functions\nNotation: main memory 2ⁿ words; block size K words; cache of m lines; block number B = ⌊A/K⌋ for word address A.\n- **Direct mapping:** each block has exactly one line: line = B mod m. Fastest but conflict-prone.\n- **Fully associative:** any block in any line (tag compared with every line). Most flexible, most costly.\n- **N-way set-associative:** S = m/N sets; set = B mod S; the block can occupy any of the N lines in that set.\n\n# Address fields\n- offset = log₂ K\n- index (set) = log₂ S\n- tag = n − log₂ S − log₂ K\nDirect mapping: S = m. Fully associative: S = 1 (no index).\n\n# Worked examples\n- 2K-word memory, 32-block cache, 4-word blocks, direct: n = 11 → offset 2, index 5, tag 4.\n- 4K-word memory, 64-block cache, 8-word blocks, 2-way: 32 sets → offset 3, index 5, tag 4.\n- 4-way, 128 lines, 16-word blocks, 32-bit address: 32 sets → offset 4, index 5, tag 23.\n- 32-bit address, 64 KB direct-mapped, 32-byte blocks: offset 5; lines = 64K/32 = 2048 → index 11; tag 16.\n\n**Locating word 0x5A3C** (2¹⁶ words, K = 4, 64 lines, 4-way → 16 sets): A = 23100; B = 23100/4 = 5775; offset = 0; set = 5775 mod 16 = 15; tag = ⌊5775/16⌋ = 360. Set 15 holds tags {320, 1023, 85, 901}, so it is a **miss**.\n**Address 0x1A2B** (same cache): A = 6699; B = 1674; offset 3; set 10; tag 104.\n**1 MB byte-addressable, 64 B blocks, 1024 lines, 8-way:** 128 sets → offset 6, index 7, tag 20 − 7 − 6 = 7 bits. (The slide's address 0x00F12A3C needs 24 bits, outside the 20-bit space; using its low 20 bits 0x12A3C gives offset 60, set 40, tag 9.)",
+   "kp": [
+    "Hit ratio = hits ÷ requests; miss ratio = 1 − hit ratio",
+    "Block number B = ⌊A/K⌋",
+    "Direct: line = B mod m; set-associative: set = B mod S, S = m/N",
+    "offset = log₂ K, index = log₂ S, tag = n − index − offset",
+    "Direct: S = m; fully associative: S = 1 (no index)",
+    "The address must lie inside the memory's address space"
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Replacement algorithms",
+   "body": "# The three policies (FIFO, LRU, Optimal are the ones required)\nWhen a miss occurs and the cache (or set) is full, the replacement algorithm chooses the victim.\n- **FIFO:** evicts the block that has been in the cache longest.\n- **LRU:** evicts the least recently used block; a **hit moves the block to the most-recent position**.\n- **Optimal:** evicts the block whose next use is farthest in the future. Needs future knowledge, so it is only a benchmark; it gives the minimum misses. LRU approximates it.\n\n# Slide examples\n- **FIFO, 4 lines, 1,3,0,3,5,6,3:** M M M H M M H → 5 misses, 2 hits. After 5 the cache is [1,3,0,5]; 6 evicts 1; the final 3 is a hit. Miss ratio 5/7 = 71.42%, hit 28.57%.\n- **LRU, same:** same pattern; 6 evicts the LRU block 1 → 5 misses, 2 hits.\n- **Optimal, 3 lines, 7,0,1,2,0,3,0,4:** 7, 0, 1 miss; 2 evicts 7; 0 hit; 3 evicts 1; 0 hit; 4 evicts 2 → 6 misses; miss 75%, hit 25%.\n\n# Question-bank sequences (H = hit, M = miss)\n```\nSequence                  Lines  Policy   Pattern       Miss Hit\n1,2,3,1,4,5                3     FIFO     MMMHMM         5   1\n1,2,3,1,4,5                3     LRU      MMMHMM         5   1\n7,0,1,2,0,3,0,4,2,3        3     FIFO     MMMMHMMMMM     9   1\n7,0,1,2,0,3,0,4,2,3        4     LRU      MMMMHMHMHH     6   4\n1,2,3,4,1,2,5,1,2,3,4,5    3     Optimal  MMMMHHMHHMMH   7   5\n1,2,3,4,2,1,5,2,1,3,4,5    3     FIFO     MMMMHMMMHMMM  10   2\n1,2,3,4,2,1,5,2,1,3,4,5    3     LRU      MMMMHMMHHMMM   9   3\n2,3,2,1,5,2,4,5,3          4     FIFO     MMHMMHMHH      5   4\n0,2,4,6,0,2,8,0,6,4        2     direct   MMMMMMMMMM    10   0\n```\nIn the direct-mapped case every block number is even, so all map to line B mod 2 = 0 and every access misses.\n\n**4-way, 16 sets, LRU, blocks 3,7,11,3,15,7,27,3:** sets are B mod 16 (27 → set 11). No set gets more than two distinct blocks, so **no replacement occurs**: 5 misses (3, 7, 11, 15, 27), 3 hits.\n\n# Belady's anomaly\nFor 1,2,3,4,1,2,5,1,2,3,4,5, FIFO gives 9 misses with 3 lines but 10 misses with 4 lines: FIFO can get worse with a bigger cache. LRU and Optimal never do; Optimal is the lower bound on misses.\n\n**Tip:** count the compulsory misses carefully while the cache is still filling.",
+   "kp": [
+    "FIFO evicts the oldest block; LRU the least recently used",
+    "In LRU a hit moves the block to most-recent",
+    "Optimal evicts the block used farthest in the future — minimum misses, needs future knowledge",
+    "Belady's anomaly: FIFO can give more misses with more lines",
+    "Miss ratio = misses ÷ requests",
+    "Direct mapping with all even blocks and 2 lines → every access misses"
+   ]
+  },
+  {
+   "ch": 4,
+   "title": "Interrupts, programmed I/O and DMA",
+   "body": "# Interrupts\nAn interrupt is a signal sent to the CPU by hardware or software to indicate that immediate action is required. The CPU halts the normal program, saves its state, jumps to a special routine, then returns.\n- **Hardware interrupt:** from an external device — keyboard, timer overflow, I/O ready.\n- **Software interrupt:** from an instruction — system call, breakpoint, trap.\n- **Maskable:** software can enable/disable it — I/O interrupts.\n- **Non-maskable (NMI):** cannot be ignored — power failure, hardware fault.\n- **Non-vectored:** common entry point; device identity found by polling — older or simple controllers.\n\n# ISR sequence\n- 1. Interrupt signal received.\n- 2. CPU pauses.\n- 3. PC and processor state are saved (usually on the stack).\n- 4. CPU jumps to the ISR address given by the interrupt vector.\n- 5. ISR executes.\n- 6. A return instruction restores the state and resumes the program.\n**Interrupt vs ISR:** the interrupt is the event/signal requesting service; the ISR is the code that handles it.\n\n# Programmed I/O vs interrupt-driven I/O\n- Concept: programmed — CPU repeatedly checks device status (polling); interrupt-driven — device interrupts the CPU when ready\n- CPU involvement: busy waiting vs free until the interrupt\n- Efficiency: low vs high\n- Control flow: sequential vs event-driven\n- Hardware: simple vs needs interrupt controller / vector table\n- Response: slower vs faster\n- Complexity: simple vs needs an ISR\n- Use: simple or slow devices (small sensors) vs fast or asynchronous devices (keyboard)\n\n# DMA (direct memory access)\nDMA transfers data directly between memory and an I/O device without the processor handling each word. It is much faster than processor-based transfer because (1) it is hardwired, so no time is spent fetching and decoding instructions, and (2) data go directly between memory and the device.\nHandshake: the DMA controller requests the bus (**HOLD**), the processor grants it (**HLDA**), and the device is signalled with **DACK**.",
+   "kp": [
+    "Interrupt = signal requesting immediate action; ISR = code that services it",
+    "NMI cannot be ignored (power failure, hardware fault)",
+    "ISR: save PC/state → jump via vector → run ISR → return restores state",
+    "Programmed I/O busy-waits (polling); interrupt-driven I/O frees the CPU",
+    "DMA moves data memory ↔ device without the CPU handling each word",
+    "DMA handshake: HOLD → HLDA → DACK"
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "Microprocessor operations, buses and µP vs µC",
+   "body": "# Microprocessor operations\nA microprocessor performs three kinds of operation:\n- **µP-initiated:** memory read, memory write, I/O read, I/O write.\n- **Internal data operations:** using the register file, ALU and control unit.\n- **Externally initiated:** reset, interrupts, hold/DMA requests, reading and writing I/O, accessing external memory.\n\n# The three buses\n- **Address bus:** unidirectional (µP → device); identifies the memory location or peripheral (step 1). 20 bits on the 8086.\n- **Data bus:** bidirectional; transfers the binary information (step 2). 16 bits on the 8086.\n- **Control bus:** provides timing and synchronisation; carries read/write and direction signals (step 3).\n\n# Microprocessor vs microcontroller\n- Microprocessor: CPU only; memory, I/O and peripherals are external; general-purpose and needs additional parts; higher cost and board size. Example: 8086.\n- Microcontroller: CPU, RAM, ROM, I/O ports, timers, serial port and often an ADC on one chip; application-specific with built-in peripherals; low cost, compact. Examples: 8051, ARM-based controllers.\nIn short: **µP = CPU only; µC = CPU + memory + peripherals on one chip.**",
+   "kp": [
+    "Three operation types: µP-initiated, internal, externally initiated",
+    "Address bus is unidirectional; data bus is bidirectional",
+    "Control bus carries timing, read/write and direction signals",
+    "8086: 20-bit address bus, 16-bit data bus",
+    "µP = CPU only; µC = CPU + memory + peripherals on one chip"
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "The 8086 microprocessor and the 8051 microcontroller",
+   "body": "# 8086 features\n- Intel, 1978; HMOS technology; about 29 000 transistors\n- 16-bit CPU, ALU, data bus and registers; **20-bit address bus (1 MB memory)**\n- 14 registers of 16 bits\n- 40-pin DIP; 5 V; 360 mA\n- Co-processor: Intel 8087 (floating point)\n- 2-stage pipelining with a **6-byte instruction queue**\n- 2 modes (minimum and maximum)\n- Segmented memory: 4 segments of 64 KB; 2 memory banks of 512 KB\n- Arithmetic: ASCII, integer, decimal\n- 256 interrupts; CISC with 117 instructions; 5–10 MHz\n- Princeton (Von Neumann) architecture\n\n# 8086 work division (BIU and EU)\n- **Bus Interface Unit (BIU):** handles all bus activity — fetches instructions, reads/writes memory data, performs I/O, maintains the 6-byte instruction queue and generates the 20-bit physical address (segment registers, instruction pointer, address generator).\n- **Execution Unit (EU):** only decodes and executes instructions (ALU, general-purpose, pointer and index registers, flag register, control unit, instruction decoder) and tells the BIU where to fetch from.\n- Because the BIU prefetches while the EU executes, the two units work in parallel (pipelining).\n\n# 8051 features\n- Intel, 1981 (MCS-51)\n- 8-bit CPU and data bus (larger data handled in 8-bit chunks); **16-bit address bus**\n- On chip: **4 KB ROM, 128 bytes RAM**\n- 40-pin DIP\n- 2 timers/counters (16-bit); 1 serial port; 4 I/O ports (8-bit)\n- 255 instructions; 5 interrupt sources\n- **Harvard** architecture; CISC\n- 12–100 MHz (many compatible makers)\n\n# 8086 vs 8051\nThe 8086 is a 16-bit microprocessor with a 20-bit address bus, Princeton architecture and external memory/I/O. The 8051 is an 8-bit microcontroller with a 16-bit address bus, Harvard architecture and on-chip ROM, RAM, timers, serial port and I/O ports. Both are CISC and both use a 40-pin DIP.",
+   "kp": [
+    "8086: 16-bit, 20-bit address (1 MB), 1978, 117 instructions, 256 interrupts",
+    "8086 BIU prefetches into a 6-byte queue while the EU executes",
+    "8086 memory: 4 segments of 64 KB; Princeton architecture",
+    "8051: 8-bit, 16-bit address, 4 KB ROM, 128 B RAM, Harvard",
+    "8051: 2 timers, 1 serial port, 4 I/O ports, 5 interrupt sources, 255 instructions",
+    "Both 8086 and 8051 are CISC in 40-pin DIPs"
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "ARM7-TDMI: features, registers, CPSR and modes",
+   "body": "# ARM features\nARM is a 32-bit RISC processor family (ARM1 in 1985 through ARMv9 in 2021). Features: **load/store architecture**; 3-, 5- or 8-stage pipelines depending on the core; **37 registers**; ARM state (32-bit instructions), **Thumb** state (16-bit instructions) and Jazelle state (Java bytecode); 7 operating modes; 6 data types. ARM7-TDMI: **T** Thumb, **D** debug, **M** enhanced multiplier, **I** in-circuit emulator.\n\n# ARM7-TDMI blocks (Von Neumann core)\nData-in and data-out registers (to/from external memory); address register and incrementor (hold the address and step the PC); register bank (37 registers, 16 visible at a time); **barrel shifter** (shifts/rotates one operand in the same cycle) and ALU; multiplier with its register; instruction fetch, decode and control logic.\n\n# Register organisation\n37 registers = **31 general-purpose (32-bit) + 6 status registers**. At any time 16 are visible:\n- R0–R12: general-purpose\n- R13 (SP): stack pointer\n- R14 (LR): link register (return address for subroutines/exceptions)\n- R15 (PC): program counter\n- CPSR, plus the SPSR of the current exception mode\n**Banking:** FIQ has its own R8–R14 (7 registers); IRQ, Supervisor, Abort and Undefined each have their own R13 and R14 (8 registers). 16 + 7 + 8 = 31 general registers. Status: 1 CPSR + 5 SPSRs = 6.\n\n# CPSR bits\n- Condition flags: **N** (negative), **Z** (zero), **C** (carry or borrow), **V** (overflow).\n- Control bits: **I** = 1 disables IRQ; **F** = 1 disables FIQ; **T** = 1 Thumb state, 0 ARM state; mode bits M[4:0] select the mode.\n- The SPSR holds the CPSR of the interrupted mode so it can be restored on exception return.\n\n# Operating modes (mode bits)\n```\nUser (usr)   0x10  normal program execution    unprivileged  no SPSR\nFIQ          0x11  fast interrupt, low latency  privileged    SPSR\nIRQ          0x12  normal interrupt             privileged    SPSR\nSupervisor   0x13  OS kernel; reset or SWI      privileged    SPSR\nAbort        0x17  memory access faults         privileged    SPSR\nUndefined    0x1B  undefined instruction        privileged    SPSR\nSystem       0x1F  privileged OS tasks,         privileged    no SPSR\n                   uses User register set\n```\nUser and System modes have no SPSR. FIQ has the most banked registers (R8–R14).",
+   "kp": [
+    "ARM: 32-bit RISC, load/store, ARM (32-bit) and Thumb (16-bit) states",
+    "37 registers = 31 general + 6 status; 16 visible at a time",
+    "R13 = SP, R14 = LR, R15 = PC",
+    "CPSR flags N Z C V; I and F disable IRQ/FIQ; T selects Thumb",
+    "7 modes: usr 0x10, FIQ 0x11, IRQ 0x12, svc 0x13, abt 0x17, und 0x1B, sys 0x1F",
+    "FIQ banks R8–R14; User and System modes have no SPSR"
+   ]
+  },
+  {
+   "ch": 5,
+   "title": "ARM pipeline, ILP/TLP, stacks, subroutines and programs",
+   "body": "# ARM7 3-stage pipeline\n- **Fetch:** instruction read from memory.\n- **Decode:** operation and registers identified.\n- **Execute:** register file read, ALU/shifter operate, result written back.\n```\n         cycle1 cycle2 cycle3 cycle4 cycle5\nInstr 1    F      D      E\nInstr 2           F      D      E\nInstr 3                  F      D      E\n```\nThree instructions occupy the pipeline at once. The **PC points to the instruction being fetched** (two ahead of the one executing). After the pipeline fills, one instruction completes per clock (the first result needs 3 cycles). A **branch flushes** the pipeline. Pipelining raises throughput, not the latency of one instruction.\n\n# ILP and pipelining (editor-added)\nInstruction-level parallelism is the potential to execute several instructions of one program at the same time. The main technique is pipelining (stages such as fetch, decode, execute, memory, write-back).\n- k-stage pipeline, n instructions: ideal time **k + n − 1 cycles** instead of nk; speed-up nk/(k + n − 1) → k.\n- Example: k = 3, n = 100 → 102 cycles vs 300; speed-up ≈ 2.94.\n- Hazards (structural, data, control) reduce the gain; handled by forwarding, stalling and branch prediction.\n- Other ILP techniques: superscalar issue, out-of-order execution.\n\n# TLP and multithreading (editor-added)\nThread-level parallelism runs several threads at once. **Hardware multithreading** lets one core keep several thread contexts and switch between them (fine-grained, coarse-grained or simultaneously) to hide stalls. **Multi-core** processors put several cores on one chip, each running its own thread, so independent threads execute truly in parallel with shared caches/memory.\n\n# Stacks and subroutines (editor-added)\nThe ARM core has no dedicated push/pop instruction; a stack is a memory region addressed by a register (conventionally R13 = SP) and accessed with load/store-multiple (STM/LDM, or PUSH/POP aliases). A subroutine is called with **BL label**: the return address goes into R14 (LR). Return with **MOV PC, LR** (or BX LR). A subroutine that calls another must first save LR on the stack.\nStack types: **Full** (SP points to the last item pushed), **Empty** (SP points to the next free location), **Ascending** (grows to higher addresses), **Descending** (grows to lower addresses) — giving full-descending, empty-descending, full-ascending, empty-ascending. The usual ARM convention is **full descending**.\n\n# ARM programs (editor-added)\nAdd 25 and 40 with immediate addressing:\n```\nMOV R0, #25        ; R0 = 25   (immediate)\nADD R2, R0, #40    ; R2 = R0 + 40 = 65\n```\nR2 = R0 − R1 with R0 = 50, R1 = 15:\n```\nMOV R0, #50        ; R0 = 50\nMOV R1, #15        ; R1 = 15\nSUB R2, R0, R1     ; R2 = R0 - R1 = 35\n```\nSUB Rd, Rn, Rm computes Rn − Rm; immediates are written #value.",
+   "kp": [
+    "ARM7 pipeline: Fetch → Decode → Execute",
+    "PC points to the instruction being fetched; a branch flushes the pipeline",
+    "Ideal pipeline time = k + n − 1 cycles; speed-up → k",
+    "Hazards: structural, data, control",
+    "BL saves the return address in LR; return with MOV PC, LR",
+    "ARM convention: full-descending stack with SP = R13",
+    "TLP: hardware multithreading and multi-core"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "ch": 1,
+   "f": "How do you convert a decimal integer to base r?",
+   "b": "Divide repeatedly by r; read the remainders from bottom to top."
+  },
+  {
+   "ch": 1,
+   "f": "How do you convert a decimal fraction to base r?",
+   "b": "Multiply repeatedly by r; read the integer parts from top to bottom; truncate if it never terminates."
+  },
+  {
+   "ch": 1,
+   "f": "389₁₀ in binary, octal and hex?",
+   "b": "110000101₂ = 605₈ = 185₁₆"
+  },
+  {
+   "ch": 1,
+   "f": "Bit grouping for binary → octal and binary → hex?",
+   "b": "Groups of 3 (octal) and 4 (hex), working outwards from the binary point, padding with zeros."
+  },
+  {
+   "ch": 1,
+   "f": "Which gates are universal?",
+   "b": "NAND and NOR — any function can be built from either alone."
+  },
+  {
+   "ch": 1,
+   "f": "What is an essential prime implicant?",
+   "b": "A prime implicant that covers a minterm no other PI covers; it appears in every minimal expression."
+  },
+  {
+   "ch": 1,
+   "f": "How many variables does a K-map group of 2ᵏ cells remove?",
+   "b": "k variables."
+  },
+  {
+   "ch": 1,
+   "f": "Full adder sum and carry?",
+   "b": "S = A ⊕ B ⊕ Cin; Cout = AB + Cin(A ⊕ B)"
+  },
+  {
+   "ch": 1,
+   "f": "Full subtractor difference and borrow?",
+   "b": "D = A ⊕ B ⊕ Bin; Bout = A'B + Bin(A ⊕ B)'"
+  },
+  {
+   "ch": 1,
+   "f": "How many NAND gates for a half adder and a full adder?",
+   "b": "Half adder 5, full adder 9 (same with NOR)."
+  },
+  {
+   "ch": 1,
+   "f": "CLA generate, propagate and carry?",
+   "b": "Gᵢ = AᵢBᵢ, Pᵢ = Aᵢ ⊕ Bᵢ, Cᵢ₊₁ = Gᵢ + PᵢCᵢ"
+  },
+  {
+   "ch": 1,
+   "f": "How many 4:1 MUXs make a 16:1 MUX?",
+   "b": "5 — four in the first level, one in the second: (16 − 1)/(4 − 1)."
+  },
+  {
+   "ch": 1,
+   "f": "How many 2×4 decoders make a 4×16 decoder?",
+   "b": "5 (one first-level, four second-level)."
+  },
+  {
+   "ch": 1,
+   "f": "Two limitations of a plain encoder?",
+   "b": "Two active inputs give a wrong code; all-zero output is ambiguous between I0 active and no input. Priority encoder fixes the first."
+  },
+  {
+   "ch": 2,
+   "f": "Combinational vs sequential: the key difference?",
+   "b": "Sequential output depends on present input and stored state (feedback, memory, usually a clock); combinational depends only on present input."
+  },
+  {
+   "ch": 2,
+   "f": "Minimum propagation delay of a 1-bit memory cell?",
+   "b": "2tp (two gate delays around the feedback loop)."
+  },
+  {
+   "ch": 2,
+   "f": "Latch vs flip-flop triggering?",
+   "b": "Latch is level-sensitive (asynchronous); flip-flop is edge-triggered (synchronous)."
+  },
+  {
+   "ch": 2,
+   "f": "Setup time vs hold time?",
+   "b": "Setup: data stable before the clock edge. Hold: data stable after the edge."
+  },
+  {
+   "ch": 2,
+   "f": "SR characteristic equation?",
+   "b": "Qn+1 = S + R'Qn, with SR = 0"
+  },
+  {
+   "ch": 2,
+   "f": "JK characteristic equation?",
+   "b": "Qn+1 = JQn' + K'Qn"
+  },
+  {
+   "ch": 2,
+   "f": "JK excitation for 1 → 0?",
+   "b": "J = ×, K = 1"
+  },
+  {
+   "ch": 2,
+   "f": "T flip-flop equations?",
+   "b": "Qn+1 = T ⊕ Qn; excitation T = Qn ⊕ Qn+1"
+  },
+  {
+   "ch": 2,
+   "f": "What is race-around?",
+   "b": "In a level-triggered JK with J = K = 1, the output toggles repeatedly while the clock is high, so the final state is unpredictable."
+  },
+  {
+   "ch": 2,
+   "f": "How does master–slave JK avoid race-around?",
+   "b": "Master follows inputs while CLK = 1; slave copies master when CLK falls, so the output changes once per cycle."
+  },
+  {
+   "ch": 2,
+   "f": "Convert SR to D.",
+   "b": "S = D, R = D' (inverter on D)."
+  },
+  {
+   "ch": 2,
+   "f": "Flip-flops for a mod-N counter?",
+   "b": "⌈log₂ N⌉"
+  },
+  {
+   "ch": 2,
+   "f": "Mealy vs Moore output?",
+   "b": "Mealy: depends on state and input. Moore: depends on state only."
+  },
+  {
+   "ch": 2,
+   "f": "Which shift register converts parallel to serial?",
+   "b": "PISO (parallel-in serial-out); it needs a load/shift control."
+  },
+  {
+   "ch": 3,
+   "f": "Von Neumann vs Harvard in one line?",
+   "b": "Von Neumann: one memory and bus for code and data. Harvard: separate memories and buses, so fetch and data access can overlap."
+  },
+  {
+   "ch": 3,
+   "f": "Range of an 8-bit 2's complement number?",
+   "b": "−128 to +127"
+  },
+  {
+   "ch": 3,
+   "f": "−6 in 8-bit 2's complement?",
+   "b": "11111010₂ = FA₁₆"
+  },
+  {
+   "ch": 3,
+   "f": "Booth action for (Q0, Q₋₁) = 10?",
+   "b": "A ← A − M (start of a run of 1s), then arithmetic shift right."
+  },
+  {
+   "ch": 3,
+   "f": "Booth action for (Q0, Q₋₁) = 01?",
+   "b": "A ← A + M (end of a run of 1s), then arithmetic shift right."
+  },
+  {
+   "ch": 3,
+   "f": "Why does Booth's algorithm work?",
+   "b": "A run of 1s from bit i to j equals 2ʲ⁺¹ − 2ⁱ: one subtraction and one addition replace many additions."
+  },
+  {
+   "ch": 3,
+   "f": "Radix-4 Booth: action for group 100?",
+   "b": "−2M"
+  },
+  {
+   "ch": 3,
+   "f": "How many partial products does Modified Booth produce?",
+   "b": "n/2 — two multiplier bits per step."
+  },
+  {
+   "ch": 3,
+   "f": "Restoring division step?",
+   "b": "Shift A,Q left; A ← A − M; if A ≥ 0 set Q0 = 1, else Q0 = 0 and restore A ← A + M."
+  },
+  {
+   "ch": 3,
+   "f": "Non-restoring final correction?",
+   "b": "If A < 0 at the end, A ← A + M."
+  },
+  {
+   "ch": 3,
+   "f": "IAS instruction and word sizes?",
+   "b": "Instruction 20 bits (8-bit opcode + 12-bit address); word 40 bits = two instructions; 4096 words."
+  },
+  {
+   "ch": 3,
+   "f": "Where do IAS MUL results go?",
+   "b": "Most significant half in AC, least significant half in MQ."
+  },
+  {
+   "ch": 3,
+   "f": "IAS memory traffic formula?",
+   "b": "(F + E) × 5 bytes, F = instructions ÷ 2, E = 1 per memory-accessing instruction."
+  },
+  {
+   "ch": 3,
+   "f": "Which addressing mode does the IAS lack?",
+   "b": "Immediate — the 12-bit field only holds an address."
+  },
+  {
+   "ch": 4,
+   "f": "Address lines for an 8 KB chip?",
+   "b": "13 (8 KB = 2¹³ locations)."
+  },
+  {
+   "ch": 4,
+   "f": "How many 1024 × 1 chips make 8 KB?",
+   "b": "64 (65 536 bits ÷ 1024)."
+  },
+  {
+   "ch": 4,
+   "f": "Last address of a chip?",
+   "b": "Start + size − 1"
+  },
+  {
+   "ch": 4,
+   "f": "Width vs depth expansion?",
+   "b": "Width: chips side by side, more data bits. Depth: chips stacked, high address bits through a decoder select a chip."
+  },
+  {
+   "ch": 4,
+   "f": "Cycle time vs access time?",
+   "b": "Cycle time ≥ access time; it is the minimum time between two successive operations."
+  },
+  {
+   "ch": 4,
+   "f": "Two kinds of locality of reference?",
+   "b": "Temporal (recently used items reused) and spatial (nearby items used soon)."
+  },
+  {
+   "ch": 4,
+   "f": "SRAM vs DRAM storage cell?",
+   "b": "SRAM: flip-flop (6 transistors), no refresh. DRAM: capacitor + transistor, needs refresh."
+  },
+  {
+   "ch": 4,
+   "f": "Cache address field formulas?",
+   "b": "offset = log₂ K, index = log₂ S, tag = n − log₂ S − log₂ K"
+  },
+  {
+   "ch": 4,
+   "f": "Number of sets in an N-way cache with m lines?",
+   "b": "S = m/N"
+  },
+  {
+   "ch": 4,
+   "f": "Direct-mapped line for block B?",
+   "b": "B mod m"
+  },
+  {
+   "ch": 4,
+   "f": "Which replacement policy needs future knowledge?",
+   "b": "Optimal — it evicts the block used farthest in the future."
+  },
+  {
+   "ch": 4,
+   "f": "What is Belady's anomaly?",
+   "b": "FIFO can give more misses with a larger cache (9 misses with 3 lines vs 10 with 4 for 1,2,3,4,1,2,5,1,2,3,4,5)."
+  },
+  {
+   "ch": 4,
+   "f": "Non-maskable interrupt examples?",
+   "b": "Power failure, hardware fault."
+  },
+  {
+   "ch": 4,
+   "f": "DMA bus handshake signals?",
+   "b": "HOLD (request), HLDA (grant), DACK (device acknowledge)."
+  },
+  {
+   "ch": 5,
+   "f": "Direction of the address and data buses?",
+   "b": "Address bus: unidirectional (µP → device). Data bus: bidirectional."
+  },
+  {
+   "ch": 5,
+   "f": "Microprocessor vs microcontroller?",
+   "b": "µP = CPU only (external memory/peripherals); µC = CPU + RAM + ROM + I/O + timers on one chip."
+  },
+  {
+   "ch": 5,
+   "f": "8086 address bus and memory size?",
+   "b": "20-bit → 1 MB"
+  },
+  {
+   "ch": 5,
+   "f": "What do the 8086 BIU and EU do?",
+   "b": "BIU: all bus activity, 6-byte queue, physical address. EU: decodes and executes. They work in parallel."
+  },
+  {
+   "ch": 5,
+   "f": "8051 on-chip ROM and RAM?",
+   "b": "4 KB ROM and 128 bytes RAM."
+  },
+  {
+   "ch": 5,
+   "f": "8086 vs 8051 architecture type?",
+   "b": "8086: Princeton (Von Neumann). 8051: Harvard. Both CISC."
+  },
+  {
+   "ch": 5,
+   "f": "Total and visible ARM registers?",
+   "b": "37 total (31 general + 6 status); 16 visible at a time."
+  },
+  {
+   "ch": 5,
+   "f": "R13, R14, R15 in ARM?",
+   "b": "SP (stack pointer), LR (link register), PC (program counter)."
+  },
+  {
+   "ch": 5,
+   "f": "What does the CPSR T bit do?",
+   "b": "T = 1 Thumb state (16-bit instructions); T = 0 ARM state (32-bit)."
+  },
+  {
+   "ch": 5,
+   "f": "Which ARM modes have no SPSR?",
+   "b": "User and System."
+  },
+  {
+   "ch": 5,
+   "f": "ARM mode bits for FIQ, IRQ and Supervisor?",
+   "b": "FIQ 0x11, IRQ 0x12, Supervisor 0x13."
+  },
+  {
+   "ch": 5,
+   "f": "Cycles for n instructions on an ideal k-stage pipeline?",
+   "b": "k + n − 1"
+  },
+  {
+   "ch": 5,
+   "f": "How does ARM call and return from a subroutine?",
+   "b": "BL label (return address in LR); return with MOV PC, LR or BX LR."
+  },
+  {
+   "ch": 5,
+   "f": "Usual ARM stack convention?",
+   "b": "Full descending (SP points to the last item; grows to lower addresses)."
+  }
+ ],
+ "quiz": [
+  {
+   "ch": 1,
+   "q": "What is 389₁₀ in octal?",
+   "o": [
+    "(185)₈",
+    "(605)₈",
+    "(506)₈",
+    "(1205)₈"
+   ],
+   "c": 1,
+   "e": "389 = 110000101₂; grouping in 3s gives 110 000 101 = 605₈."
+  },
+  {
+   "ch": 1,
+   "q": "(1F3)₁₆ in decimal is:",
+   "o": [
+    "499",
+    "483",
+    "511",
+    "419"
+   ],
+   "c": 0,
+   "e": "1×256 + 15×16 + 3 = 499."
+  },
+  {
+   "ch": 1,
+   "q": "A K-map group of 8 cells in a 4-variable map eliminates how many variables?",
+   "o": [
+    "1",
+    "2",
+    "4",
+    "3"
+   ],
+   "c": 3,
+   "e": "A group of 2ᵏ cells removes k variables; 8 = 2³ removes 3."
+  },
+  {
+   "ch": 1,
+   "q": "Minimal SOP of F(A,B,C) = ∑m(0,2,3,6,7)?",
+   "o": [
+    "B + A'C'",
+    "A + B'C",
+    "B + AC",
+    "A'B + C'"
+   ],
+   "c": 0,
+   "e": "B covers 2,3,6,7 and A'C' covers 0,2."
+  },
+  {
+   "ch": 1,
+   "q": "The carry output of a half adder is:",
+   "o": [
+    "A ⊕ B",
+    "A + B",
+    "AB",
+    "A'B"
+   ],
+   "c": 2,
+   "e": "Half adder: S = A ⊕ B, C = AB."
+  },
+  {
+   "ch": 1,
+   "q": "How many NAND gates does the guide give for a full adder built from NAND gates only?",
+   "o": [
+    "5",
+    "7",
+    "8",
+    "9"
+   ],
+   "c": 3,
+   "e": "Two 4-NAND XOR stages plus one NAND for the carry: 4 + 4 + 1 = 9."
+  },
+  {
+   "ch": 1,
+   "q": "How many 4:1 MUXs are needed to build a 64:1 MUX?",
+   "o": [
+    "16",
+    "21",
+    "15",
+    "63"
+   ],
+   "c": 1,
+   "e": "(N − 1)/(m − 1) = 63/3 = 21."
+  },
+  {
+   "ch": 1,
+   "q": "Which statement about decoders is correct?",
+   "o": [
+    "A decoder alone is a universal gate",
+    "A decoder converts the active input into a binary code",
+    "A decoder plus OR gates can implement any SOP function",
+    "A decoder has one input and 2ⁿ outputs chosen by select lines"
+   ],
+   "c": 2,
+   "e": "A decoder generates all minterms, so OR-ing the needed outputs gives any SOP; it is not universal on its own."
+  },
+  {
+   "ch": 1,
+   "q": "In the 8×3 encoder, Y0 equals:",
+   "o": [
+    "I4 + I5 + I6 + I7",
+    "I1 + I3 + I5 + I7",
+    "I2 + I3 + I6 + I7",
+    "I0 + I2 + I4 + I6"
+   ],
+   "c": 1,
+   "e": "Y0 is 1 for the odd-numbered inputs."
+  },
+  {
+   "ch": 2,
+   "q": "Which input combination is invalid for an SR flip-flop?",
+   "o": [
+    "S = 0, R = 0",
+    "S = 1, R = 1",
+    "S = 1, R = 0",
+    "S = 0, R = 1"
+   ],
+   "c": 1,
+   "e": "S = R = 1 forces both outputs to the same value and leaves an unpredictable state."
+  },
+  {
+   "ch": 2,
+   "q": "A JK flip-flop with Qn = 0 receives J = 1, K = 1 on the active edge. Qn+1 is:",
+   "o": [
+    "0",
+    "1",
+    "unchanged",
+    "invalid"
+   ],
+   "c": 1,
+   "e": "J = K = 1 toggles the output, so 0 becomes 1."
+  },
+  {
+   "ch": 2,
+   "q": "For a T flip-flop to go from Qn = 1 to Qn+1 = 1, T must be:",
+   "o": [
+    "1",
+    "×",
+    "0",
+    "Qn'"
+   ],
+   "c": 2,
+   "e": "T = Qn ⊕ Qn+1 = 1 ⊕ 1 = 0."
+  },
+  {
+   "ch": 2,
+   "q": "Race-around occurs in:",
+   "o": [
+    "an edge-triggered D flip-flop",
+    "a level-triggered JK flip-flop with J = K = 1",
+    "a master–slave JK flip-flop",
+    "an SR flip-flop with S = R = 0"
+   ],
+   "c": 1,
+   "e": "The output toggles repeatedly while the clock stays high."
+  },
+  {
+   "ch": 2,
+   "q": "To convert an SR flip-flop into a D flip-flop:",
+   "o": [
+    "S = D, R = D'",
+    "S = D', R = D",
+    "S = R = D",
+    "S = D, R = Q"
+   ],
+   "c": 0,
+   "e": "D = 1 needs set (S = 1, R = 0); D = 0 needs reset (S = 0, R = 1)."
+  },
+  {
+   "ch": 2,
+   "q": "A 4-bit ripple counter is driven by a clock of frequency f. The frequency at Q3 is:",
+   "o": [
+    "f/4",
+    "f/8",
+    "f/16",
+    "f/32"
+   ],
+   "c": 2,
+   "e": "Each stage divides by 2, so four stages give f/2⁴ = f/16."
+  },
+  {
+   "ch": 2,
+   "q": "How many flip-flops does a mod-10 counter need?",
+   "o": [
+    "3",
+    "10",
+    "5",
+    "4"
+   ],
+   "c": 3,
+   "e": "⌈log₂ 10⌉ = 4."
+  },
+  {
+   "ch": 2,
+   "q": "In a Moore machine the output depends on:",
+   "o": [
+    "the present state only",
+    "the present input only",
+    "the present state and present input",
+    "the next state"
+   ],
+   "c": 0,
+   "e": "Mealy outputs also depend on the input; Moore outputs depend only on the state."
+  },
+  {
+   "ch": 2,
+   "q": "For the sequence 0 → 1 → 3 → 2 → 0 with D flip-flops (Q1Q0), D0 equals:",
+   "o": [
+    "Q0",
+    "Q1",
+    "Q1'",
+    "Q0'"
+   ],
+   "c": 2,
+   "e": "D0 = 1 for present states 00 and 01, i.e. when Q1 = 0."
+  },
+  {
+   "ch": 3,
+   "q": "−6 in 8-bit 2's complement is:",
+   "o": [
+    "10000110",
+    "11111001",
+    "11111010",
+    "11110110"
+   ],
+   "c": 2,
+   "e": "6 = 00000110 → complement 11111001 → +1 = 11111010."
+  },
+  {
+   "ch": 3,
+   "q": "In Booth's algorithm, which (Q0, Q₋₁) pair causes A ← A − M?",
+   "o": [
+    "00",
+    "01",
+    "11",
+    "10"
+   ],
+   "c": 3,
+   "e": "10 marks the start of a run of 1s, so M is subtracted."
+  },
+  {
+   "ch": 3,
+   "q": "Booth's algorithm for (+9) × (−3) with 5-bit operands gives AQ =",
+   "o": [
+    "1111100101 (−27)",
+    "0000011011 (+27)",
+    "1111100011 (−29)",
+    "0000100101 (+37)"
+   ],
+   "c": 0,
+   "e": "The traced final registers are A = 11111, Q = 00101, i.e. −27."
+  },
+  {
+   "ch": 3,
+   "q": "Unsigned shift-and-add of 1011 × 1101 gives:",
+   "o": [
+    "15",
+    "143",
+    "−15",
+    "121"
+   ],
+   "c": 1,
+   "e": "11 × 13 = 143 = 10001111₂."
+  },
+  {
+   "ch": 3,
+   "q": "In radix-4 Modified Booth, the group 011 selects:",
+   "o": [
+    "+M",
+    "−2M",
+    "+2M",
+    "0"
+   ],
+   "c": 2,
+   "e": "011 recodes to +2M; 100 recodes to −2M."
+  },
+  {
+   "ch": 3,
+   "q": "Non-restoring division of 14 by 3 gives:",
+   "o": [
+    "Q = 4, R = 2",
+    "Q = 4, R = 1",
+    "Q = 3, R = 5",
+    "Q = 5, R = 1"
+   ],
+   "c": 0,
+   "e": "The final correction gives A = −1 + 3 = 2 with Q = 0100."
+  },
+  {
+   "ch": 3,
+   "q": "Memory traffic of LOAD M(100); ADD M(101); STOR M(102); CLA on the IAS is:",
+   "o": [
+    "20 bytes",
+    "35 bytes",
+    "15 bytes",
+    "25 bytes"
+   ],
+   "c": 3,
+   "e": "F = 2, E = 3, so 5 accesses × 5 bytes = 25 bytes."
+  },
+  {
+   "ch": 3,
+   "q": "How many bits is an IAS instruction?",
+   "o": [
+    "40",
+    "20",
+    "12",
+    "8"
+   ],
+   "c": 1,
+   "e": "8-bit opcode + 12-bit address = 20 bits; two fit in a 40-bit word."
+  },
+  {
+   "ch": 3,
+   "q": "Which is a RISC characteristic?",
+   "o": [
+    "Variable instruction format",
+    "Execution by microprogram",
+    "Many addressing modes",
+    "Fixed format and heavy pipelining"
+   ],
+   "c": 3,
+   "e": "RISC uses a fixed format, hardwired execution and is highly pipelined."
+  },
+  {
+   "ch": 4,
+   "q": "How many address lines does a 16 KB chip need?",
+   "o": [
+    "16",
+    "12",
+    "14",
+    "13"
+   ],
+   "c": 2,
+   "e": "16 KB = 2¹⁴ locations."
+  },
+  {
+   "ch": 4,
+   "q": "How many 2K × 8 chips are needed for a 32 KB memory?",
+   "o": [
+    "16",
+    "8",
+    "32",
+    "4"
+   ],
+   "c": 0,
+   "e": "32 KB ÷ 2 KB = 16."
+  },
+  {
+   "ch": 4,
+   "q": "An 8 KB chip ends at FFFFFH. Its starting address is:",
+   "o": [
+    "FF000H",
+    "FE000H",
+    "FC000H",
+    "F8000H"
+   ],
+   "c": 1,
+   "e": "FFFFF − 2000 + 1 = FE000H."
+  },
+  {
+   "ch": 4,
+   "q": "A 4K-word memory with a 64-block, 2-way set-associative cache and 8-word blocks: the tag field is",
+   "o": [
+    "5 bits",
+    "3 bits",
+    "6 bits",
+    "4 bits"
+   ],
+   "c": 3,
+   "e": "32 sets → index 5, offset 3, tag 12 − 5 − 3 = 4."
+  },
+  {
+   "ch": 4,
+   "q": "A 32-bit address, 64 KB direct-mapped cache with 32-byte blocks has an index of:",
+   "o": [
+    "11 bits",
+    "16 bits",
+    "5 bits",
+    "10 bits"
+   ],
+   "c": 0,
+   "e": "64K/32 = 2048 lines → log₂ 2048 = 11."
+  },
+  {
+   "ch": 4,
+   "q": "FIFO with 4 lines on requests 1, 3, 0, 3, 5, 6, 3 gives a miss ratio of:",
+   "o": [
+    "4/7",
+    "5/7",
+    "6/7",
+    "3/7"
+   ],
+   "c": 1,
+   "e": "Pattern M M M H M M H gives 5 misses out of 7."
+  },
+  {
+   "ch": 4,
+   "q": "Which statement about replacement algorithms is correct?",
+   "o": [
+    "LRU can suffer Belady's anomaly",
+    "FIFO always gives the fewest misses",
+    "Optimal gives the minimum number of misses",
+    "In LRU a hit does not change the order"
+   ],
+   "c": 2,
+   "e": "Optimal is the lower bound; only FIFO shows Belady's anomaly, and an LRU hit moves the block to most-recent."
+  },
+  {
+   "ch": 4,
+   "q": "SRAM is mainly used for:",
+   "o": [
+    "main memory, because it is dense and cheap",
+    "cache, because it is fast",
+    "secondary storage",
+    "ROM"
+   ],
+   "c": 1,
+   "e": "SRAM is faster but costlier and less dense, so it is used for cache."
+  },
+  {
+   "ch": 4,
+   "q": "DMA is faster than processor-based transfer mainly because:",
+   "o": [
+    "it uses polling",
+    "the CPU decodes each word faster",
+    "it is hardwired and data go directly between memory and the device",
+    "it uses software interrupts"
+   ],
+   "c": 2,
+   "e": "No instruction fetch/decode per word and no detour through the CPU."
+  },
+  {
+   "ch": 5,
+   "q": "Which bus is bidirectional?",
+   "o": [
+    "Address bus",
+    "Data bus",
+    "Control bus only in the 8086",
+    "None of them"
+   ],
+   "c": 1,
+   "e": "The data bus transfers data both to and from the processor."
+  },
+  {
+   "ch": 5,
+   "q": "The 8086 has an address bus of:",
+   "o": [
+    "16 bits",
+    "32 bits",
+    "20 bits",
+    "8 bits"
+   ],
+   "c": 2,
+   "e": "20 address bits give 1 MB of memory."
+  },
+  {
+   "ch": 5,
+   "q": "Which is true of the 8051?",
+   "o": [
+    "16-bit CPU with Princeton architecture",
+    "8-bit CPU with on-chip 4 KB ROM and 128 B RAM",
+    "Has 256 interrupts and 117 instructions",
+    "Has a 20-bit address bus"
+   ],
+   "c": 1,
+   "e": "The 8051 is an 8-bit Harvard microcontroller with 4 KB ROM and 128 bytes RAM on chip."
+  },
+  {
+   "ch": 5,
+   "q": "How many registers does the ARM7-TDMI have in total?",
+   "o": [
+    "16",
+    "31",
+    "32",
+    "37"
+   ],
+   "c": 3,
+   "e": "31 general-purpose + 6 status registers = 37."
+  },
+  {
+   "ch": 5,
+   "q": "Which ARM mode has its own banked R8–R14?",
+   "o": [
+    "FIQ",
+    "IRQ",
+    "Supervisor",
+    "System"
+   ],
+   "c": 0,
+   "e": "FIQ banks 7 registers (R8–R14); the other exception modes bank only R13 and R14."
+  },
+  {
+   "ch": 5,
+   "q": "Setting the CPSR I bit to 1:",
+   "o": [
+    "selects Thumb state",
+    "disables IRQ",
+    "disables FIQ",
+    "sets the zero flag"
+   ],
+   "c": 1,
+   "e": "I = 1 disables IRQ; F = 1 disables FIQ; T selects Thumb."
+  },
+  {
+   "ch": 5,
+   "q": "An ideal 3-stage pipeline executes 100 instructions in:",
+   "o": [
+    "300 cycles",
+    "103 cycles",
+    "102 cycles",
+    "100 cycles"
+   ],
+   "c": 2,
+   "e": "k + n − 1 = 3 + 100 − 1 = 102."
+  },
+  {
+   "ch": 5,
+   "q": "A 5-stage pipeline runs 200 instructions with no stalls. Cycles needed:",
+   "o": [
+    "1000",
+    "204",
+    "205",
+    "200"
+   ],
+   "c": 1,
+   "e": "5 + 200 − 1 = 204."
+  },
+  {
+   "ch": 5,
+   "q": "In the ARM, BL label places the return address in:",
+   "o": [
+    "R13 (SP)",
+    "R15 (PC)",
+    "the CPSR",
+    "R14 (LR)"
+   ],
+   "c": 3,
+   "e": "Branch-and-link stores the return address in the link register R14."
+  }
+ ],
+ "practice": [
+  {
+   "ch": 1,
+   "q": "Convert 2555.332₁₀ to hexadecimal (4 fractional digits) and (C9D.FA56)₁₆ to decimal.",
+   "a": "2555.332₁₀ ≈ 9FB.54FD₁₆ (truncated). (C9D.FA56)₁₆ ≈ 3229.9779₁₀ (3229.97787…)."
+  },
+  {
+   "ch": 1,
+   "q": "Convert (1011001101101011.11110010)₂ to hexadecimal and to octal.",
+   "a": "Hex (groups of 4): B36B.F2₁₆. Octal: regroup in 3s from the point: 001 011 001 101 101 011.111 100 100 = 131553.744₈."
+  },
+  {
+   "ch": 1,
+   "q": "Minimise F = ∑m(1, 5, 6, 7, 11, 12, 13, 15) and implement it with an 8:1 MUX.",
+   "a": "F = A'C'D + ACD + A'BC + ABC'.\n\n8:1 MUX with selects ABC: for each pair (m₂ₖ, m₂ₖ₊₁) the data input is (0,1) → D, (1,0) → D', (1,1) → 1, (0,0) → 0. This gives I0 = D, I1 = 0, I2 = D, I3 = 1, I4 = 0, I5 = D, I6 = 1, I7 = D."
+  },
+  {
+   "ch": 1,
+   "q": "Design a half subtractor and a full subtractor; state the Boolean expressions.",
+   "a": "Half subtractor: D = A ⊕ B, Bout = A'B (1 XOR + 1 AND with A').\n\nFull subtractor: D = A ⊕ B ⊕ Bin, Bout = A'B + Bin(A ⊕ B)', built from 2 half subtractors + 1 OR gate."
+  },
+  {
+   "ch": 1,
+   "q": "Implement a 4:16 decoder with 2×4 decoders and state how many are used.",
+   "a": "Five 2×4 decoders: one first-level decoder takes the two high-order inputs and its four outputs enable four second-level decoders, which take the two low-order inputs."
+  },
+  {
+   "ch": 1,
+   "q": "Design and implement a full adder using only NAND and NOR gates.",
+   "a": "Full adder: S = A ⊕ B ⊕ Cin, Cout = AB + Cin(A ⊕ B).\n\n# NAND form\n- XOR from four NANDs: n1 = (AB)', n2 = (A·n1)', n3 = (B·n1)', S1 = (n2·n3)'.\n- Second half adder repeats this with S1 and Cin to give S.\n- The carry is the NAND of the first NAND of each half adder (n1 of the first and the corresponding first NAND of the second), which equals AB + S1·Cin, so no separate inverters or OR gate are needed.\n- Total: 4 + 4 + 1 = 9 NAND gates (half adder alone = 5 NAND).\n\n# NOR form\nThe same construction with NOR gates (dual): half adder 5 NOR, full adder 9 NOR. State whether your gate count includes inverters.",
+   "m": 10
+  },
+  {
+   "ch": 1,
+   "q": "Construct a full adder circuit using two half adders and provide the logic diagram.",
+   "a": "HA1 takes A and B: S1 = A ⊕ B, C1 = AB.\nHA2 takes S1 and Cin: S = S1 ⊕ Cin, C2 = S1·Cin.\nAn OR gate combines the carries: Cout = C1 + C2.\n\nResult: S = A ⊕ B ⊕ Cin, Cout = AB + (A ⊕ B)Cin, using 2 HAs + 1 OR gate."
+  },
+  {
+   "ch": 1,
+   "q": "Derive the expressions for the sum and carry outputs of a carry look-ahead adder with logic diagrams.",
+   "a": "Define generate Gᵢ = AᵢBᵢ and propagate Pᵢ = Aᵢ ⊕ Bᵢ. Then Sᵢ = Pᵢ ⊕ Cᵢ and Cᵢ₊₁ = Gᵢ + PᵢCᵢ. Expanding:\n```\nC1 = G0 + P0C0\nC2 = G1 + P1G0 + P1P0C0\nC3 = G2 + P2G1 + P2P1G0 + P2P1P0C0\nC4 = G3 + P3G2 + P3P2G1 + P3P2P1G0 + P3P2P1P0C0\n```\nEach carry is an AND-OR (two-level) function of G, P and C0, so all carries are produced in parallel: much faster than ripple carry, at the cost of more gates."
+  },
+  {
+   "ch": 1,
+   "q": "Apply multiplexing principles to implement F(A, B, C, D) = ∑(1, 3, 4, 11, 12, 13, 14, 15) using a 16×1, an 8×1 and a 4×1 multiplexer.",
+   "a": "- 16:1 (selects ABCD): tie I1, I3, I4, I11, I12, I13, I14, I15 to 1 and all others to 0.\n- 8:1 (selects ABC, data in terms of D): ABC = 000 → D; 001 → D; 010 → D'; 011 → 0; 100 → 0; 101 → D; 110 → 1; 111 → 1.\n- 4:1 (selects AB, data in terms of C, D): AB = 00 → minterms 1, 3 → I0 = C'D + CD = D; AB = 01 → minterm 4 → I1 = C'D'; AB = 10 → minterm 11 → I2 = CD; AB = 11 → I3 = 1. The 4:1 case needs extra AND/NOT gates."
+  },
+  {
+   "ch": 1,
+   "q": "Implement a full adder using 4×1 multiplexers; design 3×8 and 2×4 decoders; design 4-to-2 and 8-to-3 encoders.",
+   "a": "# Full adder with 4:1 MUXs (selects A, B)\nAB = 00: S = Cin, Cout = 0; 01: S = Cin', Cout = Cin; 10: S = Cin', Cout = Cin; 11: S = Cin, Cout = 1.\nSo the S MUX has inputs (Cin, Cin', Cin', Cin) and the Cout MUX has (0, Cin, Cin, 1).\n\n# Decoders\n- 2×4: Y0 = A'B', Y1 = A'B, Y2 = AB', Y3 = AB (each ANDed with enable E).\n- 3×8: each output is one minterm of A, B, C.\n\n# Encoders\n- 4-to-2: Y1 = I2 + I3, Y0 = I1 + I3.\n- 8-to-3: Y2 = I4 + I5 + I6 + I7, Y1 = I2 + I3 + I6 + I7, Y0 = I1 + I3 + I5 + I7 (OR gates only; one input active at a time)."
+  },
+  {
+   "ch": 2,
+   "q": "Write the characteristic equation and excitation table of the JK flip-flop and derive its equation from the SR flip-flop.",
+   "a": "Characteristic equation: Qn+1 = JQn' + K'Qn.\n\nExcitation table:\n```\nQn→Qn+1 | J K\n 0→0    | 0 ×\n 0→1    | 1 ×\n 1→0    | × 1\n 1→1    | × 0\n```\nDerivation: an SR flip-flop with feedback has S = JQn' and R = KQn. Substitute into Qn+1 = S + R'Qn: Qn+1 = JQn' + (KQn)'Qn = JQn' + (K' + Qn')Qn = JQn' + K'Qn."
+  },
+  {
+   "ch": 2,
+   "q": "Convert an SR flip-flop into a JK flip-flop (use the excitation tables).",
+   "a": "Using the SR excitation table for each J, K, Qn gives S = JQn' and R = KQn. These satisfy SR = 0 automatically, so the forbidden input never occurs; the result is exactly the derivation of the JK equation Qn+1 = JQn' + K'Qn."
+  },
+  {
+   "ch": 2,
+   "q": "Design a 3-bit synchronous counter with T flip-flops (0→1→…→7→0).",
+   "a": "All flip-flops share the clock. Using T = Qn ⊕ Qn+1: T0 = 1, T1 = Q0, T2 = Q1Q0."
+  },
+  {
+   "ch": 2,
+   "q": "Explain why the SR flip-flop has an invalid state and how the JK flip-flop avoids it.",
+   "a": "For S = R = 1 both outputs are forced to the same value, and when the inputs return to 0 the final state is unpredictable. The JK flip-flop feeds the outputs back (S = JQn', R = KQn), so J = K = 1 toggles the state instead."
+  },
+  {
+   "ch": 2,
+   "q": "Differentiate a flip-flop and a latch; list the types of flip-flops.",
+   "a": "- Latch: built from logic gates; no clock; asynchronous; level-sensitive; simpler; faster; lower power.\n- Flip-flop: built from latches; needs a clock; synchronous; edge-triggered; more complex clocking; comparatively slower; higher power.\n\nTypes of flip-flops: SR, JK, D and T (master–slave JK is a configuration of JK).",
+   "m": 5
+  },
+  {
+   "ch": 2,
+   "q": "Describe the race-around condition and how it is overcome.",
+   "a": "In a level-triggered JK flip-flop with J = K = 1 the output toggles repeatedly while the clock pulse is high (once every propagation delay tp), so the final state is unpredictable. Racing grows with the clock-high duration (T/2) and shrinks with tp.\n\nRemedies: edge triggering; a master–slave configuration; or keeping the clock-high time (pulse width) shorter than the propagation delay. (The slide's statement 0 ≤ tp ≤ T/2 actually describes when racing occurs.)",
+   "m": 5
+  },
+  {
+   "ch": 2,
+   "q": "Derive the characteristic equation of a JK flip-flop; explain the master–slave JK flip-flop.",
+   "a": "Derivation: S = JQn', R = KQn into Qn+1 = S + R'Qn gives Qn+1 = JQn' + (K' + Qn')Qn = JQn' + K'Qn.\n\nMaster–slave JK: two cascaded latches, master clocked by CLK and slave by CLK'. While CLK = 1 the master latches J and K (with feedback from the slave's output, which does not change because the slave is disabled). When CLK falls, the master is frozen and the slave takes its state. The output changes only once per clock cycle, at the falling edge, so race-around cannot occur.",
+   "m": 10
+  },
+  {
+   "ch": 2,
+   "q": "Design a 4-bit asynchronous counter with T flip-flops and sketch the timing diagram.",
+   "a": "Keep T = 1 on all four flip-flops. Clock FF0 with the input clock and clock each later flip-flop with the previous Q output (falling-edge triggered). Each flip-flop divides the frequency by 2, so Q0 = f/2, Q1 = f/4, Q2 = f/8, Q3 = f/16. States run 0000, 0001, …, 1111 and wrap to 0000 (modulus 2⁴ = 16). In the timing diagram each Q toggles on the falling edge of the previous stage. The accumulated ripple delay limits the maximum clock rate.",
+   "m": 10
+  },
+  {
+   "ch": 2,
+   "q": "Differentiate Mealy and Moore machines; design a state machine for the sequence 0→1→3→2→0 with D flip-flops.",
+   "a": "Mealy: output depends on state and input, can change between clock edges, usually fewer states, outputs on transitions (x/z), glitches possible. Moore: output depends on state only, changes only at the clock edge, usually more states, outputs inside states, glitches less likely.\n\nDesign (Q1Q0 = 00, 01, 11, 10): next states 00→01, 01→11, 11→10, 10→00. With D = Qn+1: D1 = 1 for present states 01 and 11 → D1 = Q0; D0 = 1 for present states 00 and 01 → D0 = Q1'. This is a 2-bit Gray-code counter.",
+   "m": 10
+  },
+  {
+   "ch": 2,
+   "q": "Explain SISO, SIPO, PISO and PIPO shift registers.",
+   "a": "A shift register is a chain of (usually D) flip-flops whose bits move one place per clock.\n- SISO: serial in, serial out — delay line, serial storage; an n-bit SISO takes n clocks to pass a bit.\n- SIPO: serial in, all bits out together — serial→parallel conversion.\n- PISO: all bits loaded together, shifted out one at a time — parallel→serial conversion; needs a load/shift control (a MUX at each flip-flop input).\n- PIPO: all bits in and out together — temporary storage register."
+  },
+  {
+   "ch": 3,
+   "q": "Multiply (−7) × (+5) with 4-bit Booth's algorithm.",
+   "a": "M = −7 = 1001, Q = 5 = 0101, n = 4. Over the four cycles A = 0011, 1110, 0010, 1101, and the final AQ = 1101 1101₂ = −35."
+  },
+  {
+   "ch": 3,
+   "q": "Represent −128 and +127 in 8-bit 2's complement.",
+   "a": "−128 = 10000000; +127 = 01111111 (the ends of the 8-bit range −128 … +127)."
+  },
+  {
+   "ch": 3,
+   "q": "Divide 13 by 4 with restoring division (4-bit).",
+   "a": "Q = 1101, M = 0100, A = 0000. Repeat 4 times: shift A,Q left; A ← A − M; if A ≥ 0 set Q0 = 1, else Q0 = 0 and restore A ← A + M. Result: quotient Q = 3, remainder R = 1 (13 = 3 × 4 + 1), traced the same way as the 7 ÷ 3 example."
+  },
+  {
+   "ch": 3,
+   "q": "Write IAS code for Z = (X + Y)/2.",
+   "a": "```\nLOAD M(X)\nADD M(Y)\nRSH\nSTOR M(Z)\n```\nRSH shifts AC right one bit, which divides by 2."
+  },
+  {
+   "ch": 3,
+   "q": "Compute the memory traffic of a program with 8 IAS instructions, of which 2 are CLA/INC and the others access memory.",
+   "a": "F = 8/2 = 4 fetch accesses; E = 6 execute accesses; total 10 accesses × 5 bytes = 50 bytes."
+  },
+  {
+   "ch": 3,
+   "q": "Explain Booth's algorithm with an example; give the advantages of Modified Booth.",
+   "a": "Booth's algorithm multiplies 2's complement numbers. Registers A = 0, Q = multiplier, Q₋₁ = 0, M = multiplicand, count n. Look at (Q0, Q₋₁): 10 → A ← A − M; 01 → A ← A + M; 00/11 → no operation; then arithmetic shift right A, Q, Q₋₁. After n cycles AQ holds the product.\n\nExample (+9) × (−3), 5-bit: M = 01001, Q = 11101 → final AQ = 11111 00101 = −27.\n\nIt works because a run of 1s from bit i to j equals 2ʲ⁺¹ − 2ⁱ.\n\nModified Booth advantages: half as many partial products (n/2), so fewer adders and shorter delay; handles signed numbers directly; worst case independent of the multiplier pattern.",
+   "m": 5
+  },
+  {
+   "ch": 3,
+   "q": "Multiply (+9) × (−3), (−9) × 3, 9 × 3, (−9) × (−3) with Booth's algorithm.",
+   "a": "5-bit operands, M = multiplicand, Q = multiplier.\n- (+9) × (−3): M = 01001, Q = 11101 → AQ = 11111 00101 = −27\n- (−9) × 3: M = 10111, Q = 00011 → AQ = 11111 00101 = −27\n- 9 × 3: M = 01001, Q = 00011 → AQ = 00000 11011 = +27\n- (−9) × (−3): M = 10111, Q = 11101 → AQ = 00000 11011 = +27\n\nTrace for (+9) × (−3):\n```\nCycle (Q0,Q-1) Operation   A      Q      Q-1\ninit                       00000  11101  0\n1     10       A-M, shift  11011  11110  1\n2     01       A+M, shift  00010  01111  0\n3     10       A-M, shift  11100  10111  1\n4     11       shift       11110  01011  1\n5     11       shift       11111  00101  1\n```",
+   "m": 10
+  },
+  {
+   "ch": 3,
+   "q": "Multiply (−13) × (+7) with 6-bit Modified Booth.",
+   "a": "M = −13, Q = 7 = 000111, append Q₋₁ = 0.\n- Group Q1Q0Q₋₁ = 110 → −M, weight 4⁰ → +13\n- Group Q3Q2Q1 = 011 → +2M, weight 4¹ → 2 × (−13) × 4 = −104\n- Group Q5Q4Q3 = 000 → 0\nSum = 13 − 104 + 0 = −91.",
+   "m": 10
+  },
+  {
+   "ch": 3,
+   "q": "Divide 14 by 3 with restoring and non-restoring methods.",
+   "a": "Q = 1110 (14), M = 0011 (3), A = 0000, n = 4.\n\nRestoring: each step shift A,Q left, A ← A − M; if A ≥ 0 set Q0 = 1, otherwise Q0 = 0 and restore A ← A + M.\n\nNon-restoring: if A ≥ 0 shift then subtract M, if A < 0 shift then add M; Q0 = 1 when the new A ≥ 0. A goes −2, 0, −2, −1 over the four iterations with Q = 0100; final correction A = −1 + 3 = 2.\n\nBoth give quotient Q = 0100 = 4 and remainder 2 (14 = 4 × 3 + 2).",
+   "m": 10
+  },
+  {
+   "ch": 3,
+   "q": "Explain the four addressing modes and instruction formats; list the phases of the instruction cycle.",
+   "a": "Addressing modes:\n- Direct: the address field gives the memory address of the operand (LOAD M(100)).\n- Register: operand in a register, no memory access (LOAD MQ, LSH, RSH).\n- Immediate: operand value inside the instruction; not available in the IAS (8086 example ADD AC,05).\n- Implicit: operand implied by the opcode (CLA, INC).\n\nFormats: 3-address (OP A,B,C), 2-address (OP A,B), 1-address (OP A, accumulator implied — the only IAS format), 0-address (OP, implied registers or stack).\n\nInstruction cycle: fetch (read instruction at PC, increment PC), decode (interpret opcode, find operands), execute (perform operation, write result); interrupts may be checked at the end.",
+   "m": 5
+  },
+  {
+   "ch": 3,
+   "q": "Differentiate Von Neumann and Harvard architectures.",
+   "a": "- Memory: Von Neumann has one memory for instructions and data; Harvard has separate instruction and data memories.\n- Buses: Von Neumann uses one bus, so fetch and data access cannot overlap; Harvard has separate buses allowing simultaneous access.\n- Cost: Von Neumann is simpler and cheaper; Harvard is more complex with higher throughput.\n- Examples: 8086 and IAS (Von Neumann/Princeton); 8051 (Harvard)."
+  },
+  {
+   "ch": 4,
+   "q": "How many address lines does a 16 KB chip need, and how many 2K × 8 chips build a 32 KB memory?",
+   "a": "16 KB = 2¹⁴ → 14 address lines. 32 KB ÷ 2 KB = 16 chips."
+  },
+  {
+   "ch": 4,
+   "q": "A 16 KB chip starts at 04000H. Find its last address.",
+   "a": "Last = start + size − 1 = 04000 + 4000 − 1 = 07FFFH."
+  },
+  {
+   "ch": 4,
+   "q": "For a 32-bit address, 64 KB direct-mapped cache with 32-byte blocks, find the tag, index and offset bits.",
+   "a": "Offset = log₂ 32 = 5 bits. Lines = 64K/32 = 2048 → index 11 bits. Tag = 32 − 11 − 5 = 16 bits."
+  },
+  {
+   "ch": 4,
+   "q": "Simulate FIFO and LRU for 5, 4, 3, 2, 5, 4, 1, 5, 4, 3, 2, 1 with 3 lines.",
+   "a": "FIFO: pattern MMMMMMMHHMMH → 9 misses, 3 hits.\nLRU: pattern MMMMMMMHHMMM → 10 misses, 2 hits."
+  },
+  {
+   "ch": 4,
+   "q": "Explain the memory hierarchy; differentiate SRAM and DRAM.",
+   "a": "The memory hierarchy places the fastest, smallest, most costly memories close to the CPU and the slowest, largest, cheapest far away: cache (~1 cycle) → main memory (~100 cycles) → flash disk (~1M cycles) → traditional disk (~10M cycles) → remote secondary storage. It works because of locality of reference: temporal (recently used items reused) and spatial (nearby items used soon).\n\nSRAM vs DRAM:\n- Cell: flip-flop (6 transistors) vs capacitor + transistor\n- Refresh: not needed vs needed periodically\n- Speed: faster vs slower\n- Density/cost: lower density, higher cost vs higher density, lower cost\n- Power: higher vs lower\n- Use: cache vs main memory",
+   "m": 5
+  },
+  {
+   "ch": 4,
+   "q": "Explain direct, fully associative and set-associative mapping.",
+   "a": "With block number B = ⌊A/K⌋ and m cache lines:\n- Direct mapping: each block has exactly one line, line = B mod m. Fast and simple but conflict-prone. Address = tag | index (log₂ m) | offset (log₂ K).\n- Fully associative: any block can go in any line; the tag is compared with every line. Most flexible but most costly; no index field (S = 1).\n- N-way set-associative: S = m/N sets; set = B mod S; the block can occupy any of the N lines in its set. Address = tag | set index (log₂ S) | offset, with tag = n − log₂ S − log₂ K.",
+   "m": 5
+  },
+  {
+   "ch": 4,
+   "q": "Design a 512 × 8 RAM and a 128 × 16 RAM from 128 × 8 chips.",
+   "a": "(a) 512 × 8: depth expansion, 512/128 = 4 chips stacked. The address has 9 lines: the low 7 go to every chip and the upper 2 drive a 2×4 decoder whose outputs are the four chip selects.\n\n(b) 128 × 16: width expansion, 16/8 = 2 chips side by side sharing the same 7 address lines and select; one supplies D15–D8 and the other D7–D0.",
+   "m": 10
+  },
+  {
+   "ch": 4,
+   "q": "For a 2K-word memory and a 32-block cache with 4-word blocks (direct-mapped), give the tag, index and offset fields; repeat for 4K words, 64 blocks, 8-word blocks, 2-way.",
+   "a": "(a) n = 11 bits (2K words). Offset = log₂ 4 = 2; index = log₂ 32 = 5; tag = 11 − 5 − 2 = 4.\n\n(b) n = 12 bits (4K words). Sets = 64/2 = 32. Offset = log₂ 8 = 3; index = 5; tag = 12 − 5 − 3 = 4.",
+   "m": 10
+  },
+  {
+   "ch": 4,
+   "q": "Find the hits and misses for FIFO and LRU on the given sequences.",
+   "a": "Simulate each policy (FIFO evicts the oldest block; LRU evicts the least recently used, and a hit moves a block to most-recent):\n- 1,3,0,3,5,6,3 with 4 lines: FIFO and LRU both M M M H M M H → 5 misses, 2 hits (miss ratio 71.42%).\n- 1,2,3,1,4,5 with 3 lines: FIFO and LRU MMMHMM → 5 misses, 1 hit.\n- 7,0,1,2,0,3,0,4,2,3: FIFO with 3 lines → 9 misses, 1 hit; LRU with 4 lines → 6 misses, 4 hits.\n- 1,2,3,4,2,1,5,2,1,3,4,5 with 3 lines: FIFO 10 misses, 2 hits; LRU 9 misses, 3 hits.\n- 2,3,2,1,5,2,4,5,3 with 4 lines FIFO: 5 misses, 4 hits (hit ratio 44.4%).",
+   "m": 10
+  },
+  {
+   "ch": 4,
+   "q": "Compare programmed and interrupt-driven I/O; explain DMA.",
+   "a": "Programmed I/O: the CPU repeatedly polls the device status (busy waiting); low efficiency; sequential control; simple hardware; slower response; suits simple or slow devices. Interrupt-driven I/O: the device interrupts the CPU when ready, so the CPU is free until then; high efficiency; event-driven; needs an interrupt controller/vector table and an ISR; faster response; suits fast or asynchronous devices such as keyboards.\n\nDMA: transfers data directly between memory and an I/O device without the processor handling each word. It is faster because it is hardwired (no instruction fetch/decode) and data go directly between memory and the device. The DMA controller requests the bus with HOLD, the processor grants it with HLDA, and the device is signalled with DACK.",
+   "m": 5
+  },
+  {
+   "ch": 5,
+   "q": "Write an ARM program that computes R2 = R0 + R1 for R0 = 120 and R1 = 80.",
+   "a": "```\nMOV R0, #120\nMOV R1, #80\nADD R2, R0, R1\n```\nResult: R2 = 200."
+  },
+  {
+   "ch": 5,
+   "q": "How many general registers does the ARM have in total, and how many are visible in User mode?",
+   "a": "37 registers in total (31 general + 6 status); 16 are visible at any time (R0–R15 plus CPSR; User mode has no SPSR)."
+  },
+  {
+   "ch": 5,
+   "q": "State what the T bit and the I and F bits of the CPSR control.",
+   "a": "T selects Thumb (1) or ARM (0) state; I = 1 disables IRQ; F = 1 disables FIQ."
+  },
+  {
+   "ch": 5,
+   "q": "A 5-stage pipeline executes 200 instructions with no stalls. Find the number of cycles.",
+   "a": "k + n − 1 = 5 + 200 − 1 = 204 cycles."
+  },
+  {
+   "ch": 5,
+   "q": "Explain the basic architecture and features of an ARM processor; compare it with the 8051.",
+   "a": "# ARM features\n32-bit RISC; load/store architecture; 3-, 5- or 8-stage pipelines; 37 registers (31 general + 6 status, 16 visible); ARM (32-bit), Thumb (16-bit) and Jazelle states; 7 operating modes; 6 data types. ARM7-TDMI = Thumb, Debug, enhanced Multiplier, In-circuit emulator.\n\n# ARM7-TDMI blocks\nData-in/data-out registers; address register and incrementor; register bank; barrel shifter and ALU; multiplier; instruction fetch, decode and control logic; 3-stage fetch–decode–execute pipeline.\n\n# Comparison with the 8051\n- Word size: ARM 32-bit vs 8051 8-bit\n- Instruction set: ARM RISC (load/store) vs 8051 CISC (255 instructions)\n- Architecture: ARM7-TDMI Von Neumann core vs 8051 Harvard\n- Registers: ARM has 37, banked per exception mode\n- 8051 has on-chip 4 KB ROM, 128 B RAM, 2 timers, 1 serial port, 4 I/O ports, 5 interrupt sources, 16-bit address bus",
+   "m": 10
+  },
+  {
+   "ch": 5,
+   "q": "Differentiate the 8086 microprocessor and the 8051 microcontroller.",
+   "a": "- Type: 8086 microprocessor (CPU only, external memory and I/O) vs 8051 microcontroller (on-chip ROM, RAM, timers, serial port, I/O ports)\n- Word size: 16-bit vs 8-bit\n- Address bus: 20-bit (1 MB) vs 16-bit\n- Architecture: Princeton (Von Neumann) vs Harvard\n- Introduced: 1978 vs 1981\n- Instructions: 117 vs 255 (both CISC)\n- Interrupts: 256 vs 5 sources\n- Memory: segmented, 4 segments of 64 KB vs 4 KB ROM + 128 B RAM on chip\n- Pipelining: 8086 has a 2-stage pipeline with a 6-byte queue (BIU + EU)\n- Speed: 5–10 MHz vs 12–100 MHz\n- Both use a 40-pin DIP",
+   "m": 10
+  },
+  {
+   "ch": 5,
+   "q": "Discuss the processor modes of ARM7 with register banks and sketch the architecture.",
+   "a": "Seven modes (mode bits in CPSR M[4:0]): User 0x10 (unprivileged), FIQ 0x11 (fast interrupt), IRQ 0x12 (normal interrupt), Supervisor 0x13 (OS kernel, reset/SWI), Abort 0x17 (memory faults), Undefined 0x1B (undefined instruction), System 0x1F (privileged, uses User registers).\n\nRegister banks: R0–R12 general, R13 SP, R14 LR, R15 PC, CPSR. FIQ banks R8–R14 (7 registers); IRQ, Supervisor, Abort and Undefined each bank R13 and R14 (8 in total). 16 + 7 + 8 = 31 general registers; 1 CPSR + 5 SPSRs = 6 status registers; 37 in total. User and System have no SPSR.\n\nArchitecture sketch: data-in/out registers, address register and incrementor, register bank, barrel shifter, ALU, multiplier, instruction decode and control."
+  },
+  {
+   "ch": 5,
+   "q": "What is the difference between ARM and Thumb states? Explain the pipeline.",
+   "a": "ARM state executes 32-bit instructions; Thumb state executes 16-bit instructions. The CPSR T bit selects the state (T = 1 Thumb, T = 0 ARM).\n\nARM7 3-stage pipeline: Fetch (read instruction), Decode (identify operation and registers), Execute (read registers, ALU/shifter, write back). Three instructions are in the pipeline at once; the PC points to the instruction being fetched (two ahead of the one executing); after filling, one instruction completes per cycle (first result after 3 cycles); a branch flushes the pipeline."
+  },
+  {
+   "ch": 5,
+   "q": "Explain stacks and subroutines in the ARM architecture; types of stack.",
+   "a": "A stack is a memory region addressed by a register (conventionally R13 = SP), accessed with load/store-multiple instructions (STM/LDM, or PUSH/POP aliases); the core has no dedicated push/pop.\n\nSubroutines: call with BL label (return address saved in R14 = LR); return with MOV PC, LR or BX LR. A subroutine that calls another must first save LR on the stack.\n\nStack types: Full (SP points to the last item pushed), Empty (SP points to the next free location), Ascending (grows to higher addresses), Descending (grows to lower addresses) → full-descending, empty-descending, full-ascending, empty-ascending. ARM's usual convention is full descending.",
+   "m": 10
+  },
+  {
+   "ch": 5,
+   "q": "Define ILP and explain pipelining; explain TLP, hardware multithreading and multi-core.",
+   "a": "ILP: the potential to execute several instructions of one program at the same time. Pipelining splits execution into stages (fetch, decode, execute, memory, write-back) so different instructions occupy different stages simultaneously; ideal time k + n − 1 cycles instead of nk, speed-up approaching k. Hazards (structural, data, control) reduce the gain and are handled by forwarding, stalling and branch prediction. Other ILP techniques: superscalar issue, out-of-order execution.\n\nTLP: running several threads at once. Hardware multithreading keeps several thread contexts in one core and switches between them (fine-grained, coarse-grained or simultaneously) to hide stalls. Multi-core places several cores on one chip, each running its own thread, so independent threads run truly in parallel with shared caches/memory.",
+   "m": 10
+  },
+  {
+   "ch": 5,
+   "q": "Write the ARM programs to add 25 and 40 using immediate addressing, and to subtract R1 from R0 with R0 = 50, R1 = 15.",
+   "a": "```\nMOV R0, #25        ; R0 = 25   (immediate)\nADD R2, R0, #40    ; R2 = R0 + 40 = 65\n```\nResult: R2 = 65.\n\n```\nMOV R0, #50        ; R0 = 50\nMOV R1, #15        ; R1 = 15\nSUB R2, R0, R1     ; R2 = R0 - R1 = 35\n```\nResult: R2 = 35."
+  }
+ ]
+}
